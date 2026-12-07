@@ -1,5 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useServerFn } from '@tanstack/react-start';
 import { useQueryClient } from '@tanstack/react-query';
 import { ArrowLeft, ArrowUpRight, Play, Ticket } from 'lucide-react';
@@ -31,6 +31,9 @@ function GamesPage() {
   const signed = now > 0 && !!getWebApp()?.initData;
   const rewardAvailable = signed && ads.available;
   const earned = state.gamesDay === dayKey(now) ? state.gamesEarnedToday : 0;
+  useEffect(() => {
+    if (open) window.scrollTo({ top: 0, behavior: 'auto' });
+  }, [open]);
   const start = async () => {
     if (!open) throw new Error('Select a game');
     if (!rewardAvailable) return { id: 'practice', seed: crypto.getRandomValues(new Uint32Array(1))[0] ?? 1 };

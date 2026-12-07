@@ -4,6 +4,7 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { mergeGeometries, mergeVertices } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import type { GlassHeroApi } from "./GlassHero";
+import { cssColorToRgb } from "@/lib/css-color";
 
 const MODEL_URL =
   "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260929_212926_92423081-b0e4-4f5a-b650-14af6c05c058.glb";
@@ -122,7 +123,15 @@ export default function GlassHeroScene({ lines, api, onReady, onFail }: {
     const backgroundColor = rootStyles.getPropertyValue("--background").trim();
     const foregroundColor = rootStyles.getPropertyValue("--foreground").trim();
     const primaryColor = rootStyles.getPropertyValue("--primary").trim();
-    renderer.setClearColor(new THREE.Color(backgroundColor));
+    const backgroundRgb = cssColorToRgb(backgroundColor);
+    if (backgroundRgb) {
+      renderer.setClearColor(new THREE.Color().setRGB(
+        backgroundRgb[0] / 255,
+        backgroundRgb[1] / 255,
+        backgroundRgb[2] / 255,
+        THREE.SRGBColorSpace,
+      ));
+    }
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     renderer.setPixelRatio(dpr);

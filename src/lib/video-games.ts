@@ -11,6 +11,9 @@ import { GAME_DAILY_CAP, dayKey, type MiningState } from './mining';
  * inputs — a client score alone never authorises a reward.
  */
 export const VIDEO_GAMES = [
+  { id: 'plane', name: 'Cloud Pilot', tag: 'Fly & collect', rate: 0.003, maxPerSec: 15, how: 'Drag to steer the plane', goal: 'Dodge storm clouds, fly through golden rings and level up. 3 lives.' },
+  { id: 'apple', name: 'Apple Harvest', tag: 'Catch the apples', rate: 0.004, maxPerSec: 50, how: 'Drag the basket · avoid rotten apples', goal: 'Catch red and golden apples. Miss a good apple or catch a rotten one and you lose a life.' },
+  { id: 'plinko', name: 'Plinko Rush', tag: 'Drop & multiply', rate: 0.004, maxPerSec: 30, how: 'Tap a lane to drop a ball', goal: 'Aim for the ×8 centre slot. Edge slots cost a life; every five drops raises the level.' },
   { id: 'runner', name: 'Stallion Subway', tag: 'Endless runner', rate: 0.002, maxPerSec: 20, how: 'Swipe or tap left / right to switch lanes', goal: 'Survive, collect coins, reach higher levels. 3 lives.' },
   { id: 'flappy', name: 'Flap Pegasus', tag: 'Fly the gaps', rate: 0.02, maxPerSec: 1.5, how: 'Tap to flap', goal: 'Fly through 5 pipes to level up. Narrower gaps every level. 3 lives.' },
   { id: 'snake', name: 'Neon Snake', tag: 'Eat and grow', rate: 0.01, maxPerSec: 2, how: 'Tap left / right side to turn', goal: 'Eat food to grow. Every 5th food is gold (+3). Faster every level. 3 lives.' },
@@ -26,9 +29,6 @@ export const VIDEO_GAMES = [
   { id: 'asteroid', name: 'Orbit Dodge', tag: 'Survive the belt', rate: 0.003, maxPerSec: 11, how: 'Drag to dodge', goal: 'Dodge the asteroid belt and collect gold gems. Faster every 15 seconds. 3 lives.' },
   { id: 'timing', name: 'Perfect Hit', tag: 'Tap on time', rate: 0.01, maxPerSec: 2.5, how: 'Tap when the marker is inside the gold zone', goal: 'Hit 5 times to level up. The zone shrinks every level. Dead-centre hits are perfect (+2). A wrong tap costs a life. 3 lives.' },
   { id: 'lanes', name: 'Night Racer', tag: 'Traffic racing', rate: 0.002, maxPerSec: 20, how: 'Swipe or tap left / right to switch lanes', goal: 'Weave through traffic, collect coins, reach higher levels. 3 lives.' },
-  { id: 'plane', name: 'Cloud Pilot', tag: 'Fly & collect', rate: 0.003, maxPerSec: 15, how: 'Drag to steer the plane', goal: 'Dodge storm clouds, fly through golden rings and level up. 3 lives.' },
-  { id: 'apple', name: 'Apple Harvest', tag: 'Catch the apples', rate: 0.004, maxPerSec: 50, how: 'Drag the basket · avoid rotten apples', goal: 'Catch red and golden apples. Miss a good apple or catch a rotten one and you lose a life.' },
-  { id: 'plinko', name: 'Plinko Rush', tag: 'Drop & multiply', rate: 0.004, maxPerSec: 30, how: 'Tap a lane to drop a ball', goal: 'Aim for the ×8 centre slot. Edge slots cost a life; every five drops raises the level.' },
 ] as const;
 export type VideoGameId = (typeof VIDEO_GAMES)[number]['id'];
 export const VIDEO_GAME_IDS = VIDEO_GAMES.map((g) => g.id) as unknown as [VideoGameId, ...VideoGameId[]];

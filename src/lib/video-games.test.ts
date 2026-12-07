@@ -3,9 +3,9 @@ import { initialMiningState, GAME_DAILY_CAP } from './mining';
 import { VIDEO_GAMES, creditVideoScore, plausibleScore } from './video-games';
 
 describe('video games', () => {
-  it('has 18 games including the plane, apple and Plinko additions', () => {
+  it('has 18 games and presents the plane, apple and Plinko additions first', () => {
     expect(VIDEO_GAMES).toHaveLength(18);
-    expect(VIDEO_GAMES.slice(-3).map((game) => game.id)).toEqual(['plane', 'apple', 'plinko']);
+    expect(VIDEO_GAMES.slice(0, 3).map((game) => game.id)).toEqual(['plane', 'apple', 'plinko']);
   });
   it('rejects scores faster than humanly possible', () => {
     expect(plausibleScore('flappy', 10, 10_000)).toBe(true);

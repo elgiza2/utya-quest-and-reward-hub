@@ -52,7 +52,7 @@ function ReferPage() {
   const share = () => {
     if (!link) return;
     haptic("medium");
-    const text = `Mine ${COIN_SYMBOL} with me and cash out in GRAM.`;
+    const text = `Mine ${COIN_SYMBOL} with me, play 18 arcade games and grow your STONE balance.`;
     openTelegramLink(
       `https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(text)}`,
     );

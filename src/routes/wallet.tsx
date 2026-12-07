@@ -41,12 +41,12 @@ export const Route = createFileRoute("/wallet")({
       { title: "Wallet — STONE Miner" },
       {
         name: "description",
-        content: "Convert X to GRAM at live prices and withdraw to your TON wallet.",
+        content: "Track X and GRAM balances, convert at live prices and manage your TON wallet connection.",
       },
       { property: "og:title", content: "Wallet — STONE Miner" },
       {
         property: "og:description",
-        content: "Convert X to GRAM at live prices and withdraw to your TON wallet.",
+        content: "Track X and GRAM balances, convert at live prices and manage your TON wallet connection.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

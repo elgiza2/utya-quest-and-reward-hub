@@ -40,6 +40,11 @@
 - [x] Add three complete seeded, replay-verified games: plane flying, apple catching and Plinko.
 - [x] Update arcade counts, metadata, rewards and tests; capture and verify all eighteen covers.
 
+## Arcade final polish
+- [x] Put Cloud Pilot, Apple Harvest and Plinko Rush at the front of the arcade catalog.
+- [x] Verify all three games, pause/resume and mobile game-screen positioning.
+- [x] Remove avoidable Three.js and older-Telegram compatibility warnings; refresh stale app metadata.
+
 ## Home headline
 - [x] Replace the former 'Mine Your Flint' headline with 'Ride. Play. Earn.' throughout the home hero and accessible heading.
 

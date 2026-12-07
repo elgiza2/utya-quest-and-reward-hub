@@ -1,5 +1,7 @@
 /** Minimal Telegram Mini App helpers (the SDK script is loaded in the root head). */
 
+import { cssColorToHex } from "./css-color";
+
 export interface TgUser {
   id: number;
   first_name: string;
@@ -32,10 +34,14 @@ export const initTelegramFullscreen = () => {
   try {
     app.ready?.();
     app.expand?.();
-    if (app.isVersionAtLeast?.("8.0")) app.requestFullscreen?.();
-    app.disableVerticalSwipes?.();
-    app.setHeaderColor?.("#0b080f");
-    app.setBackgroundColor?.("#0b080f");
+    const supports = (version: string) => app.isVersionAtLeast?.(version) ?? false;
+    if (supports("8.0")) app.requestFullscreen?.();
+    if (supports("7.7")) app.disableVerticalSwipes?.();
+    if (supports("6.1")) {
+      const background = cssColorToHex(getComputedStyle(document.documentElement).getPropertyValue("--background").trim());
+      app.setHeaderColor?.(supports("6.9") && background ? background : "bg_color");
+      if (background) app.setBackgroundColor?.(background);
+    }
   } catch {
     /* older clients */
   }
@@ -45,7 +51,8 @@ export const getTelegramUser = (): TgUser | null => getWebApp()?.initDataUnsafe?
 
 export const haptic = (style: "light" | "medium" | "heavy" = "light") => {
   try {
-    getWebApp()?.HapticFeedback?.impactOccurred?.(style);
+    const app = getWebApp();
+    if (app?.isVersionAtLeast?.("6.1")) app.HapticFeedback?.impactOccurred?.(style);
   } catch {
     /* ignore */
   }
