@@ -20,8 +20,8 @@
       "capability": "records",
       "source": "Previous Supabase project synljmeikscfaspdlrzt (no export in repository)",
       "outcome": "migrate",
-      "status": "pending",
-      "next_action": "Waiting for CSV/JSON exports of lumi_* tables from the old Supabase project, or Skip"
+      "status": "skipped",
+      "next_action": "Owner skipped the question; app starts with an empty database. Import later if exports are provided."
     },
     {
       "capability": "auth_identities",

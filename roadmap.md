@@ -32,5 +32,5 @@
 - [x] Re-upload media to this project; 36 unused legacy files removed.
 - [ ] Connect the Telegram bot: token saved; verification and webhook move wait on publishing (public address) and owner approval of the switch.
 - [ ] After publishing: replace the old address utya-miner.lovable.app in bot.ts and tonconnect.ts with the new one.
-- [ ] Existing player records from the old database — waits on an export from the owner.
+- [x] Existing player records: skipped by the owner; app starts empty (can import later from exports).
 - [ ] MONETAG_POSTBACK_SECRET for rewarded ads — waits on the owner.
