@@ -64,7 +64,7 @@
 - [ ] Make the $20 X Empire welcome gift really withdrawable (owner's choice) — blocked: no payout service exists yet; needs a funded payout wallet and fulfillment service. Until then the app must not promise a cash withdrawal.
 
 ## Plane game replacement + live-service audit (owner request)
-- [ ] Replace Cloud Pilot with a polished, fully replayable plane game featuring a clear explosion on collision.
+- [ ] Replace Cloud Pilot with a no-wagering multiplier flight: tap to bank points before the seeded crash, with a clear explosion and fast subsequent rounds (owner chose multiplier/cash-out).
 - [ ] Refresh its catalog artwork and verify gameplay, pause, game over and replay on mobile.
 - [ ] Audit Telegram bot commands, welcome media, identity and webhook readiness; fix issues that can be verified locally.
 - [ ] Audit TON wallet connection, payment verification and withdrawal readiness; run safe checks only, with no real transfer or fee charge.
