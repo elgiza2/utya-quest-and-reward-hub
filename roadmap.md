@@ -42,3 +42,4 @@
 - [x] Welcome gift: every new player gets $20 worth of the coin once, with a one-time welcome screen.
 - [x] Remove the 'Withdrawals scheduled' notice from the wallet page (owner request).
 - [x] Re-ask the gift and coin questions with different coins (owner rejected the listed ones twice).
+- [ ] Make the $20 welcome gift really withdrawable (owner's choice) — blocked: no payout service exists yet; needs the owner's funded payout wallet and the final coin. Until then the app must not promise a cash withdrawal.
