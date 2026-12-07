@@ -35,11 +35,25 @@
 - [x] Existing player records: skipped by the owner; app starts empty (can import later from exports).
 - [ ] MONETAG_POSTBACK_SECRET for rewarded ads — waits on the owner.
 
+## Arcade expansion (owner request)
+- [x] Refresh all existing arcade artwork for the new colourful interface.
+- [x] Add three complete seeded, replay-verified games: plane flying, apple catching and Plinko.
+- [x] Update arcade counts, metadata, rewards and tests; capture and verify all eighteen covers.
+
+## Home headline
+- [x] Replace the former 'Mine Your Flint' headline with 'Ride. Play. Earn.' throughout the home hero and accessible heading.
+
+## Interface colour and motion refresh (owner request)
+- [x] Apply the owner-approved free-choice palette: deep petrol glass, electric lime and coral; refresh shared interface colours and bottom navigation.
+- [x] Finish playful, polished motion and bot interactions while keeping the glass/horse identity and respecting reduced motion.
+- [x] Verify the updated home and wallet on phone and desktop, including navigation and motion.
+
 ## Glass redesign + horses (Dec 2026)
 - [x] Black/white glass look on all pages with the 3D glass cube hero on home (in-game canvases keep their own colours).
 - [x] Replace duck characters with elegant horse art and names (15 game cover screenshots still show the old gameplay captures).
-- [ ] Replace FLNT with a coin the owner picks — waits on the owner's choice (Notcoin, DOGS, Catizen, Hamster, USDT, TON all declined).
+- [x] Replace FLNT with X Empire (X), including the official contract, live prices, labels and tests.
+- [x] Change the wallet verification fee from 0.5 TON to 0.22 TON and update its transaction tests.
 - [x] Welcome gift: every new player gets $20 worth of the coin once, with a one-time welcome screen.
 - [x] Remove the 'Withdrawals scheduled' notice from the wallet page (owner request).
 - [x] Re-ask the gift and coin questions with different coins (owner rejected the listed ones twice).
-- [ ] Make the $20 welcome gift really withdrawable (owner's choice) — blocked: no payout service exists yet; needs the owner's funded payout wallet and the final coin. Until then the app must not promise a cash withdrawal.
+- [ ] Make the $20 X Empire welcome gift really withdrawable (owner's choice) — blocked: no payout service exists yet; needs a funded payout wallet and fulfillment service. Until then the app must not promise a cash withdrawal.

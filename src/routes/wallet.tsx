@@ -31,8 +31,7 @@ import {
   MIN_WITHDRAWAL,
 } from "@/lib/mining";
 import { shortAddress, withdrawalFeeTx } from "@/lib/payments";
-import flintIcon from "@/assets/hpo-icon.svg.asset.json";
-import { WITHDRAWAL_OPEN_LABEL } from "@/lib/withdrawal-window";
+import coinIcon from "@/assets/x-empire-icon.png.asset.json";
 import { haptic } from "@/lib/telegram";
 import { toast } from "sonner";
 
@@ -42,12 +41,12 @@ export const Route = createFileRoute("/wallet")({
       { title: "Wallet — STONE Miner" },
       {
         name: "description",
-        content: "Convert FLNT to GRAM at live prices and withdraw to your TON wallet.",
+        content: "Convert X to GRAM at live prices and withdraw to your TON wallet.",
       },
       { property: "og:title", content: "Wallet — STONE Miner" },
       {
         property: "og:description",
-        content: "Convert FLNT to GRAM at live prices and withdraw to your TON wallet.",
+        content: "Convert X to GRAM at live prices and withdraw to your TON wallet.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -184,7 +183,7 @@ function WalletPage() {
           usd={gramUsd}
         />
         <AssetRow
-          icon={<img src={flintIcon.url} alt="" className="h-9 w-9 object-contain" />}
+          icon={<img src={coinIcon.url} alt="" className="h-9 w-9 object-contain" />}
           name={COIN_SYMBOL}
           price={prices.coin}
           amount={state.coins.toFixed(2)}
@@ -213,7 +212,7 @@ function WalletPage() {
         asset={withdrawAsset}
         amount={withdrawAsset === "GRAM" ? state.gram : state.coins}
         gramBalance={state.gram}
-        flintBalance={state.coins}
+        coinBalance={state.coins}
         onAssetChange={setWithdrawAsset}
         feePaid={state.feePaid}
         referrals={referrals.data?.qualified ?? 0}
@@ -388,7 +387,7 @@ function ConvertSheet({
         Convert to GRAM
       </Button>
       <p className="mt-3 text-center text-xs text-muted-foreground">
-        Live FLNT rate · no hidden fees
+        Live X rate · no hidden fees
       </p>
     </Sheet>
   );
@@ -400,7 +399,7 @@ function WithdrawSheet({
   asset,
   amount,
   gramBalance,
-  flintBalance,
+  coinBalance,
   onAssetChange,
   feePaid,
   referrals,
@@ -416,7 +415,7 @@ function WithdrawSheet({
   asset: typeof COIN_SYMBOL | "GRAM";
   amount: number;
   gramBalance: number;
-  flintBalance: number;
+  coinBalance: number;
   onAssetChange: (asset: typeof COIN_SYMBOL | "GRAM") => void;
   feePaid: boolean;
   referrals: number;
@@ -472,11 +471,11 @@ function WithdrawSheet({
 
   return (
     <Sheet open={open} onClose={onClose} title="Withdraw">
-      <p className="mt-4 border-y border-border py-3 text-xs text-muted-foreground">Scheduled for {WITHDRAWAL_OPEN_LABEL}. Payout service is not active. Do not pay to expect an immediate withdrawal; the fee and NFT purchase do not guarantee a payout.</p>
+      <p className="mt-4 border-y border-border py-3 text-xs text-muted-foreground">Payout service is not active yet. Fees and NFT purchases do not guarantee a payout.</p>
       <div className="mt-4 space-y-2" role="radiogroup" aria-label="Withdrawal currency">
         {([
           { id: "GRAM" as const, balance: gramBalance.toFixed(3), icon: <GramIcon className="h-10 w-10" /> },
-          { id: COIN_SYMBOL, balance: flintBalance.toFixed(2), icon: <img src={flintIcon.url} alt="" className="h-10 w-10 object-contain" /> },
+          { id: COIN_SYMBOL, balance: coinBalance.toFixed(2), icon: <img src={coinIcon.url} alt="" className="h-10 w-10 object-contain" /> },
         ] as const).map((item) => {
           const active = item.id === asset;
           return (
@@ -504,7 +503,7 @@ function WithdrawSheet({
       <div className="mt-5 text-center">
         <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">Available</p>
         <p className="mt-1 font-display text-4xl font-bold tabular-nums">
-          {asset === "GRAM" ? gramBalance.toFixed(3) : flintBalance.toFixed(2)}
+          {asset === "GRAM" ? gramBalance.toFixed(3) : coinBalance.toFixed(2)}
           <span className="ml-2 text-lg text-muted-foreground">{asset}</span>
         </p>
       </div>

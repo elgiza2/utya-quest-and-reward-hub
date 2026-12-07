@@ -118,7 +118,11 @@ export default function GlassHeroScene({ lines, api, onReady, onFail }: {
       onFail();
       return;
     }
-    renderer.setClearColor(0x000000);
+    const rootStyles = getComputedStyle(document.documentElement);
+    const backgroundColor = rootStyles.getPropertyValue("--background").trim();
+    const foregroundColor = rootStyles.getPropertyValue("--foreground").trim();
+    const primaryColor = rootStyles.getPropertyValue("--primary").trim();
+    renderer.setClearColor(new THREE.Color(backgroundColor));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     renderer.setPixelRatio(dpr);
@@ -163,7 +167,7 @@ export default function GlassHeroScene({ lines, api, onReady, onFail }: {
       const ctx = textCanvas.getContext("2d");
       if (!ctx) return;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.fillStyle = "#000";
+      ctx.fillStyle = backgroundColor;
       ctx.fillRect(0, 0, W, H);
       let fs = Math.min(H * 0.21, W * (mobile ? 0.21 : 0.118));
       ctx.font = `800 ${fs}px Poppins`;
@@ -171,12 +175,15 @@ export default function GlassHeroScene({ lines, api, onReady, onFail }: {
       const limit = W * (mobile ? 0.9 : 0.5);
       if (widest > limit) fs *= limit / widest;
       ctx.font = `800 ${fs}px Poppins`;
-      ctx.fillStyle = "#e9e9e9";
+      ctx.fillStyle = foregroundColor;
       ctx.textAlign = "center";
       ctx.textBaseline = "alphabetic";
       const cx = W * (mobile ? 0.5 : 0.505), cy = H * (mobile ? 0.45 : 0.468);
       const gap = fs * 1.07, cap = fs * 0.7;
-      lines.forEach((line, i) => ctx.fillText(line, cx, cy + cap / 2 + (i - 1) * gap));
+      lines.forEach((line, i) => {
+        ctx.fillStyle = i === lines.length - 1 ? primaryColor : foregroundColor;
+        ctx.fillText(line, cx, cy + cap / 2 + (i - 1) * gap);
+      });
       textTexture.needsUpdate = true;
     };
 

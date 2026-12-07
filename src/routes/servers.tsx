@@ -14,9 +14,9 @@ import { serverPurchaseTx, shortAddress } from "@/lib/payments";
 export const Route = createFileRoute("/servers")({
   head: () => ({ meta: [
     { title: "Horse NFTs — STONE" },
-    { name: "description", content: "Collect 9 Horse NFTs from 1 TON. Each NFT boosts your FLNT mining." },
+    { name: "description", content: "Collect 9 Horse NFTs from 1 TON. Each NFT boosts your X mining." },
     { property: "og:title", content: "Horse NFTs — STONE" },
-    { property: "og:description", content: "Collect 9 Horse NFTs that boost your FLNT mining." },
+    { property: "og:description", content: "Collect 9 Horse NFTs that boost your X mining." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
   ] }),

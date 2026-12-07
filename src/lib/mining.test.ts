@@ -29,8 +29,8 @@ import { PAYMENT_ADDRESS, serverPurchaseTx, withdrawalFeeTx } from "./payments";
 const ready = { balance: 150, feePaid: true, referrals: 3, adsWatched: 2, purchasedServer: true };
 
 describe("withdrawal rules", () => {
-  it("uses FLNT as the coin symbol and retains withdrawal rules", () => {
-    expect(COIN_SYMBOL).toBe("FLNT");
+  it("uses X as the coin symbol and retains withdrawal rules", () => {
+    expect(COIN_SYMBOL).toBe("X");
     expect(MIN_WITHDRAWAL).toBe(150);
     expect(checkWithdrawal({ ...ready, balance: 149.99 }).nextStep).toBe("balance");
     expect(checkWithdrawal({ ...ready, balance: 150 }).allowed).toBe(true);
@@ -39,10 +39,10 @@ describe("withdrawal rules", () => {
     expect(WITHDRAWAL_REFERRALS).toBe(3);
   });
 
-  it("charges exactly 0.5 TON for verification", () => {
-    expect(WITHDRAWAL_FEE).toBe(0.5);
+  it("charges exactly 0.22 TON for verification", () => {
+    expect(WITHDRAWAL_FEE).toBe(0.22);
     expect(withdrawalFeeTx().messages).toEqual([
-      { address: PAYMENT_ADDRESS, amount: "500000000" },
+      { address: PAYMENT_ADDRESS, amount: "220000000" },
     ]);
   });
 
@@ -71,7 +71,7 @@ describe("withdrawal rules", () => {
     ).toBe("fee");
   });
 
-  it.each(["FLNT", "GRAM"])("requires at least 150 %s after conditions", () => {
+  it.each(["X", "GRAM"])("requires at least 150 %s after conditions", () => {
     expect(checkWithdrawal({ ...ready, balance: 149 }).allowed).toBe(false);
     expect(checkWithdrawal({ ...ready, balance: 150 }).allowed).toBe(true);
     expect(checkWithdrawal({ ...ready, balance: 0 }).allowed).toBe(false);
@@ -94,7 +94,7 @@ describe("purchased servers", () => {
     expect(SERVERS[0]?.name).toBe("Royal Stallion");
     expect(SERVERS[1]?.priceTon).toBe(3);
   });
-  it("adds 0.5 FLNT per TON per two-hour session", () => {
+  it("adds 0.5 X per TON per two-hour session", () => {
     const first = recordServerPurchase(initialMiningState(0), {
       serverId: "server-1",
       boc: "wallet-result-1",

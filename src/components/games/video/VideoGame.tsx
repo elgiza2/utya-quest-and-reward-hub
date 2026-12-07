@@ -52,7 +52,7 @@ export function VideoGame({ game, onStart, onFinish, rewardAvailable, onExit }: 
   useEffect(() => {
     const element = canvas.current, context = element?.getContext('2d'); if (!element || !context || !engine) return;
     const css = getComputedStyle(document.documentElement);
-    C.red = css.getPropertyValue('--poster-red').trim(); C.cream = css.getPropertyValue('--poster-cream').trim(); C.ink = css.getPropertyValue('--poster-ink').trim(); C.gold = css.getPropertyValue('--poster-yellow').trim(); C.blue = css.getPropertyValue('--poster-blue').trim(); C.track = css.getPropertyValue('--game-track').trim(); C.muted = css.getPropertyValue('--muted-foreground').trim(); C.line = css.getPropertyValue('--border').trim(); C.pale = css.getPropertyValue('--secondary').trim();
+    C.red = css.getPropertyValue('--accent').trim(); C.cream = css.getPropertyValue('--poster-cream').trim(); C.ink = css.getPropertyValue('--poster-ink').trim(); C.gold = css.getPropertyValue('--poster-yellow').trim(); C.blue = css.getPropertyValue('--poster-blue').trim(); C.track = css.getPropertyValue('--game-track').trim(); C.muted = css.getPropertyValue('--muted-foreground').trim(); C.line = css.getPropertyValue('--border').trim(); C.pale = css.getPropertyValue('--secondary').trim();
     if (!session) { engine.draw(context, engine.init(4)); return; }
     const current = engine.init(session.seed); state.current = current;
     let frame = 0, last = performance.now(), acc = 0, tick = 0;
@@ -116,7 +116,7 @@ export function VideoGame({ game, onStart, onFinish, rewardAvailable, onExit }: 
           <p className="text-xs text-muted-foreground">{engine?.hint ?? 'Play'} · 3 lives · levels get faster</p>
         </>}
         <Button onClick={() => void start()} disabled={busy || saving} size="lg">{busy || saving ? <Loader2 className="animate-spin" /> : over ? <RotateCcw /> : <Play />}{saving ? 'Saving result…' : busy ? 'Preparing…' : rewardAvailable ? 'Watch ad & play' : over ? 'Play again · practice' : 'Play · practice'}</Button>
-        <p className="text-xs text-muted-foreground">{rewardAvailable ? 'FLNT reward after verified play' : 'Practice · local scores only'}</p>
+        <p className="text-xs text-muted-foreground">{rewardAvailable ? 'X reward after verified play' : 'Practice · local scores only'}</p>
         {over && onExit && <Button variant="ghost" onClick={onExit}><ArrowLeft />Back to games</Button>}
       </div>}
       {session && !over && paused && <div className="video-game-overlay">

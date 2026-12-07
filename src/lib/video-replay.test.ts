@@ -29,3 +29,38 @@ describe('seeded video arcade replay', () => {
     expect(() => replayVideo('runner', 1, [1, 0, 361], 30)).toThrow('Invalid replay controls');
   });
 });
+
+describe('new arcade games', () => {
+  it('steers the plane with the shared pointer control', () => {
+    const engine = ENGINES['plane'];
+    if (!engine) throw new Error('Missing plane engine');
+    const state = engine.init(42);
+    for (let tick = 0; tick < 30; tick++) engine.step(state, 1 / 60, { px: 1, taps: [], swipe: 0 });
+    expect(state['x']).toBeGreaterThan(300);
+    expect(state.lives).toBe(3);
+  });
+
+  it('catches a red apple for five points', () => {
+    const engine = ENGINES['apple'];
+    if (!engine) throw new Error('Missing apple engine');
+    const state = engine.init(42);
+    state['x'] = 100;
+    state['items'] = [{ x: 100, y: 466, kind: 'red', v: 180 }];
+    engine.step(state, 1 / 60, { px: null, taps: [], swipe: 0 });
+    expect(state.score).toBe(5);
+    expect(state.lives).toBe(3);
+  });
+
+  it('drops a Plinko ball and pays eight points in the centre slot', () => {
+    const engine = ENGINES['plinko'];
+    if (!engine) throw new Error('Missing Plinko engine');
+    const state = engine.init(42);
+    engine.step(state, 1 / 60, { px: null, taps: [{ x: 180, y: 40 }], swipe: 0 });
+    expect(state['drops']).toBe(1);
+    expect(state['balls']).toHaveLength(1);
+    state['balls'] = [{ x: 180, y: 508, vx: 0, vy: 100 }];
+    engine.step(state, 1 / 60, { px: null, taps: [], swipe: 0 });
+    expect(state.score).toBe(8);
+    expect(state['balls']).toHaveLength(0);
+  });
+});

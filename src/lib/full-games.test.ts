@@ -87,8 +87,8 @@ describe('full arcade games', () => {
     expect(state['bricks'].every((b: { on: boolean }) => b.on)).toBe(true);
   });
 
-  it('keeps the coin as FLINT / FLNT, not the old currency', () => {
-    expect(COIN_SYMBOL).toBe('FLNT');
-    expect(COIN_NAME).toBe('FLINT');
+  it('uses X Empire / X as the selected currency', () => {
+    expect(COIN_SYMBOL).toBe('X');
+    expect(COIN_NAME).toBe('X Empire');
   });
 });

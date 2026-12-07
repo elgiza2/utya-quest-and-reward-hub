@@ -1,6 +1,6 @@
 import { seededRandom } from "@/lib/game-replay";
 /*
- * Fifteen FULL canvas games. Logical field is W×H; input is a pointer x and taps.
+ * Eighteen FULL canvas games. Logical field is W×H; input is a pointer x and taps.
  *
  * Every engine is a complete game, not a demo:
  *  - 3 lives (first hit never ends the run — a life is lost, the player gets
@@ -294,6 +294,153 @@ const timing: Engine = {
   draw(g, s) { bg(g); const cx = W / 2, cy = H / 2; const level = s.level ?? 1; const tol = Math.max(0.18, 0.32 - (level - 1) * 0.03); g.lineWidth = 18; g.strokeStyle = C.line; g.beginPath(); g.arc(cx, cy, 120, 0, 7); g.stroke(); g.strokeStyle = C.gold; g.beginPath(); g.arc(cx, cy, 120, s['zone'] - tol, s['zone'] + tol); g.stroke(); g.fillStyle = C.red; g.beginPath(); g.arc(cx + Math.cos(s['a']) * 120, cy + Math.sin(s['a']) * 120, 14, 0, 7); g.fill(); g.fillStyle = C.cream; g.font = '400 64px Anton'; g.textAlign = 'center'; g.fillText(String(s.score), cx, cy + 22); g.textAlign = 'left'; if (s['flash'] !== 0) { g.font = '700 16px sans-serif'; g.textAlign = 'center'; g.fillStyle = s['flash'] === 1 ? C.gold : s['flash'] === 2 ? C.cream : C.red; g.fillText(s['flash'] === 1 ? 'PERFECT' : s['flash'] === 2 ? 'HIT' : 'MISS', cx, cy + 90); g.textAlign = 'left'; } hud(g, s); },
 };
 
+const plane: Engine = {
+  hint: 'Drag to steer · dodge storm clouds',
+  init: (seed) => ({ ...base(seed), x: W / 2, clouds: [], rings: [], spawn: 0.4, ringSpawn: 1.2 }),
+  step(s, dt, i) {
+    tickInvuln(s, dt);
+    const level = 1 + Math.floor(s.t / 15); levelUp(s, level);
+    s['x'] = follow(s['x'], i.px, 540, dt); s['spawn'] -= dt; s['ringSpawn'] -= dt;
+    if (s['spawn'] <= 0) {
+      s['spawn'] = Math.max(0.34, 0.85 - (level - 1) * 0.06);
+      s['clouds'].push({ x: 28 + s['random']() * (W - 56), y: -30, r: 18 + s['random']() * 13, v: 150 + s.t * 2.5 + level * 12 });
+    }
+    if (s['ringSpawn'] <= 0) {
+      s['ringSpawn'] = 2.4;
+      s['rings'].push({ x: 28 + s['random']() * (W - 56), y: -20, v: 150 + level * 10 });
+    }
+    for (const cloud of s['clouds']) cloud.y += cloud.v * dt;
+    for (const ring of s['rings']) ring.y += ring.v * dt;
+    if (s['clouds'].some((cloud: any) => Math.hypot(cloud.x - s['x'], cloud.y - (H - 86)) < cloud.r + 18)) {
+      damage(s, () => { s['clouds'] = s['clouds'].filter((cloud: any) => Math.abs(cloud.y - (H - 86)) > 90); });
+    }
+    s['rings'] = s['rings'].filter((ring: any) => {
+      if (Math.hypot(ring.x - s['x'], ring.y - (H - 86)) < 29) { s.score += 5; s.combo += 1; return false; }
+      return ring.y < H + 30;
+    });
+    s['clouds'] = s['clouds'].filter((cloud: any) => cloud.y < H + 45);
+    s.score += dt * 4;
+  },
+  draw(g, s) {
+    bg(g, C.blue);
+    g.fillStyle = C.pale; g.globalAlpha = 0.16;
+    for (let k = 0; k < 6; k++) { g.beginPath(); g.arc(30 + k * 68, 90 + ((k * 91 + s.t * 24) % 390), 24 + k % 3 * 8, 0, 7); g.fill(); }
+    g.globalAlpha = 1;
+    for (const cloud of s['clouds']) {
+      g.fillStyle = C.muted; g.beginPath(); g.arc(cloud.x - cloud.r * 0.6, cloud.y, cloud.r * 0.7, 0, 7); g.arc(cloud.x + cloud.r * 0.45, cloud.y, cloud.r * 0.85, 0, 7); g.arc(cloud.x, cloud.y - cloud.r * 0.5, cloud.r, 0, 7); g.fill();
+      g.strokeStyle = C.red; g.lineWidth = 3; g.beginPath(); g.moveTo(cloud.x - 5, cloud.y + 8); g.lineTo(cloud.x + 3, cloud.y + 23); g.lineTo(cloud.x - 3, cloud.y + 23); g.lineTo(cloud.x + 8, cloud.y + 38); g.stroke();
+    }
+    for (const ring of s['rings']) { g.strokeStyle = C.gold; g.lineWidth = 7; g.beginPath(); g.arc(ring.x, ring.y, 18, 0, 7); g.stroke(); g.strokeStyle = C.cream; g.lineWidth = 2; g.beginPath(); g.arc(ring.x, ring.y, 18, 0, 7); g.stroke(); }
+    if (!(s.invuln > 0 && Math.floor(s.t * 8) % 2 === 0)) {
+      g.save(); g.translate(s['x'], H - 86); g.fillStyle = C.cream;
+      g.beginPath(); g.moveTo(0, -29); g.lineTo(8, -5); g.lineTo(31, 10); g.lineTo(31, 17); g.lineTo(7, 10); g.lineTo(5, 25); g.lineTo(13, 31); g.lineTo(13, 36); g.lineTo(0, 32); g.lineTo(-13, 36); g.lineTo(-13, 31); g.lineTo(-5, 25); g.lineTo(-7, 10); g.lineTo(-31, 17); g.lineTo(-31, 10); g.lineTo(-8, -5); g.closePath(); g.fill();
+      g.fillStyle = C.red; g.beginPath(); g.moveTo(0, -24); g.lineTo(5, -5); g.lineTo(-5, -5); g.closePath(); g.fill(); g.restore();
+    }
+    hud(g, s);
+  },
+};
+
+const drawApple = (g: CanvasRenderingContext2D, x: number, y: number, r: number, color: string, rotten = false) => {
+  g.save(); g.translate(x, y); g.fillStyle = color;
+  g.beginPath(); g.arc(-r * 0.38, 1, r * 0.7, 0, 7); g.arc(r * 0.38, 1, r * 0.7, 0, 7); g.fill();
+  g.fillRect(-r * 0.72, -1, r * 1.44, r * 0.75);
+  g.strokeStyle = C.ink; g.lineWidth = 2.5; g.beginPath(); g.moveTo(0, -r * 0.5); g.lineTo(r * 0.12, -r * 1.15); g.stroke();
+  g.fillStyle = rotten ? C.muted : C.gold; g.beginPath(); g.ellipse(r * 0.55, -r * 0.85, r * 0.45, r * 0.2, -0.45, 0, 7); g.fill();
+  if (rotten) { g.fillStyle = C.ink; g.beginPath(); g.arc(-r * 0.25, 0, 2, 0, 7); g.arc(r * 0.3, r * 0.25, 2.5, 0, 7); g.fill(); }
+  g.restore();
+};
+
+const apple: Engine = {
+  hint: 'Drag the basket · catch good apples',
+  init: (seed) => ({ ...base(seed), x: W / 2, items: [], spawn: 0.2 }),
+  step(s, dt, i) {
+    tickInvuln(s, dt);
+    const level = 1 + Math.floor(s.score / 45); s.level = level;
+    s['x'] = follow(s['x'], i.px, 680, dt); s['spawn'] -= dt;
+    if (s['spawn'] <= 0) {
+      s['spawn'] = Math.max(0.28, 0.72 - (level - 1) * 0.045);
+      const r = s['random']();
+      const kind = r < 0.11 ? 'gold' : r < Math.min(0.42, 0.25 + level * 0.025) ? 'rotten' : 'red';
+      s['items'].push({ x: 22 + s['random']() * (W - 44), y: -16, kind, v: 165 + s.t * 2.5 + level * 14, spin: s['random']() * 2 - 1 });
+    }
+    for (const item of s['items']) item.y += item.v * dt;
+    s['items'] = s['items'].filter((item: any) => {
+      if (item.y > H - 76 && item.y < H - 39 && Math.abs(item.x - s['x']) < 43) {
+        if (item.kind === 'rotten') damage(s);
+        else { const points = item.kind === 'gold' ? 15 : 5; s.score += points + (s.combo >= 5 ? 2 : 0); s.combo += 1; }
+        return false;
+      }
+      if (item.y > H + 10) { if (item.kind !== 'rotten') damage(s); return false; }
+      return true;
+    });
+  },
+  draw(g, s) {
+    bg(g, C.ink);
+    g.fillStyle = C.cream; g.globalAlpha = 0.12;
+    for (let y = 55; y < H; y += 70) g.fillRect(0, y, W, 1);
+    g.globalAlpha = 1;
+    for (const item of s['items']) drawApple(g, item.x, item.y, item.kind === 'gold' ? 14 : 12, item.kind === 'gold' ? C.gold : item.kind === 'rotten' ? C.muted : C.red, item.kind === 'rotten');
+    g.fillStyle = C.ink; g.beginPath(); g.roundRect(s['x'] - 45, H - 52, 90, 28, 7); g.fill();
+    g.strokeStyle = C.cream; g.lineWidth = 4; g.beginPath(); g.moveTo(s['x'] - 43, H - 48); g.lineTo(s['x'] - 35, H - 24); g.lineTo(s['x'] + 35, H - 24); g.lineTo(s['x'] + 43, H - 48); g.stroke();
+    hud(g, s);
+  },
+};
+
+const plinko: Engine = {
+  hint: 'Tap a lane to drop · centre pays ×8',
+  init: (seed) => {
+    const state = base(seed), pegs: { x: number; y: number }[] = [];
+    for (let row = 0; row < 7; row++) {
+      const count = row % 2 === 0 ? 6 : 5, gap = 56, start = row % 2 === 0 ? 40 : 68;
+      for (let col = 0; col < count; col++) pegs.push({ x: start + col * gap + (state.random() - 0.5) * 3, y: 116 + row * 48 });
+    }
+    return { ...state, balls: [], pegs, drops: 0, cooldown: 0 };
+  },
+  step(s, dt, i) {
+    tickInvuln(s, dt); s['cooldown'] -= dt;
+    const level = 1 + Math.floor(s['drops'] / 5); levelUp(s, level);
+    for (const tap of i.taps) {
+      if (s['cooldown'] > 0 || s['balls'].length >= 3 || s.over) continue;
+      s['balls'].push({ x: Math.max(14, Math.min(W - 14, tap.x)), y: 48, vx: 0, vy: 30 });
+      s['drops'] += 1; s['cooldown'] = 0.34;
+    }
+    for (const ball of s['balls']) {
+      ball.vy += (590 + (level - 1) * 35) * dt; ball.x += ball.vx * dt; ball.y += ball.vy * dt;
+      if (ball.x < 10) { ball.x = 10; ball.vx = Math.abs(ball.vx) * 0.72; }
+      if (ball.x > W - 10) { ball.x = W - 10; ball.vx = -Math.abs(ball.vx) * 0.72; }
+      for (const peg of s['pegs']) {
+        const dx = ball.x - peg.x, dy = ball.y - peg.y, distance = Math.hypot(dx, dy);
+        if (distance >= 13 || distance === 0) continue;
+        const nx = dx / distance, ny = dy / distance, dot = ball.vx * nx + ball.vy * ny;
+        ball.x = peg.x + nx * 13; ball.y = peg.y + ny * 13;
+        if (dot < 0) { ball.vx -= 1.72 * dot * nx; ball.vy -= 1.72 * dot * ny; }
+        ball.vx += (s['random']() - 0.5) * 24;
+      }
+    }
+    const values = [0, 2, 8, 2, 0];
+    s['balls'] = s['balls'].filter((ball: any) => {
+      if (ball.y < H - 32) return true;
+      const slot = Math.max(0, Math.min(4, Math.floor(ball.x / (W / 5)))), award = values[slot] ?? 0;
+      if (award === 0) damage(s);
+      else { s.score += award; s.combo += 1; }
+      return false;
+    });
+  },
+  draw(g, s) {
+    bg(g, C.ink);
+    g.fillStyle = C.cream; g.font = '700 12px sans-serif'; g.textAlign = 'center'; g.fillText('TAP TO DROP', W / 2, 55);
+    for (const peg of s['pegs']) { g.fillStyle = C.pale; g.beginPath(); g.arc(peg.x, peg.y, 5, 0, 7); g.fill(); g.fillStyle = C.blue; g.beginPath(); g.arc(peg.x - 1, peg.y - 1, 2, 0, 7); g.fill(); }
+    const values = [0, 2, 8, 2, 0];
+    for (let slot = 0; slot < 5; slot++) {
+      const x = slot * (W / 5); g.fillStyle = slot === 2 ? C.gold : slot === 1 || slot === 3 ? C.blue : C.red; g.globalAlpha = 0.8; g.fillRect(x + 2, H - 31, W / 5 - 4, 31); g.globalAlpha = 1;
+      g.fillStyle = slot === 2 ? C.ink : C.cream; g.font = '700 15px sans-serif'; g.textAlign = 'center'; g.fillText(values[slot] === 0 ? '×0' : `×${values[slot]}`, x + W / 10, H - 10);
+      if (slot > 0) { g.fillStyle = C.cream; g.fillRect(x - 1, H - 50, 2, 50); }
+    }
+    for (const ball of s['balls']) { g.fillStyle = C.gold; g.beginPath(); g.arc(ball.x, ball.y, 8, 0, 7); g.fill(); g.strokeStyle = C.cream; g.lineWidth = 2; g.beginPath(); g.arc(ball.x, ball.y, 5, 0, 7); g.stroke(); }
+    hud(g, s);
+  },
+};
+
 export const ENGINES: Record<string, Engine> = {
-  runner: lanesGame(false), flappy, snake, breakout, stack, shooter, rain: dodge(false), catch: catcher, whack, tiles, jumper, pong, asteroid: dodge(true), timing, lanes: lanesGame(true),
+  runner: lanesGame(false), flappy, snake, breakout, stack, shooter, rain: dodge(false), catch: catcher, whack, tiles, jumper, pong, asteroid: dodge(true), timing, lanes: lanesGame(true), plane, apple, plinko,
 };

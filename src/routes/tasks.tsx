@@ -18,9 +18,9 @@ export const Route = createFileRoute("/tasks")({
   head: () => ({
     meta: [
       { title: "Tasks — STONE Miner" },
-      { name: "description", content: "Complete partner and community tasks to earn FLNT rewards at live prices." },
+      { name: "description", content: "Complete partner and community tasks to earn X rewards at live prices." },
       { property: "og:title", content: "Tasks — STONE Miner" },
-      { property: "og:description", content: "Complete partner and community tasks to earn FLNT rewards at live prices." },
+      { property: "og:description", content: "Complete partner and community tasks to earn X rewards at live prices." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

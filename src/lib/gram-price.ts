@@ -1,10 +1,10 @@
 import { queryOptions, useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 
-/** GRAM is the native TON asset on STON.fi (the DEX that prices the coin); FLNT (FLINT) is the in-game coin's market. */
+/** GRAM is the native TON asset on STON.fi (the DEX that prices the coin); X (X Empire) is the in-game coin's market. */
 const STON_ASSET = "https://api.ston.fi/v1/assets/";
 export const GRAM_ADDRESS = "EQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAM9c";
-export const COIN_ADDRESS = "EQDQEUr0LPi8m6D6F0Wrvuok7tZbAcr0yn2Y7hK291MMzMjM";
+export const COIN_ADDRESS = "EQB4zZusHsbU2vVTPqjhlokIOoiZhEdCMT703CWEzhTOo__X";
 
 export const GRAM_SWAP_URL =
   `https://app.ston.fi/swap?chartVisible=false&ft=${GRAM_ADDRESS}&tt=${COIN_ADDRESS}&fa=%221%22`;
@@ -36,11 +36,11 @@ export const fetchPrices = async (): Promise<Prices> => {
 };
 
 export const pricesQuery = queryOptions({
-  // "FLNT" is part of the key on purpose: the coin was previously shown as
+  // "X" is part of the key on purpose: the coin was previously shown as
   // STON / HPO, so a bare ["prices", ...addresses] key could serve a cached
   // price fetched under the old currency name. Both contract addresses are
   // in the key too, so a persisted price can never cross currencies.
-  queryKey: ["prices", "FLNT", GRAM_ADDRESS, COIN_ADDRESS],
+  queryKey: ["prices", "X", GRAM_ADDRESS, COIN_ADDRESS],
   queryFn: fetchPrices,
   refetchInterval: 30_000,
   staleTime: 60_000,

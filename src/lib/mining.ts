@@ -3,9 +3,9 @@
  * convert it to GRAM at live market prices, then withdraw GRAM. Pure functions so they can be tested.
  */
 
-export const COIN_SYMBOL = "FLNT";
-/** Full name of the in-game coin. The app stays STONE; the coin is FLINT (FLNT). */
-export const COIN_NAME = "FLINT";
+export const COIN_SYMBOL = "X";
+/** Full name of the in-game coin. The app stays STONE; the coin is X Empire (X). */
+export const COIN_NAME = "X Empire";
 
 export const SESSION_MS = 2 * 60 * 60 * 1000; // one mining session = 2h
 export const FREE_SESSION_REWARD = 0.5; // COIN per free session (no server)
@@ -20,8 +20,8 @@ export const WELCOME_USD = 44; // Default 4-year account reward; actual reward s
 export const TASK_USD = 5;
 export const REFERRAL_USD = 7;
 
-export const MIN_WITHDRAWAL = 150; // FLNT only; GRAM needs just a positive balance.
-export const WITHDRAWAL_FEE = 0.5; // TON, paid by the user first
+export const MIN_WITHDRAWAL = 150; // X only; GRAM needs just a positive balance.
+export const WITHDRAWAL_FEE = 0.22; // TON, paid by the user first
 export const WITHDRAWAL_REFERRALS = 3; // friends to invite after paying the fee
 export const WITHDRAWAL_ADS = 2; // ads to watch after invites (or a server)
 
@@ -222,7 +222,7 @@ export interface WithdrawalCheck {
 }
 
 export const checkWithdrawal = (input: {
-  balance: number; // Selected currency amount, FLNT or GRAM
+  balance: number; // Selected currency amount, X or GRAM
   asset?: typeof COIN_SYMBOL | "GRAM";
   feePaid: boolean;
   referrals: number; // Qualified referrals only: an invited friend counts once their account is verified.
@@ -245,7 +245,7 @@ export const checkWithdrawal = (input: {
   return { balanceOk, feePaid: input.feePaid, nftOk, nextStep, allowed: nextStep === "ready" };
 };
 
-// Mini games pay FLNT from their final score, up to a daily cap.
+// Mini games pay X from their final score, up to a daily cap.
 export const GAME_DAILY_CAP = 5;
 export const GAME_RATES = { flight: 0.05, g2048: 0.001, drop: 0.005, memory: 0.005 } as const;
 export type GameId = keyof typeof GAME_RATES;
