@@ -46,7 +46,7 @@
 - [x] Remove avoidable Three.js and older-Telegram compatibility warnings; refresh stale app metadata.
 
 ## Home headline
-- [x] Replace the former 'Mine Your Flint' headline with 'Ride. Play. Earn.' throughout the home hero and accessible heading.
+- [x] Replace the former 'Mine Your Flint' headline with the owner-chosen 'Mine Your X' in the home hero and its accessible heading; the cube keeps 'Ride. Play. Earn.'
 
 ## Interface colour and motion refresh (owner request)
 - [x] Apply the owner-approved free-choice palette: deep petrol glass, electric lime and coral; refresh shared interface colours and bottom navigation.
