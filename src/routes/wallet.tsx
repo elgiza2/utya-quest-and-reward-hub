@@ -39,12 +39,12 @@ import { toast } from "sonner";
 export const Route = createFileRoute("/wallet")({
   head: () => ({
     meta: [
-      { title: "Wallet — UTYA Miner" },
+      { title: "Wallet — STONE Miner" },
       {
         name: "description",
         content: "Convert FLNT to GRAM at live prices and withdraw to your TON wallet.",
       },
-      { property: "og:title", content: "Wallet — UTYA Miner" },
+      { property: "og:title", content: "Wallet — STONE Miner" },
       {
         property: "og:description",
         content: "Convert FLNT to GRAM at live prices and withdraw to your TON wallet.",
@@ -115,7 +115,7 @@ function WalletPage() {
 
   return (
     <AppScreen>
-      <header className="mb-6"><p className="editorial-kicker mb-4 text-primary">UTYA / FINANCE</p><h1>Your wallet.</h1></header>
+      <header className="mb-6"><p className="editorial-kicker mb-4 text-primary">STONE / FINANCE</p><h1>Your wallet.</h1></header>
       <div className="mb-6 border-y border-border py-4"><p className="text-sm font-semibold">{now > 0 && withdrawalWindow(now).open ? 'Announced withdrawal date reached' : 'Withdrawals scheduled for 10 December'}</p><p className="mt-1 text-xs text-muted-foreground">Global opening: {WITHDRAWAL_OPEN_LABEL}. Verification fee: 0.5 TON, then an NFT purchase is required. Paying does not guarantee a payout. The payout service is not active yet.</p></div>
       <section className="pt-4 text-center" data-enter>
         <Button

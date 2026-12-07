@@ -11,16 +11,16 @@ import { BOT_URL, inviteLink } from "@/lib/bot";
 import { pricesQuery, usePrices } from "@/lib/gram-price";
 import { COIN_SYMBOL, REFERRAL_USD, usdToCoins } from "@/lib/mining";
 import { rewardImages } from "@/lib/reward-images";
-import referArt from "@/assets/pengu/refer-ducks.webp.asset.json";
+import referArt from "@/assets/horses/refer-horses.webp.asset.json";
 import { haptic, openTelegramLink } from "@/lib/telegram";
 
 export const Route = createFileRoute("/refer")({
   head: () => ({
     meta: [
-      { title: "Invite friends — UTYA Miner" },
-      { name: "description", content: "Share your UTYA Miner invite link and view referral rewards." },
-      { property: "og:title", content: "Invite friends — UTYA Miner" },
-      { property: "og:description", content: "Share your UTYA Miner invite link and view referral rewards." },
+      { title: "Invite friends — STONE Miner" },
+      { name: "description", content: "Share your STONE Miner invite link and view referral rewards." },
+      { property: "og:title", content: "Invite friends — STONE Miner" },
+      { property: "og:description", content: "Share your STONE Miner invite link and view referral rewards." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -65,10 +65,10 @@ function ReferPage() {
       <UserHeader balance={state.coins} />
 
       <section className="border-b border-border pb-6" data-enter>
-        <img src={referArt.url} alt="Two ducklings high-fiving" width={1200} height={675} className="float-right ml-3 aspect-square w-24 rounded-lg object-cover" />
+        <img src={referArt.url} alt="Two crystal horses touching foreheads" width={800} height={800} className="float-right ml-3 aspect-square w-24 rounded-lg object-cover" />
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <p className="text-xs font-semibold text-primary">UTYA / YOUR CREW</p><h1 className="mt-1 font-display text-3xl font-bold">Better together.</h1>
+            <p className="text-xs font-semibold text-primary">STONE / YOUR CREW</p><h1 className="mt-1 font-display text-3xl font-bold">Better together.</h1>
             <p className="mt-1 text-sm text-muted-foreground">Earn <span className="font-semibold text-accent">${REFERRAL_USD}</span> in {COIN_SYMBOL} per qualified friend</p>
             <p className="mt-3 font-display text-3xl font-bold tabular-nums">
               +{perFriend.toFixed(1)} <span className="text-symbol-gradient text-xl">{COIN_SYMBOL}</span>

@@ -25,15 +25,17 @@ export type S = Record<string, any> & { score: number; over: boolean; t: number;
 export type Engine = { init: (seed: number) => S; step: (s: S, dt: number, i: Input) => void; draw: (g: CanvasRenderingContext2D, s: S) => void; hint: string };
 const hit = (ax: number, ay: number, aw: number, ah: number, bx: number, by: number, bw: number, bh: number) => ax < bx + bw && ax + aw > bx && ay < by + bh && ay + ah > by;
 const bg = (g: CanvasRenderingContext2D, c = C.ink) => { g.fillStyle = c; g.fillRect(0, 0, W, H); };
-const duck = (g: CanvasRenderingContext2D, x: number, y: number, r = 14, c = C.gold) => {
+const steed = (g: CanvasRenderingContext2D, x: number, y: number, r = 14, c = C.gold) => {
+  // Chess-knight horse head facing right.
   g.save(); g.translate(x,y);
-  g.fillStyle=C.ink; g.globalAlpha=.2; g.beginPath(); g.ellipse(0,r*.8,r*1.15,r*.28,0,0,7);g.fill();g.globalAlpha=1;
-  g.fillStyle=c;g.beginPath();g.ellipse(-r*.15,r*.15,r*.9,r*.64,-.1,0,7);g.fill();
-  g.beginPath();g.arc(r*.28,-r*.48,r*.62,0,7);g.fill();
-  g.fillStyle=C.cream;g.globalAlpha=.55;g.beginPath();g.ellipse(-r*.35,r*.12,r*.43,r*.27,-.3,0,7);g.fill();g.globalAlpha=1;
-  g.fillStyle=C.red;g.beginPath();g.moveTo(r*.68,-r*.42);g.lineTo(r*1.25,-r*.23);g.lineTo(r*.7,-r*.1);g.fill();
-  g.fillStyle=C.ink;g.beginPath();g.arc(r*.47,-r*.58,r*.1,0,7);g.fill();
-  g.fillStyle=C.red;g.fillRect(-r*.45,r*.65,r*.32,r*.11);g.fillRect(r*.18,r*.65,r*.32,r*.11);g.restore();
+  g.fillStyle=C.ink; g.globalAlpha=.2; g.beginPath(); g.ellipse(0,r*.85,r*1.05,r*.26,0,0,7);g.fill();g.globalAlpha=1;
+  g.fillStyle=c;g.beginPath();
+  g.moveTo(-r*.75,r*.8);g.quadraticCurveTo(-r*.95,-r*.2,-r*.25,-r*.95);g.lineTo(-r*.05,-r*1.3);g.lineTo(r*.2,-r*.95);
+  g.quadraticCurveTo(r*.85,-r*.7,r*1.1,r*.0);g.lineTo(r*.95,r*.3);g.quadraticCurveTo(r*.45,r*.15,r*.2,r*.1);
+  g.quadraticCurveTo(r*.35,r*.5,r*.6,r*.8);g.closePath();g.fill();
+  g.fillStyle=C.cream;g.globalAlpha=.55;g.beginPath();g.moveTo(-r*.7,r*.6);g.quadraticCurveTo(-r*.85,-r*.2,-r*.3,-r*.85);g.quadraticCurveTo(-r*.5,-r*.1,-r*.35,r*.6);g.fill();g.globalAlpha=1;
+  g.fillStyle=C.ink;g.beginPath();g.arc(r*.35,-r*.45,r*.1,0,7);g.fill();g.beginPath();g.arc(r*.92,r*.08,r*.06,0,7);g.fill();
+  g.restore();
 };
 const box = (g: CanvasRenderingContext2D, c: string, x: number, y: number, w: number, h: number) => { g.fillStyle = c; g.fillRect(x, y, w, h); };
 const follow = (cur: number, px: number | null, sp: number, dt: number) => px == null ? cur : cur + Math.max(-sp * dt, Math.min(sp * dt, px * W - cur));
@@ -91,7 +93,7 @@ const lanesGame = (car: boolean): Engine => ({
     }
     const x=s['lane']*120+60;
     if (s.invuln > 0 && Math.floor(s.t * 8) % 2 === 0) { /* blink while invulnerable */ }
-    else if(car){box(g,C.cream,x-22,H-120,44,64);box(g,C.blue,x-16,H-109,32,17);box(g,C.red,x-18,H-62,8,4);box(g,C.red,x+10,H-62,8,4);}else duck(g,x,H-95,24);
+    else if(car){box(g,C.cream,x-22,H-120,44,64);box(g,C.blue,x-16,H-109,32,17);box(g,C.red,x-18,H-62,8,4);box(g,C.red,x+10,H-62,8,4);}else steed(g,x,H-95,24);
     hud(g, s);
   },
 });
@@ -109,7 +111,7 @@ const flappy: Engine = {
     s['pipes'] = s['pipes'].filter((p: any) => p.x > -60);
     if (s['y'] > H || s['y'] < 0) damage(s, () => { s['y'] = H / 2; s['v'] = 0; s['pipes'] = []; });
   },
-  draw(g, s) { bg(g, C.blue); for (const p of s['pipes']) { box(g, C.cream, p.x, 0, 56, p.gap); box(g, C.cream, p.x, p.gap + 150, 56, H); } if (!(s.invuln > 0 && Math.floor(s.t * 8) % 2 === 0)) duck(g, 80, s['y'], 15); hud(g, s); },
+  draw(g, s) { bg(g, C.blue); for (const p of s['pipes']) { box(g, C.cream, p.x, 0, 56, p.gap); box(g, C.cream, p.x, p.gap + 150, 56, H); } if (!(s.invuln > 0 && Math.floor(s.t * 8) % 2 === 0)) steed(g, 80, s['y'], 15); hud(g, s); },
 };
 
 const snake: Engine = {
@@ -200,7 +202,7 @@ const dodge = (space: boolean): Engine => ({
     s['gems'] = s['gems'].filter((gm: any) => { if (Math.hypot(gm.x - s['x'], gm.y - (H - 70)) < 26) { s.combo += 1; s.score += 5; return false; } return gm.y < H + 30; });
     s['drops'] = s['drops'].filter((d: any) => d.y < H + 30); s.score += dt * 8;
   },
-  draw(g, s) { bg(g, space ? C.ink : C.cream); for (const d of s['drops']) { g.fillStyle = space ? C.muted : C.red; g.beginPath(); g.arc(d.x, d.y, d.r, 0, 7); g.fill(); } for (const gm of s['gems']) { g.fillStyle = C.gold; g.beginPath(); g.arc(gm.x, gm.y, 10, 0, 7); g.fill(); } if (!(s.invuln > 0 && Math.floor(s.t * 8) % 2 === 0)) duck(g, s['x'], H - 70, 14); hud(g, s); },
+  draw(g, s) { bg(g, space ? C.ink : C.cream); for (const d of s['drops']) { g.fillStyle = space ? C.muted : C.red; g.beginPath(); g.arc(d.x, d.y, d.r, 0, 7); g.fill(); } for (const gm of s['gems']) { g.fillStyle = C.gold; g.beginPath(); g.arc(gm.x, gm.y, 10, 0, 7); g.fill(); } if (!(s.invuln > 0 && Math.floor(s.t * 8) % 2 === 0)) steed(g, s['x'], H - 70, 14); hud(g, s); },
 });
 
 const catcher: Engine = {
@@ -220,7 +222,7 @@ const catcher: Engine = {
 };
 
 const whack: Engine = {
-  hint: 'Tap the ducks before they hide',
+  hint: 'Tap the horses before they hide',
   init: (seed) => ({ ...base(seed), up: -1, timer: 0, golden: false }),
   step(s, dt, i) {
     tickInvuln(s, dt);
@@ -229,7 +231,7 @@ const whack: Engine = {
     for (const t of i.taps) { const k = Math.floor((t.y - 90) / 140) * 3 + Math.floor(t.x / 120); if (k === s['up']) { s.score += s['golden'] ? 15 : 5; s.combo += 1; s['up'] = -1; s['golden'] = false; s['timer'] = 0.15; } }
     if (s['timer'] <= 0) { if (s['up'] >= 0) damage(s); if (!s.over) { s['golden'] = s['random']() < 0.15; s['up'] = s['random']() < 0.9 ? Math.floor(s['random']() * 9) : -1; s['timer'] = Math.max(0.45, 1.1 - s.t / 60 - (level - 1) * 0.06); } }
   },
-  draw(g, s) { bg(g, C.cream); for (let k = 0; k < 9; k++) { const x = (k % 3) * 120 + 60, y = Math.floor(k / 3) * 140 + 160; g.fillStyle = C.ink; g.beginPath(); g.ellipse(x, y + 30, 46, 16, 0, 0, 7); g.fill(); if (k === s['up']) { duck(g, x, y, 30); if (s['golden']) { g.strokeStyle = C.gold; g.lineWidth = 3; g.beginPath(); g.arc(x, y, 40, 0, 7); g.stroke(); } } } hud(g, s); },
+  draw(g, s) { bg(g, C.cream); for (let k = 0; k < 9; k++) { const x = (k % 3) * 120 + 60, y = Math.floor(k / 3) * 140 + 160; g.fillStyle = C.ink; g.beginPath(); g.ellipse(x, y + 30, 46, 16, 0, 0, 7); g.fill(); if (k === s['up']) { steed(g, x, y, 30); if (s['golden']) { g.strokeStyle = C.gold; g.lineWidth = 3; g.beginPath(); g.arc(x, y, 40, 0, 7); g.stroke(); } } } hud(g, s); },
 };
 
 const tiles: Engine = {
@@ -259,7 +261,7 @@ const jumper: Engine = {
     if (s['y'] < H / 2) { const d = H / 2 - s['y']; s['y'] = H / 2; s.score += d / 10; for (const p of s['plats']) { p.y += d; if (p.y > H) { p.y -= 8 * 70; p.x = s['random']() * (W - 70); p.mx = level >= 2 && s['random']() < 0.4 ? (s['random']() < 0.5 ? -50 : 50) : 0; p.brk = level >= 3 && s['random']() < 0.25; } } }
     if (s['y'] > H) damage(s, () => { s['y'] = H - 100; s['v'] = -500; s['x'] = W / 2; s['plats'] = Array.from({ length: 8 }, (_, k) => ({ x: s['random']() * (W - 70), y: H - 40 - k * 70, mx: 0, brk: false })); });
   },
-  draw(g, s) { bg(g, C.blue); for (const p of s['plats']) box(g, p.brk ? C.red : p.mx ? C.gold : C.cream, p.x, p.y, 70, 10); if (!(s.invuln > 0 && Math.floor(s.t * 8) % 2 === 0)) duck(g, s['x'], s['y'] - 14, 14); hud(g, s); },
+  draw(g, s) { bg(g, C.blue); for (const p of s['plats']) box(g, p.brk ? C.red : p.mx ? C.gold : C.cream, p.x, p.y, 70, 10); if (!(s.invuln > 0 && Math.floor(s.t * 8) % 2 === 0)) steed(g, s['x'], s['y'] - 14, 14); hud(g, s); },
 };
 
 const pong: Engine = {

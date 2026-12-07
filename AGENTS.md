@@ -51,6 +51,8 @@ use the editor.
 - Store product media uses immutable video/poster asset pairs with visibility-aware playback and reduced-motion posters to avoid multiple hidden loops on phones.
 - Paid game attempts and timed boosts are delivered atomically from server-verified TON events with order-specific comments and unique event IDs, never from wallet submission alone.
 - New visual roles use global semantic tokens and bundled sans-serif typography so all screens share the refreshed mobile design.
+- The glass look (black field, white hairlines, bundled Poppins) lives in the tokens and the override block at the end of src/styles.css; restyle there, not per page, so screens stay consistent.
+- The home glass cube (three.js) is a lazy client-only scene behind ClientOnly, paused off-screen, with an HTML fallback, because WebGL cannot run during SSR and must not drain phones.
 - Shared navigation and semantic design tokens define the editorial shell; legacy background media stays unmounted because the replacement visual direction uses flat poster fields.
 
 - The announced withdrawal date is shared configuration, not an entitlement; keep fee collection disabled when payout fulfillment is unavailable so the UI never sells a guaranteed unlock.

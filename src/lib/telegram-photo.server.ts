@@ -20,7 +20,7 @@ export async function sendTelegramPhoto(
   if (bytes.byteLength > 10 * 1024 * 1024) throw new Error("Bot image is too large.");
   const form = new FormData();
   form.set("chat_id", String(chatId));
-  form.set("photo", new Blob([bytes], { type: "image/jpeg" }), "pengu-welcome.jpg");
+  form.set("photo", new Blob([bytes], { type: "image/jpeg" }), "stone-welcome.jpg");
   form.set("caption", caption);
   form.set("parse_mode", "HTML");
   form.set("reply_markup", JSON.stringify({ inline_keyboard: keyboard }));

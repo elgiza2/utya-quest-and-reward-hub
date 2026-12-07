@@ -28,10 +28,10 @@ const media = {
 };
 export const Route = createFileRoute('/shop')({
   head: () => ({ meta: [
-    { title: 'TON shop — UTYA Miner' },
-    { name: 'description', content: 'Animated UTYA mystery packs, extra arcade plays and 24-hour mining boosts, purchased with TON.' },
-    { property: 'og:title', content: 'TON shop — UTYA Miner' },
-    { property: 'og:description', content: 'Browse UTYA extra plays, mystery packs and mining boosts. Delivery follows verified TON payment.' },
+    { title: 'TON shop — STONE Miner' },
+    { name: 'description', content: 'Animated STONE mystery packs, extra arcade plays and 24-hour mining boosts, purchased with TON.' },
+    { property: 'og:title', content: 'TON shop — STONE Miner' },
+    { property: 'og:description', content: 'Browse STONE extra plays, mystery packs and mining boosts. Delivery follows verified TON payment.' },
     { property: 'og:type', content: 'website' },
     { name: 'twitter:card', content: 'summary_large_image' },
   ] }), component: ShopPage,
@@ -58,7 +58,7 @@ function ShopPage() {
     setBusy(product);
     try {
       if (!address) { await ton.openModal(); return; }
-      if (!initData) { toast.info('Open UTYA from Telegram to associate your purchase with your account.'); return; }
+      if (!initData) { toast.info('Open STONE from Telegram to associate your purchase with your account.'); return; }
       const order = await create({ data: { initData, product } });
       await orders.refetch();
       await ton.sendTransaction(order.transaction);
@@ -69,7 +69,7 @@ function ShopPage() {
   };
   return <AppScreen>
     <UserHeader balance={state.coins}/>
-    <header className="mb-6 flex items-center justify-between gap-4"><div><p className="mb-1 text-xs font-semibold text-primary">UTYA / TON STORE</p><h1 className="text-3xl">Small price. More play.</h1></div><ShoppingBag className="size-8 shrink-0 text-primary"/></header>
+    <header className="mb-6 flex items-center justify-between gap-4"><div><p className="mb-1 text-xs font-semibold text-primary">STONE / TON STORE</p><h1 className="text-3xl">Small price. More play.</h1></div><ShoppingBag className="size-8 shrink-0 text-primary"/></header>
     <div className="mb-6 flex flex-wrap justify-between gap-4 border-y border-border py-4">
       <div className="flex items-center gap-3"><Ticket className="size-5 text-accent"/><div><p className="text-xs text-muted-foreground">Extra plays</p><p className="text-lg font-semibold">{state.extraAttempts ?? 0}</p></div></div>
       <div className="flex items-center gap-3"><Zap className="size-5 text-accent"/><div><p className="text-xs text-muted-foreground">Mining boost</p><p className="text-sm font-semibold">{boosted ? `2× active · ${boostHours}h left` : 'Not active'}</p></div></div>

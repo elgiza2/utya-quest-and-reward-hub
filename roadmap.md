@@ -34,3 +34,8 @@
 - [ ] After publishing: replace the old address utya-miner.lovable.app in bot.ts and tonconnect.ts with the new one.
 - [x] Existing player records: skipped by the owner; app starts empty (can import later from exports).
 - [ ] MONETAG_POSTBACK_SECRET for rewarded ads — waits on the owner.
+
+## Glass redesign + horses (Dec 2026)
+- [x] Black/white glass look on all pages with the 3D glass cube hero on home (in-game canvases keep their own colours).
+- [x] Replace duck characters with elegant horse art and names (15 game cover screenshots still show the old gameplay captures).
+- [ ] Find a well-known, distinctive coin to replace FLNT and propose it to the owner (owner picks before any switch).

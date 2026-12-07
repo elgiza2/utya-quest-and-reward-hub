@@ -55,12 +55,12 @@ export const accountAgeRewardUsd = (years: number): number => {
 };
 export const SERVER_REWARD_PER_TON = 0.5;
 const NFTS: readonly [string, string, number][] = [
-  ["Royal Duck", "Common", 1], ["Cool Duck", "Common", 3], ["DJ Duck", "Uncommon", 5],
-  ["Astro Duck", "Uncommon", 8], ["Blossom Duck", "Rare", 12], ["Pirate Duck", "Rare", 18],
-  ["Wizard Duck", "Epic", 25], ["Cyber Duck", "Epic", 35], ["Prism Duck", "Legendary", 50],
+  ["Royal Stallion", "Common", 1], ["Crystal Mustang", "Common", 3], ["Chrome Charger", "Uncommon", 5],
+  ["Astral Pegasus", "Uncommon", 8], ["Blossom Mare", "Rare", 12], ["Noble Friesian", "Rare", 18],
+  ["Mystic Unicorn", "Epic", 25], ["Cyber Steed", "Epic", 35], ["Prism Pegasus", "Legendary", 50],
 ];
 export const SERVER_COUNT = NFTS.length;
-/** The 9 Duck NFTs. Ids keep the old `server-N` form so earlier purchases still count. */
+/** The 9 Horse NFTs. Ids keep the old `server-N` form so earlier purchases still count. */
 export const SERVERS = NFTS.map(([name, rarity, priceTon], index) => ({
   id: `server-${index + 1}`,
   name,

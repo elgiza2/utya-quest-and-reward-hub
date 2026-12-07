@@ -13,10 +13,10 @@ import { serverPurchaseTx, shortAddress } from "@/lib/payments";
 
 export const Route = createFileRoute("/servers")({
   head: () => ({ meta: [
-    { title: "Duck NFTs — UTYA" },
-    { name: "description", content: "Collect 9 Duck NFTs from 1 TON. Each NFT boosts your FLNT mining." },
-    { property: "og:title", content: "Duck NFTs — UTYA" },
-    { property: "og:description", content: "Collect 9 Duck NFTs that boost your FLNT mining." },
+    { title: "Horse NFTs — STONE" },
+    { name: "description", content: "Collect 9 Horse NFTs from 1 TON. Each NFT boosts your FLNT mining." },
+    { property: "og:title", content: "Horse NFTs — STONE" },
+    { property: "og:description", content: "Collect 9 Horse NFTs that boost your FLNT mining." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
   ] }),
@@ -76,7 +76,7 @@ function ServersPage() {
         >
           <div className="poster-nft">
             <img src={serverImages[nft.imageIndex]?.url} alt={nft.name} className="h-full w-full object-cover transition duration-500 group-hover:scale-105" loading="lazy" />
-            <span className="poster-edition">UTYA / {String(nft.imageIndex + 1).padStart(2, "0")}<br/>{nft.rarity.toUpperCase()}</span><span className="poster-title">{["NOIR", "ORBIT", "SCARLET", "GOLD", "COBALT", "CHROME", "FOLD", "EMBER", "ICON"][nft.imageIndex]}</span>
+            <span className="poster-edition">STONE / {String(nft.imageIndex + 1).padStart(2, "0")}<br/>{nft.rarity.toUpperCase()}</span><span className="poster-title">{["ONYX", "CRYSTAL", "CHROME", "ASTRAL", "BLOSSOM", "FRIESIAN", "MYSTIC", "CYBER", "PRISM"][nft.imageIndex]}</span>
             {isOwned && <span className="absolute right-2 top-2 flex h-6 w-6 items-center justify-center rounded-full bg-success text-primary-foreground"><Check className="h-3.5 w-3.5" /></span>}
           </div>
           <div className="nft-details">
@@ -93,7 +93,7 @@ function ServersPage() {
     <Dialog open={selected != null && !modalOpen} onOpenChange={(open) => { if (!open && !busy) setSelectedId(null); }}>
       <DialogContent className="max-h-[90dvh] w-[calc(100%-2rem)] max-w-sm overflow-y-auto" onInteractOutside={(event) => { if (busy) event.preventDefault(); }}>
         <DialogTitle className="font-display">{submitted ? "Transaction submitted" : selected?.name}</DialogTitle>
-        <DialogDescription>{submitted ? "Saved on this device. Blockchain confirmation and real payouts are not available yet." : `${selected?.rarity ?? ""} Duck NFT · approve the purchase in your TON wallet.`}</DialogDescription>
+        <DialogDescription>{submitted ? "Saved on this device. Blockchain confirmation and real payouts are not available yet." : `${selected?.rarity ?? ""} Horse NFT · approve the purchase in your TON wallet.`}</DialogDescription>
         {selected && <>
           <img src={serverImages[selected.imageIndex]?.url} alt={selected.name} className="mx-auto aspect-[3/4] w-48 object-cover" />
           <dl className="space-y-2.5 rounded-2xl bg-secondary/60 p-4 text-sm">

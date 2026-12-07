@@ -1,7 +1,7 @@
 import type { QueryClient } from "@tanstack/react-query";
-import homeArt from "@/assets/pengu/home-ducks.webp.asset.json";
-import referArt from "@/assets/pengu/refer-ducks.webp.asset.json";
-import tasksArt from "@/assets/pengu/tasks-duck.webp.asset.json";
+import homeArt from "@/assets/nft/poster-horse-1.webp.asset.json";
+import referArt from "@/assets/horses/refer-horses.webp.asset.json";
+import tasksArt from "@/assets/horses/tasks-horse.webp.asset.json";
 import flightArt from "@/assets/arcade/drop-rush.png.asset.json";
 import g2048Art from "@/assets/arcade/memory-match.png.asset.json";
 

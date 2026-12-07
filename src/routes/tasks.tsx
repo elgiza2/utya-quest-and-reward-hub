@@ -11,15 +11,15 @@ import { COIN_SYMBOL, TASK_USD, usdToCoins } from "@/lib/mining";
 import { type GramTask } from "@/lib/tasks";
 import { useTasks } from "@/hooks/use-tasks";
 import { rewardImages } from "@/lib/reward-images";
-import tasksArt from "@/assets/pengu/tasks-duck.webp.asset.json";
+import tasksArt from "@/assets/horses/tasks-horse.webp.asset.json";
 import { haptic, openTelegramLink } from "@/lib/telegram";
 
 export const Route = createFileRoute("/tasks")({
   head: () => ({
     meta: [
-      { title: "Tasks — UTYA Miner" },
+      { title: "Tasks — STONE Miner" },
       { name: "description", content: "Complete partner and community tasks to earn FLNT rewards at live prices." },
-      { property: "og:title", content: "Tasks — UTYA Miner" },
+      { property: "og:title", content: "Tasks — STONE Miner" },
       { property: "og:description", content: "Complete partner and community tasks to earn FLNT rewards at live prices." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -43,10 +43,10 @@ function TasksPage() {
       <UserHeader balance={state.coins} />
 
       <section className="mb-6 border-b border-border pb-6" data-enter>
-        <img src={tasksArt.url} alt="Duckling with a task checklist" width={1200} height={675} className="float-right ml-3 aspect-square w-24 rounded-lg object-cover" />
+        <img src={tasksArt.url} alt="Glass chess knight" width={800} height={800} className="float-right ml-3 aspect-square w-24 rounded-lg object-cover" />
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <p className="text-xs font-semibold text-primary">UTYA / MISSIONS</p><h1 className="mt-1 font-display text-3xl font-bold">Make it count.</h1>
+            <p className="text-xs font-semibold text-primary">STONE / MISSIONS</p><h1 className="mt-1 font-display text-3xl font-bold">Make it count.</h1>
             <p className="mt-1 text-sm text-muted-foreground">
               {left === 0 ? "All tasks completed" : `${left} open · ${reward.toFixed(1)} ${COIN_SYMBOL} per task`}
             </p>

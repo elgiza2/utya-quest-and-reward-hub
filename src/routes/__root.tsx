@@ -94,7 +94,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content:
           "width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover",
       },
-      { name: "theme-color", content: "#e10600" },
+      { name: "theme-color", content: "#000000" },
       { title: "STONE — Ston Currency Compass" },
       { name: "description", content: "Mine FLNT with STONE on Telegram and cash out in GRAM." },
       { property: "og:title", content: "STONE — Ston Currency Compass" },

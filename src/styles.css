@@ -1,15 +1,18 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
-@import "@fontsource-variable/dm-sans";
-@import "@fontsource/anton/latin-400.css";
-@import "@fontsource/barlow-condensed/latin-600.css";
+@import "@fontsource/poppins/latin-300.css";
+@import "@fontsource/poppins/latin-400.css";
+@import "@fontsource/poppins/latin-500.css";
+@import "@fontsource/poppins/latin-600.css";
+@import "@fontsource/poppins/latin-700.css";
+@import "@fontsource/poppins/latin-800.css";
 
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-sans: "DM Sans Variable", "Helvetica Neue", sans-serif;
-  --font-display: "Anton", "Barlow Condensed", Impact, sans-serif;
+  --font-sans: "Poppins", "Helvetica Neue", sans-serif;
+  --font-display: "Poppins", "Helvetica Neue", sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -56,27 +59,30 @@
      mining, games, tasks, shop, wallet, referrals, servers) reads the same
      --poster-* / --primary values, so the poster look is one system, not
      per-page styling. */
-  --background: #0b0b0b;
-  --foreground: #f6f0dd;
-  --card: #171715;
-  --popover: #171715;
-  --primary: #e10600;
+  /* Glass system: pure black field, white type and hairlines, light only
+     from glass edges. Every screen reads these tokens. */
+  --background: #000000;
+  --foreground: #ffffff;
+  --card: #0a0a0a;
+  --popover: #0a0a0a;
+  --primary: #ffffff;
   --primary-end: var(--primary);
-  --primary-foreground: #fff8ea;
-  --secondary: #262622;
-  --muted: #262622;
-  --muted-foreground: #aaa99e;
-  --accent: #f5b700;
-  --accent-foreground: #10100f;
-  --success: #a7cc96;
-  --destructive: #ff6057;
-  --border: #393931;
-  --poster-red: #e10600;
-  --poster-blue: #112eae;
-  --poster-yellow: #f5b700;
-  --poster-cream: #f6f0dd;
-  --poster-ink: #0b0b0b;
-  --game-track: #681d1a;
+  --primary-foreground: #000000;
+  --secondary: #161616;
+  --muted: #161616;
+  --muted-foreground: #9c9c9c;
+  --accent: #cfe0ff;
+  --accent-foreground: #000000;
+  --success: #b7f0c0;
+  --destructive: #ff6b6b;
+  --border: #2b2b2b;
+  --hairline: rgba(255, 255, 255, 0.85);
+  --poster-red: #000000;
+  --poster-blue: #7da2ff;
+  --poster-yellow: #ffffff;
+  --poster-cream: #ffffff;
+  --poster-ink: #000000;
+  --game-track: #2b2b2b;
   --stone-sheen: transparent;
   --stone-glow: transparent;
   --shadow-primary: none;
@@ -514,3 +520,60 @@ html, body { height:100%; overflow:hidden; font-size:100%; }
 .game-hud { background:var(--poster-red); color:var(--poster-cream); }
 .game-hud .text-muted-foreground { color:color-mix(in oklab, var(--poster-cream) 82%, transparent); }
 
+
+
+/* Glass system overrides: Poppins weights, white hairline frames, inverting
+   controls and outlined numerals shared by every screen. */
+h1, h2, h3, .font-display, .stone-main .font-display, .editorial-headline, .anime-title { font-weight:800; letter-spacing:-0.02em; }
+.stone-main h1, .stone-main h2, .stone-main h3 { font-weight:800; }
+.stone-main button, .stone-surface, .liquid-glass { border-radius:6px; }
+.editorial-brand { display:flex; align-items:center; gap:8px; font-size:20px; font-weight:700; letter-spacing:-0.01em; }
+.editorial-brand::before { content:''; width:14px; height:28px; background:var(--foreground); border-radius:0 14px 14px 0; }
+.editorial-brand span { color:var(--muted-foreground); font-weight:400; }
+.editorial-top-links a { position:relative; font-size:13px; font-weight:500; text-transform:none; }
+.editorial-top-links a::after { content:''; position:absolute; left:0; right:0; bottom:-4px; height:1px; background:currentColor; transform:scaleX(0); transform-origin:right; transition:transform .35s ease; }
+.editorial-top-links a:hover::after, .editorial-top-links a[data-active=true]::after { transform:scaleX(1); transform-origin:left; }
+.editorial-mobile-menu a { font-size:32px; font-weight:800; }
+.editorial-kicker, .anime-kicker { letter-spacing:.2em; font-weight:500; }
+.editorial-ledger .balance { font-weight:800; }
+.poster-nft, .arcade-cover, .arcade-feature, .video-game-overlay { border:1.5px solid var(--hairline); border-radius:6px; }
+.poster-nft .poster-title { font-size:34px; font-weight:800; text-shadow:0 2px 18px #000; }
+.arcade-cover-name { font-size:18px; font-weight:700; min-height:56px; }
+.arcade-feature h1 { font-weight:800; }
+.stone-progress { border-radius:999px; }
+.outline-numeral { color:transparent; -webkit-text-stroke:1.5px var(--hairline); font-weight:400; letter-spacing:-0.02em; line-height:1; user-select:none; }
+.editorial-home-layout { grid-template-columns:1fr; }
+.home-ledger-grid { display:grid; grid-template-columns:minmax(0,340px) minmax(0,1fr); gap:32px; align-items:start; }
+@media(max-width:899px) { .home-ledger-grid { grid-template-columns:1fr; } .home-ledger-grid > .poster-nft { display:none; } }
+
+/* Glass hero (home): WebGL canvas with a refracting cube behind an HTML overlay. */
+.gh { --pad-x:clamp(16px,4vw,48px); position:relative; width:100%; height:min(78svh,640px); min-height:440px; overflow:hidden; background:var(--background); border:1.5px solid var(--border); border-radius:6px; }
+.gh canvas { position:absolute; inset:0; width:100%; height:100%; display:block; cursor:grab; touch-action:pan-y; }
+.gh canvas.dragging { cursor:grabbing; }
+.gh-ui { position:absolute; inset:0; pointer-events:none; z-index:2; }
+.gh-ui a, .gh-ui button { pointer-events:auto; }
+.gh-fallback { position:absolute; inset:0; display:grid; place-items:center; text-align:center; font-size:clamp(48px,12vw,120px); font-weight:800; line-height:1.07; color:#e9e9e9; }
+.gh-arrows { position:absolute; top:14%; right:calc(var(--pad-x) + 56px); display:flex; gap:20px; transform:translateY(-50%); }
+.gh .gh-arrow { width:38px; height:38px; padding:0; border-radius:50%; border:2.5px solid var(--foreground); background:transparent; color:var(--foreground); display:grid; place-items:center; transition:background .25s, color .25s; }
+.gh-arrow svg { width:18px; height:18px; }
+.gh .gh-arrow:hover { background:var(--foreground); color:var(--background); }
+.gh-dots { position:absolute; right:calc(var(--pad-x) - 7px); top:49.4%; transform:translateY(-50%); display:flex; flex-direction:column; gap:26px; }
+.gh .gh-dot { width:14px; height:14px; padding:0; border-radius:50%; border:2px solid var(--foreground); background:var(--foreground); transition:background .25s; }
+.gh .gh-dot[data-active=true] { background:transparent; }
+.gh-tagline { position:absolute; left:var(--pad-x); bottom:clamp(28px,6vh,56px); margin:0; font-size:clamp(20px,2.65vw,38px); line-height:1.2; font-weight:300; letter-spacing:-0.01em; }
+.gh-tagline strong { font-weight:700; display:block; }
+.gh-cta-row { position:absolute; left:45.6%; right:-1vw; top:86%; transform:translateY(-50%); display:flex; align-items:center; }
+.gh .gh-cta { flex:none; padding:0 15px; height:48px; display:inline-flex; align-items:center; border:1.5px solid var(--hairline); border-radius:6px; background:rgba(0,0,0,.15); color:var(--foreground); font-size:14px; font-weight:400; transition:background .25s, color .25s; }
+.gh .gh-cta:hover { background:var(--foreground); color:var(--background); }
+.gh-cta-line { flex:1; height:1.5px; background:var(--hairline); min-width:40px; }
+.gh-count { flex:none; font-size:clamp(120px,17vw,260px); transform:translateY(6%); }
+.gh-loader { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); font-size:12px; letter-spacing:.2em; text-transform:uppercase; opacity:.6; transition:opacity .6s; }
+.gh-loader[data-done=true] { opacity:0; }
+@media (max-width:900px) {
+  .gh-arrows { right:var(--pad-x); top:11%; gap:14px; }
+  .gh-tagline { bottom:clamp(110px,18vh,150px); }
+  .gh-cta-row { left:var(--pad-x); right:-3vw; top:auto; bottom:20px; transform:none; }
+  .gh-count { font-size:clamp(96px,22vw,160px); }
+  .gh-dots { gap:20px; right:14px; }
+  .gh .gh-dot { width:10px; height:10px; }
+}

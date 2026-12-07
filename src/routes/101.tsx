@@ -21,11 +21,11 @@ import type { GramTask } from "@/lib/tasks";
 export const Route = createFileRoute("/101")({
   head: () => ({
     meta: [
-      { title: "Admin — Utya" },
-      { name: "description", content: "Secure Utya task management and statistics." },
+      { title: "Admin — STONE" },
+      { name: "description", content: "Secure STONE task management and statistics." },
       { name: "robots", content: "noindex, nofollow" },
-      { property: "og:title", content: "Admin — Utya" },
-      { property: "og:description", content: "Secure Utya task management and statistics." },
+      { property: "og:title", content: "Admin — STONE" },
+      { property: "og:description", content: "Secure STONE task management and statistics." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],

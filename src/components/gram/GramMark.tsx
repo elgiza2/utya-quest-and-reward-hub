@@ -1,4 +1,4 @@
-/** UTYA rounded U mark. */
+/** STONE rounded U mark. */
 export function GramMark({ className }: { className?: string }) {
   return <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
     <rect x="2" y="2" width="44" height="44" rx="14" fill="currentColor" />

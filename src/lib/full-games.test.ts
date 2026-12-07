@@ -29,7 +29,7 @@ describe('full arcade games', () => {
     const flappy = ENGINES['flappy'];
     if (!flappy) throw new Error('Missing engine flappy');
     const state = flappy.init(7);
-    // No taps: the duck falls out of the field on the first life.
+    // No taps: the horse falls out of the field on the first life.
     let ticks = 0;
     while (state.lives === 3 && ticks < 600) { ticks++; advanceVideo('flappy', state, { px: null, taps: [], swipe: 0 }, ticks); }
     expect(state.lives).toBe(2);
