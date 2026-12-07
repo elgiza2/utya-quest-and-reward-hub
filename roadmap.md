@@ -62,3 +62,10 @@
 - [x] Remove the 'Withdrawals scheduled' notice from the wallet page (owner request).
 - [x] Re-ask the gift and coin questions with different coins (owner rejected the listed ones twice).
 - [ ] Make the $20 X Empire welcome gift really withdrawable (owner's choice) — blocked: no payout service exists yet; needs a funded payout wallet and fulfillment service. Until then the app must not promise a cash withdrawal.
+
+## Plane game replacement + live-service audit (owner request)
+- [ ] Replace Cloud Pilot with a polished, fully replayable plane game featuring a clear explosion on collision.
+- [ ] Refresh its catalog artwork and verify gameplay, pause, game over and replay on mobile.
+- [ ] Audit Telegram bot commands, welcome media, identity and webhook readiness; fix issues that can be verified locally.
+- [ ] Audit TON wallet connection, payment verification and withdrawal readiness; run safe checks only, with no real transfer or fee charge.
+- [ ] Run focused and full tests, inspect browser/runtime errors and report any live-service blockers honestly.
