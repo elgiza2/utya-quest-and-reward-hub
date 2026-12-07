@@ -29,7 +29,7 @@ use the editor.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
 
-- Every player gets one server-granted FREE_GIFT_HPO gift (flag freeGiftGranted); it is in-app HPO only, never a dollar value or payout promise.
+- Every player gets one server-granted welcome gift (WELCOME_GIFT_USD, flag freeGiftGranted), credited in the in-game coin at the live price once a price exists; it is in-app balance, never a payout promise.
 - Keep generated STONE imagery in asset pointers and reuse the shared mint mark across navigation and balances so branding stays consistent.
 - Use shared reward-image pointers for game artwork across the five screens; global semantic tokens control the reference-inspired theme.
 

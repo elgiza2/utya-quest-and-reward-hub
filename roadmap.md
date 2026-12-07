@@ -38,4 +38,7 @@
 ## Glass redesign + horses (Dec 2026)
 - [x] Black/white glass look on all pages with the 3D glass cube hero on home (in-game canvases keep their own colours).
 - [x] Replace duck characters with elegant horse art and names (15 game cover screenshots still show the old gameplay captures).
-- [ ] Find a well-known, distinctive coin to replace FLNT and propose it to the owner (owner picks before any switch).
+- [ ] Replace FLNT with a coin the owner picks — waits on the owner's choice (Notcoin, DOGS, Catizen, Hamster, USDT, TON all declined).
+- [x] Welcome gift: every new player gets $20 worth of the coin once, with a one-time welcome screen.
+- [x] Remove the 'Withdrawals scheduled' notice from the wallet page (owner request).
+- [x] Re-ask the gift and coin questions with different coins (owner rejected the listed ones twice).

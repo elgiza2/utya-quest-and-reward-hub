@@ -3,6 +3,7 @@ import { ArrowUpRight, Gift, Users, Zap, Gamepad2, ShoppingBag, Gem, Wallet } fr
 import { AppScreen } from '@/components/gram/AppScreen';
 import { GlassHero } from '@/components/gram/GlassHero';
 import { UserHeader } from '@/components/gram/UserHeader';
+import { WelcomeGiftSplash } from '@/components/gram/WelcomeGiftSplash';
 import { Button } from '@/components/ui/button';
 import { useMining } from '@/hooks/use-mining';
 import { formatUsd, GRAM_SWAP_URL, pricesQuery, usePrices } from '@/lib/gram-price';
@@ -18,7 +19,7 @@ export const Route = createFileRoute('/')({
 });
 function HomePage() {
   const prices = usePrices(Route.useLoaderData());
-  const { state, now, start, claim } = useMining();
+  const { state, now, start, claim, dismissWelcomeIntro } = useMining();
   const progress = sessionProgress(state, now), mining = state.sessionStartedAt != null, done = mining && progress >= 1;
   const reward = nextSessionReward(state, now), liveCoins = state.coins + (mining ? reward * progress : 0);
   const usd = prices.coin != null ? liveCoins * prices.coin : null;
@@ -35,6 +36,6 @@ function HomePage() {
       <Button className="h-12 w-full" disabled={mining && !done} onClick={() => { haptic('medium'); if (done) claim(); else if (!mining) start(); }}>{done ? <Gift/> : <Zap/>}{done ? `Claim ${reward} FLNT` : mining ? `Mining · ${formatRemaining(remaining)}` : reward > 0 ? 'Start mining' : 'Daily limit reached'}<ArrowUpRight className="ml-auto"/></Button></div>
       <div className="editorial-shortcuts"><Link to="/games"><Gamepad2 className="size-5 text-primary"/>15 arcade games<ArrowUpRight/></Link><Link to="/servers"><Gem className="size-5 text-primary"/>The collection<ArrowUpRight/></Link><Link to="/shop"><ShoppingBag className="size-5 text-primary"/>TON shop<ArrowUpRight/></Link><Link to="/wallet"><Wallet className="size-5 text-primary"/>Your wallet<ArrowUpRight/></Link><Link to="/refer"><Users className="size-5 text-primary"/>Invite · ${REFERRAL_USD}<ArrowUpRight/></Link><Link to="/tasks"><Gift className="size-5 text-primary"/>Community tasks<ArrowUpRight/></Link></div>
     </section></div>
-  </div></AppScreen>;
+  </div>{state.freeGiftGranted && !state.welcomeIntroSeen && <WelcomeGiftSplash coinUsd={prices.coin} onContinue={dismissWelcomeIntro} />}</AppScreen>;
 }
 function formatRemaining(ms: number) { const total = Math.ceil(ms / 1000); return `${Math.floor(total / 3600)}:${String(Math.floor(total % 3600 / 60)).padStart(2, '0')}:${String(total % 60).padStart(2, '0')}`; }

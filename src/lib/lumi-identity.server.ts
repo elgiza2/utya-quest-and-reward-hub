@@ -1,6 +1,7 @@
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { verifyTelegramInitData } from "./telegram-auth.server";
-import { FREE_GIFT_FLNT, initialMiningState, type MiningState } from "./mining";
+import { grantWelcomeGift, initialMiningState, type MiningState } from "./mining";
+import { fetchPrices } from "./gram-price";
 import { referralId } from "./referrals";
 
 export async function telegramIdentity(initData: string) {
@@ -27,7 +28,7 @@ export async function registerPlayer(id: number, firstName: string, referrer: nu
         id,
         first_name: firstName,
         referrer_id: validReferrer,
-        state: JSON.parse(JSON.stringify({ ...initialMiningState(), coins: FREE_GIFT_FLNT, freeGiftGranted: true })),
+        state: JSON.parse(JSON.stringify(initialMiningState())),
       },
       { onConflict: "id", ignoreDuplicates: true },
     );
@@ -44,4 +45,24 @@ export async function readPlayer(id: number) {
     state: { ...initialMiningState(), ...(data.state as unknown as Partial<MiningState>) },
     version: data.version,
   };
+}
+
+/** Read the player and credit the one-time welcome gift if it is still owed and a live price exists. */
+export async function readPlayerWithGift(id: number) {
+  let player = await readPlayer(id);
+  if (player.state.freeGiftGranted) return player;
+  const { coin } = await fetchPrices();
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const next = grantWelcomeGift(player.state, coin);
+    if (next === player.state) return player;
+    const { data: saved, error } = await supabaseAdmin.rpc("lumi_save_state", {
+      p_id: id,
+      p_version: player.version,
+      p_state: JSON.parse(JSON.stringify(next)),
+    });
+    if (error) throw new Error("Could not save your balance.");
+    player = await readPlayer(id);
+    if (saved) return player;
+  }
+  return player;
 }

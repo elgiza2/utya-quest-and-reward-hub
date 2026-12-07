@@ -104,7 +104,9 @@ export async function performMiningAction(data: {
               ? convertCoins(state, data.amount ?? 0, prices?.coin ?? null, prices?.gram ?? null)
               : data.action === "game" && data.game
                 ? creditGameScore(state, data.game, verifiedScore, now)
-                : state;
+                : data.action === "welcomeSeen" && !state.welcomeIntroSeen
+                  ? { ...state, welcomeIntroSeen: true }
+                  : state;
     if (next === state && data.action !== "game") return state;
     const { data: saved, error } =
       data.action === "game" && data.proof

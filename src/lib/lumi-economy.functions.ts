@@ -6,14 +6,14 @@ export const readMining = createServerFn({ method: "POST" })
   .inputValidator(identity)
   .handler(async ({ data }) => {
     setResponseHeader("Cache-Control", "no-store");
-    const { telegramIdentity, readPlayer } = await import("./lumi-identity.server");
+    const { telegramIdentity, readPlayerWithGift } = await import("./lumi-identity.server");
     const user = await telegramIdentity(data.initData);
-    return (await readPlayer(user.id)).state;
+    return (await readPlayerWithGift(user.id)).state;
   });
 export const miningAction = createServerFn({ method: "POST" })
   .inputValidator(
     identity.extend({
-      action: z.enum(["start", "claim", "task", "convert", "ad", "fee", "purchase", "game"]),
+      action: z.enum(["start", "claim", "task", "convert", "ad", "fee", "purchase", "game", "welcomeSeen"]),
       taskId: z.string().max(80).optional(),
       amount: z.number().finite().positive().max(1e12).optional(),
       game: z.enum(["flight", "g2048", "drop", "memory"]).optional(),

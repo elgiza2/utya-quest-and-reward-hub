@@ -32,7 +32,7 @@ import {
 } from "@/lib/mining";
 import { shortAddress, withdrawalFeeTx } from "@/lib/payments";
 import flintIcon from "@/assets/hpo-icon.svg.asset.json";
-import { WITHDRAWAL_OPEN_LABEL, withdrawalWindow } from "@/lib/withdrawal-window";
+import { WITHDRAWAL_OPEN_LABEL } from "@/lib/withdrawal-window";
 import { haptic } from "@/lib/telegram";
 import { toast } from "sonner";
 
@@ -59,7 +59,7 @@ export const Route = createFileRoute("/wallet")({
 
 function WalletPage() {
   const prices = usePrices(Route.useLoaderData());
-  const { state, now, convert, markFeePaid } = useMining();
+  const { state, convert, markFeePaid } = useMining();
   const referrals = useReferrals();
   const ads = useAds("wallet-verification");
   const [tonConnectUI] = useTonConnectUI();
@@ -116,7 +116,6 @@ function WalletPage() {
   return (
     <AppScreen>
       <header className="mb-6"><p className="editorial-kicker mb-4 text-primary">STONE / FINANCE</p><h1>Your wallet.</h1></header>
-      <div className="mb-6 border-y border-border py-4"><p className="text-sm font-semibold">{now > 0 && withdrawalWindow(now).open ? 'Announced withdrawal date reached' : 'Withdrawals scheduled for 10 December'}</p><p className="mt-1 text-xs text-muted-foreground">Global opening: {WITHDRAWAL_OPEN_LABEL}. Verification fee: 0.5 TON, then an NFT purchase is required. Paying does not guarantee a payout. The payout service is not active yet.</p></div>
       <section className="pt-4 text-center" data-enter>
         <Button
           type="button"

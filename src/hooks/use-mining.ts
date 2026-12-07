@@ -54,7 +54,7 @@ export const useMining = () => {
     start: () => run({ action: "start" }),
     claim: () => run({ action: "claim" }),
     claimWelcomeGift: (_coins: number) => {},
-    dismissWelcomeIntro: () => {},
+    dismissWelcomeIntro: () => run({ action: "welcomeSeen" }),
     completeTaskReward: (taskId: string, _coins: number) => run({ action: "task", taskId }),
     convert: (amount: number, _coin: number | null, _gram: number | null) =>
       run({ action: "convert", amount }),

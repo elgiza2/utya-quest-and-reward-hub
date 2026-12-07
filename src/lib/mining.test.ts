@@ -4,6 +4,7 @@ import {
   COIN_SYMBOL,
   checkWithdrawal,
   claimWelcome,
+  grantWelcomeGift,
   creditWelcomeBalance,
   coinsToGram,
   convertCoins,
@@ -153,6 +154,15 @@ describe("rewards", () => {
   it("pays USD rewards in coins at the live price", () => {
     expect(usdToCoins(7, 0.1)).toBe(70);
     expect(usdToCoins(7, null)).toBe(0);
+  });
+
+  it("credits a one-time $20 welcome gift at the live coin price", () => {
+    const fresh = initialMiningState(0);
+    expect(grantWelcomeGift(fresh, null)).toBe(fresh);
+    const gifted = grantWelcomeGift(fresh, 0.5);
+    expect(gifted.coins).toBe(40);
+    expect(gifted.freeGiftGranted).toBe(true);
+    expect(grantWelcomeGift(gifted, 0.5).coins).toBe(40);
   });
 
   it("gives the welcome gift only once", () => {
