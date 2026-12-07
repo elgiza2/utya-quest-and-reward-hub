@@ -26,3 +26,11 @@
 ## External blockers
 - Existing Monetag zone retained; provider confirmation is not configured, so rewarded play stays inactive and only practice is available.
 - Live Telegram rewards, funded TON payments and NFT/payout delivery need authorized real-service sessions; do not claim tested without them.
+
+## Import from utya-miner (Dec 2026)
+- [x] Copy code, install dependencies, create database tables in the connected database.
+- [x] Re-upload media to this project; 36 unused legacy files removed.
+- [ ] Connect the Telegram bot: token saved; verification and webhook move wait on publishing (public address) and owner approval of the switch.
+- [ ] After publishing: replace the old address utya-miner.lovable.app in bot.ts and tonconnect.ts with the new one.
+- [ ] Existing player records from the old database — waits on an export from the owner.
+- [ ] MONETAG_POSTBACK_SECRET for rewarded ads — waits on the owner.

@@ -56,4 +56,4 @@ use the editor.
 - The announced withdrawal date is shared configuration, not an entitlement; keep fee collection disabled when payout fulfillment is unavailable so the UI never sells a guaranteed unlock.
 
 - Arcade cover pointers show captured gameplay, not collectible art, so players can inspect each game before opening it.
-- Game covers use the public published asset URL from initial render, with a same-origin retry, so preview failures before hydration cannot strand images.
+- Game covers load same-origin first and fall back to the published asset URL (also checked after hydration), because the published address can lag behind newly uploaded media.

@@ -1,12 +1,18 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { PUBLISHED_APP_ORIGIN } from "@/lib/tonconnect";
 
-/** Public URLs also work before hydration, when image error handlers are not attached yet. */
+/** Same-origin first; falls back to the published address when the image failed, including before hydration. */
 export function GameCoverImage({ src, alt }: { src: string; alt: string; eager?: boolean }) {
   const [retry, setRetry] = useState(false);
+  const image = useRef<HTMLImageElement>(null);
   const publicSrc = src.startsWith("/") ? `${PUBLISHED_APP_ORIGIN}${src}` : src;
+  useEffect(() => {
+    const el = image.current;
+    if (el && el.complete && el.naturalWidth === 0 && publicSrc !== src) setRetry(true);
+  }, [publicSrc, src]);
   return <img
-    src={retry ? src : publicSrc}
+    ref={image}
+    src={retry ? publicSrc : src}
     alt={alt}
     loading="eager"
     decoding="async"
