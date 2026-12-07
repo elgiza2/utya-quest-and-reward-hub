@@ -1,0 +1,18 @@
+{
+  "source": "github",
+  "repository": "https://github.com/elgiza2/utya-miner",
+  "capabilities": [
+    {"capability": "code", "source": "TanStack Start + React 19 + Tailwind v4 Telegram mini app (routes /, /games, /servers, /shop, /tasks, /refer, /wallet, /101)", "outcome": "migrate", "status": "in_progress", "next_action": "Copy source, install dependencies, verify build and routes"},
+    {"capability": "schema", "source": "supabase/migrations: stone_* and lumi_* tables, RPCs, triggers", "outcome": "migrate", "status": "pending", "next_action": "Apply to the user's connected Supabase database (currently empty)"},
+    {"capability": "records", "source": "Previous Supabase project synljmeikscfaspdlrzt (no export in repository)", "outcome": "migrate", "status": "pending", "next_action": "Ask the user for CSV/JSON exports of lumi_* / stone_* tables, or skip"},
+    {"capability": "auth_identities", "source": "Telegram WebApp initData HMAC verification (no Supabase Auth users)", "outcome": "preserve", "status": "pending", "next_action": "Needs TELEGRAM_BOT_TOKEN secret"},
+    {"capability": "authorization", "source": "lumi_telegram_roles admin rows, service-role-only tables", "outcome": "migrate", "status": "pending", "next_action": "Apply with schema; admin rows come with records"},
+    {"capability": "uploaded_files", "source": "Lovable CDN .asset.json pointers", "outcome": "preserve", "status": "pending", "next_action": "Verify the pointers resolve in this project"},
+    {"capability": "public_endpoints", "source": "/api/public/telegram/webhook, /api/public/ads/postback, /api/public/jobs/daily-post, tonconnect manifest", "outcome": "preserve", "status": "pending", "next_action": "Verify routes; cutover of webhook URL is the owner's action"},
+    {"capability": "external_providers", "source": "Telegram Bot API, TON Connect, STON.fi price API, Monetag ads", "outcome": "preserve", "status": "pending", "next_action": "Verify after secrets"},
+    {"capability": "schedules", "source": "daily-post cron job (LOVABLE_CRON_SECRET)", "outcome": "preserve", "status": "pending", "next_action": "Recreate schedule after publish"},
+    {"capability": "secrets", "source": "TELEGRAM_BOT_TOKEN, TELEGRAM_BOT_LABEL, MONETAG_POSTBACK_SECRET, LOVABLE_CRON_SECRET", "outcome": "preserve", "status": "pending", "next_action": "Check which exist; request missing ones securely"},
+    {"capability": "cutover", "source": "Telegram webhook URL, TON Connect manifest URL, Monetag postback URL", "outcome": "preserve", "status": "pending", "next_action": "Update to the new published URL after publish"},
+    {"capability": "verification", "source": "Build, vitest, preview", "outcome": "verify", "status": "pending", "next_action": "Run after migration"}
+  ]
+}
