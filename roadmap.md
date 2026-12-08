@@ -3,9 +3,10 @@
 ## Community replacement
 - [x] Remove the remaining legacy app tasks as requested; retain only NEON HORSE and preserve player balances.
 - [x] Remove stale community links from fallback tasks and persisted lists; published task destination reads back as NeonHorseClub.
-- [ ] Update the published bot's welcome button and have the owner request a fresh /start message — waits on permission to publish; existing Telegram messages retain their original buttons.
+- [x] Request publishing with the owner's approval so new welcome messages use the current community button; tests verify both keyboards.
+- [ ] Owner requests a fresh /start message after deployment — existing Telegram messages retain their original buttons and cannot be bulk-edited without their message IDs.
 - [x] Replace the former community with NeonHorseClub in bot links and the join task; live task reads back in the mobile UI and seven focused tests pass.
-- [ ] Verify a real NeonHorseClub join reward — blocked: Telegram reports member list inaccessible; the owner must add @OddsX_ArenaBot as channel administrator first.
+- [ ] Verify a real NeonHorseClub join reward — bot administrator membership confirmed; waits on a real player completing the task.
 
 ## Redesign — ANIME poster, full games, FLINT (branch `redesign/anime-full-games`, not merged)
 - [x] Merchant TON address changed to the owner-provided address; payment tests updated and passing.
