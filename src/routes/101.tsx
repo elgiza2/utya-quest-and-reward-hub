@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Pencil, Plus, Trash2, X, ShieldCheck, Send, RefreshCw } from "lucide-react";
+import { Pencil, Plus, Trash2, X, ShieldCheck, Send, RefreshCw, CheckCircle2, Clock } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -13,6 +13,7 @@ import { getWebApp } from "@/lib/telegram";
 import {
   adminOverview,
   verifyAdminAccount,
+  resolveManualRequest,
   saveAdminTask,
   deleteAdminTask,
   publishDailyPost,
@@ -43,7 +44,8 @@ function AdminPage() {
     save = useServerFn(saveAdminTask),
     remove = useServerFn(deleteAdminTask),
     post = useServerFn(publishDailyPost),
-    verifyAccount=useServerFn(verifyAdminAccount);
+    verifyAccount=useServerFn(verifyAdminAccount),
+    resolveRequest=useServerFn(resolveManualRequest);
   useEffect(() => {
     setInitData(getWebApp()?.initData ?? "");
     void supabase.auth.getSession().then(({ data }) => setSignedIn(Boolean(data.session)));
@@ -191,6 +193,17 @@ function AdminPage() {
             <h2 className="text-xl font-bold">Account verification</h2>
             <ul className="divide-y divide-border">{query.data.pendingAccounts.map(player=><li key={player.id} className="flex items-center justify-between gap-3 py-3"><div className="min-w-0"><p className="truncate text-sm font-semibold">{player.first_name}</p><p className="text-xs text-muted-foreground">{player.id}</p></div><Button variant="outline" disabled={busy} onClick={async()=>{if(!window.confirm(`Confirm account verification for ${player.first_name}?`))return;setBusy(true);try{await verifyAccount({data:{initData,playerId:player.id}});await refresh();toast.success("Account verified.");}catch(error){toast.error(error instanceof Error?error.message:"Could not verify account.");}finally{setBusy(false);}}}><ShieldCheck/>Verify</Button></li>)}</ul>
             <p className="mt-4 text-sm text-muted-foreground">Ad confirmation · {query.data.adsConfigured?"configured":"Monetag postback setup required"}</p>
+          </section>
+          <section className="mb-6 border-y border-border py-5">
+            <div className="mb-3 flex items-center justify-between gap-3">
+              <h2 className="text-xl font-bold">Manual requests</h2>
+              <Clock className="text-primary" />
+            </div>
+            {!query.data.manualRequests.length ? <p className="text-sm text-muted-foreground">No paid horse deliveries or withdrawals waiting.</p> : <ul className="space-y-4">{query.data.manualRequests.map(request=><li key={request.id} className="rounded-2xl border border-border p-4">
+              <div className="flex items-start justify-between gap-3"><div><p className="font-semibold">{request.kind === "horse" ? "Horse delivery" : "Withdrawal"}</p><p className="mt-1 text-sm text-muted-foreground">{request.player?.first_name || "Telegram player"} · {request.player_id}</p></div><span className="text-xs font-semibold text-primary">{request.status === "paid" ? "Payment confirmed" : "Balance reserved"}</span></div>
+              <dl className="mt-3 space-y-1 text-sm"><div className="flex justify-between gap-3"><dt className="text-muted-foreground">Details</dt><dd className="text-right font-semibold">{request.kind === "horse" ? request.server_id : `${request.amount} ${request.asset}`}</dd></div>{request.wallet_address && <div><dt className="text-muted-foreground">Wallet</dt><dd className="mt-1 break-all font-mono text-xs">{request.wallet_address}</dd></div>}<div><dt className="text-muted-foreground">Request ID</dt><dd className="break-all font-mono text-xs">{request.id}</dd></div>{request.charge_id && <div><dt className="text-muted-foreground">TON event</dt><dd className="break-all font-mono text-xs">{request.charge_id}</dd></div>}</dl>
+              <div className="mt-4 flex gap-2"><Button className="flex-1" disabled={busy} onClick={async()=>{if(!window.confirm("Confirm that you manually completed this request?"))return;setBusy(true);try{await resolveRequest({data:{initData,requestId:request.id,resolution:"complete"}});await refresh();toast.success("Request marked completed and the player was notified.");}catch(error){toast.error(error instanceof Error?error.message:"Could not update request.");}finally{setBusy(false);}}}><CheckCircle2/>Completed</Button>{request.kind === "withdrawal" && <Button variant="outline" className="flex-1" disabled={busy} onClick={async()=>{if(!window.confirm("Reject this withdrawal and return the reserved balance?"))return;setBusy(true);try{await resolveRequest({data:{initData,requestId:request.id,resolution:"reject"}});await refresh();toast.success("Withdrawal rejected and balance returned.");}catch(error){toast.error(error instanceof Error?error.message:"Could not reject request.");}finally{setBusy(false);}}}>Reject + refund</Button>}</div>
+            </li>)}</ul>}
           </section>
           <div className="mb-4 flex items-center justify-between">
             <h2 className="text-xl font-bold">Tasks</h2>

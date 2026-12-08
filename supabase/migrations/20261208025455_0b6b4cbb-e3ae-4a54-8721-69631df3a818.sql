@@ -1,0 +1,1 @@
+alter table public.lumi_manual_requests add column submitted_at timestamptz, add column wallet_reference text;

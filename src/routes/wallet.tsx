@@ -1,5 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useTonAddress, useTonConnectUI } from "@tonconnect/ui-react";
+import { useTonAddress, useTonConnectUI, useTonWallet } from "@tonconnect/ui-react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
 import {
   ArrowDownUp,
   ArrowUpRight,
@@ -32,7 +34,9 @@ import {
 } from "@/lib/mining";
 import { shortAddress } from "@/lib/payments";
 import coinIcon from "@/assets/x-empire-icon.png.asset.json";
-import { haptic } from "@/lib/telegram";
+import { getWebApp, haptic } from "@/lib/telegram";
+import { SHOP_CHAIN, submitShopCheckout } from "@/lib/shop-checkout";
+import { createManualPayment, readManualRequests, requestManualWithdrawal, submitManualPayment, verifyManualPayment } from "@/lib/manual-requests.functions";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/wallet")({
@@ -58,11 +62,19 @@ export const Route = createFileRoute("/wallet")({
 
 function WalletPage() {
   const prices = usePrices(Route.useLoaderData());
-  const { state, convert } = useMining();
+  const { state, convert, now } = useMining();
   const referrals = useReferrals();
   const ads = useAds("wallet-verification");
   const [tonConnectUI] = useTonConnectUI();
   const address = useTonAddress();
+  const connectedWallet = useTonWallet();
+  const client = useQueryClient();
+  const createPayment = useServerFn(createManualPayment);
+  const markSubmitted = useServerFn(submitManualPayment);
+  const verifyPayment = useServerFn(verifyManualPayment);
+  const readRequests = useServerFn(readManualRequests);
+  const requestWithdrawal = useServerFn(requestManualWithdrawal);
+  const [paymentBusy, setPaymentBusy] = useState(false);
   const [sheet, setSheet] = useState<"convert" | "withdraw" | null>(null);
   const [withdrawAsset, setWithdrawAsset] = useState<typeof COIN_SYMBOL | "GRAM">("GRAM");
   const resumeWithdrawal = useRef(false);
@@ -107,6 +119,86 @@ function WalletPage() {
       setSheet("withdraw");
       toast.error("Could not open your wallet. Please try again.");
     }
+  };
+
+  const initData = now > 0 ? getWebApp()?.initData ?? "" : "";
+  const requests = useQuery({
+    queryKey: ["manual-requests", getWebApp()?.initDataUnsafe?.user?.id ?? "signed-out"],
+    queryFn: async () => {
+      const history = await readRequests({ data: { initData } });
+      const pendingFee = history.find(request => request.kind === "fee" && request.status === "pending" && request.submitted_at);
+      if (pendingFee && !paymentBusy) {
+        try {
+          const result = await verifyPayment({ data: { initData, requestId: pendingFee.id } });
+          if (result.status !== "pending") {
+            await client.invalidateQueries({ queryKey: ["lumi-mining"] });
+            return readRequests({ data: { initData } });
+          }
+        } catch { /* Keep the request visible for a manual retry. */ }
+      }
+      return history;
+    },
+    enabled: Boolean(initData),
+    retry: false,
+    refetchInterval: query => query.state.data?.some(request => request.kind === "fee" && request.status === "pending" && request.submitted_at) ? 15000 : false,
+    refetchOnWindowFocus: "always",
+  });
+  const feeRequest = requests.data?.find(request => request.kind === "fee" && request.status === "pending");
+  const pendingWithdrawal = requests.data?.find(request => request.kind === "withdrawal" && request.status === "requested");
+  const checkFee = async (requestId: string) => {
+    setPaymentBusy(true);
+    try {
+      const result = await verifyPayment({ data: { initData, requestId } });
+      if (result.status === "pending") toast.info("Waiting for TON confirmation. No new transfer is needed.");
+      else {
+        toast.success("Wallet verification payment confirmed.");
+        await client.invalidateQueries({ queryKey: ["lumi-mining"] });
+      }
+      await requests.refetch();
+    } catch (cause) {
+      toast.error(cause instanceof Error ? cause.message : "Could not confirm the payment.");
+    } finally { setPaymentBusy(false); }
+  };
+  const payFee = async () => {
+    if (!address) { await connectForWithdrawal(); return; }
+    if (!initData) { toast.error("Open STONE from the Telegram bot to verify your account."); return; }
+    if (feeRequest?.submitted_at) { await checkFee(feeRequest.id); return; }
+    setPaymentBusy(true);
+    let walletReference = "";
+    try {
+      const requestId = await submitShopCheckout({
+        initData,
+        chain: connectedWallet?.account.chain ?? "",
+        create: async () => {
+          const request = await createPayment({ data: { initData, kind: "fee", walletAddress: address } });
+          if (!request.transaction) throw new Error("Wallet verification is already confirmed.");
+          return { id: request.id, transaction: request.transaction };
+        },
+        send: async transaction => {
+          const result = await tonConnectUI.sendTransaction({ ...transaction, network: SHOP_CHAIN });
+          walletReference = result.boc;
+          return result;
+        },
+      });
+      await markSubmitted({ data: { initData, requestId, reference: walletReference } });
+      toast.info("Verification transfer submitted. Checking TON now.");
+      await requests.refetch();
+      await checkFee(requestId);
+    } catch (cause) {
+      toast.error(cause instanceof Error ? cause.message : "Payment was not completed.");
+    } finally { setPaymentBusy(false); }
+  };
+  const submitWithdrawal = async () => {
+    if (!address) { await connectForWithdrawal(); return; }
+    if (!initData) { toast.error("Open STONE from the Telegram bot to request a withdrawal."); return; }
+    setPaymentBusy(true);
+    try {
+      await requestWithdrawal({ data: { initData, asset: withdrawAsset, walletAddress: address } });
+      toast.success("Withdrawal sent for manual admin review. Your balance is reserved while pending.");
+      await Promise.all([requests.refetch(), client.invalidateQueries({ queryKey: ["lumi-mining"] })]);
+    } catch (cause) {
+      toast.error(cause instanceof Error ? cause.message : "Could not submit the withdrawal.");
+    } finally { setPaymentBusy(false); }
   };
 
   const gramUsd = state.gram * (prices.gram ?? 0);
@@ -218,9 +310,14 @@ function WalletPage() {
         referrals={referrals.data?.qualified ?? 0}
         adsWatched={state.adsWatched}
         onWatchAd={ads.showAd}
-        purchasedServer={false}
+        purchasedServer={state.serverPurchases.length > 0}
         address={address}
         onConnect={connectForWithdrawal}
+        onPayFee={payFee}
+        onWithdraw={submitWithdrawal}
+        feeSubmitted={Boolean(feeRequest?.submitted_at)}
+        withdrawalPending={Boolean(pendingWithdrawal)}
+        busy={paymentBusy}
       />
     </AppScreen>
   );
@@ -404,6 +501,11 @@ function WithdrawSheet({
   purchasedServer,
   address,
   onConnect,
+  onPayFee,
+  onWithdraw,
+  feeSubmitted,
+  withdrawalPending,
+  busy,
 }: {
   open: boolean;
   onClose: () => void;
@@ -419,6 +521,11 @@ function WithdrawSheet({
   purchasedServer: boolean;
   address: string;
   onConnect: () => void;
+  onPayFee: () => void;
+  onWithdraw: () => void;
+  feeSubmitted: boolean;
+  withdrawalPending: boolean;
+  busy: boolean;
 }) {
   const check = checkWithdrawal({
     balance: amount,
@@ -433,7 +540,7 @@ function WithdrawSheet({
 
   const steps = [
     { id: "fee", label: "Verify wallet", detail: `${WITHDRAWAL_FEE} TON one-time`, done: feePaid },
-    { id: "nft", label: "NFT collection", detail: "NFT purchases do not activate payouts while the withdrawal service is unavailable.", done: check.nftOk },
+    { id: "nft", label: "Horse collection", detail: "A horse must be marked delivered by the admin before withdrawal.", done: check.nftOk },
     { id: "ads", label: "Watch ads", detail: `${Math.min(adsWatched, WITHDRAWAL_ADS)} / ${WITHDRAWAL_ADS}`, done: adsWatched >= WITHDRAWAL_ADS },
     { id: "balance", label: asset === COIN_SYMBOL ? `Reach ${MIN_WITHDRAWAL} ${COIN_SYMBOL}` : "Add GRAM balance", detail: asset === COIN_SYMBOL ? `${amount.toFixed(2)} / ${MIN_WITHDRAWAL} ${COIN_SYMBOL} minimum` : `Convert ${COIN_SYMBOL} to GRAM first`, done: check.balanceOk },
   ];
@@ -452,7 +559,8 @@ function WithdrawSheet({
 
   return (
     <Sheet open={open} onClose={onClose} title="Withdraw">
-      <p className="mt-4 border-y border-border py-3 text-xs text-muted-foreground">Payout service is not active yet. Fees and NFT purchases do not guarantee a payout.</p>
+      <p className="mt-4 border-y border-border py-3 text-xs text-muted-foreground">Withdrawals are transferred manually after admin review. Your balance is reserved while the request is pending; approval time is not guaranteed.</p>
+      {withdrawalPending && <p role="status" className="mt-3 rounded-2xl bg-secondary/60 p-3 text-center text-sm text-muted-foreground">A withdrawal is already pending. No new request is needed.</p>}
       <div className="mt-4 space-y-2" role="radiogroup" aria-label="Withdrawal currency">
         {([
           { id: "GRAM" as const, balance: gramBalance.toFixed(3), icon: <GramIcon className="h-10 w-10" /> },
@@ -508,10 +616,10 @@ function WithdrawSheet({
           <p className="mt-3 text-center text-xs text-muted-foreground">
             Wallet: {address ? shortAddress(address) : "Not connected"}
           </p>
-          <PrimaryButton onClick={onConnect} disabled={!!address}>
-            {address ? <><ShieldCheck className="h-5 w-5" /> Verification unavailable</> : <><Wallet className="h-5 w-5" /> Connect wallet</>}
+          <PrimaryButton onClick={onPayFee} disabled={busy}>
+            {busy ? <Loader2 className="h-5 w-5 animate-spin" /> : address ? <><ShieldCheck className="h-5 w-5" /> {feeSubmitted ? "Check payment" : `Pay ${WITHDRAWAL_FEE} TON`}</> : <><Wallet className="h-5 w-5" /> Connect wallet</>}
           </PrimaryButton>
-          {address && <p className="mt-2 text-center text-xs text-muted-foreground">No {WITHDRAWAL_FEE} TON charge will be made while payouts are unavailable.</p>}
+          {address && <p className="mt-2 text-center text-xs text-muted-foreground">Paid once after TON confirmation. This fee does not guarantee approval or a payout time.</p>}
         </>
       )}
       {check.nextStep === "nft" && (
@@ -529,10 +637,10 @@ function WithdrawSheet({
           Keep mining
         </Link>
       )}
-      {check.nextStep === "ready" && (
-        <p role="status" className="mt-4 rounded-2xl bg-secondary/60 p-3 text-center text-sm text-muted-foreground">
-          All steps complete. Withdrawal service unavailable right now.
-        </p>
+      {check.nextStep === "ready" && !withdrawalPending && (
+        <PrimaryButton onClick={onWithdraw} disabled={busy}>
+          {busy ? <Loader2 className="h-5 w-5 animate-spin" /> : <><ArrowUpRight className="h-5 w-5" /> Request {asset === "GRAM" ? gramBalance.toFixed(3) : coinBalance.toFixed(2)} {asset}</>}
+        </PrimaryButton>
       )}
     </Sheet>
   );

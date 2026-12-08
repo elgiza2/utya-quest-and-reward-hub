@@ -56,13 +56,13 @@ use the editor.
 - Home uses a full-background horse asset with overlaid lettering; the legacy cube scene is unmounted to keep the owner's new composition clear and save mobile rendering work.
 - Shared navigation and semantic design tokens define the editorial shell; legacy background media stays unmounted because the replacement visual direction uses flat poster fields.
 
-- The announced withdrawal date is shared configuration, not an entitlement; keep fee collection disabled when payout fulfillment is unavailable so the UI never sells a guaranteed unlock.
+- The announced withdrawal date is shared configuration, not an entitlement.
 
 - Arcade cover pointers show captured gameplay, not collectible art, so players can inspect each game before opening it.
 - Game covers load same-origin first and fall back to the published asset URL (also checked after hydration), because the published address can lag behind newly uploaded media.
 - Bot links, bot images and the TON manifest fallback use the published origin in src/lib/bot.ts and src/lib/tonconnect.ts; Telegram and wallets cannot reach preview hosts.
 - Private Telegram replies open screens through web_app buttons at the published origin; /101 only opens the protected admin screen, never grants access.
-- Withdrawal verification fees stay uncollectable until a payout service exists, so players are never charged for an unavailable payout.
+- Withdrawals reserve the selected balance for manual admin fulfillment; verified fee/horse payments use unique server-issued TON comments, rejected withdrawals refund the reservation, and admin completion never claims an automatic on-chain transfer.
 - Community task defaults and admin labels reuse the shared bot community constants to keep join links, ownership checks and bot buttons aligned; a replacement destination gets a new task ID so previous completion cannot satisfy the new join.
 - Keep all page navigation in BottomNav's always-visible bottom bar; every destination stays visible and focusable, and the active marker is decorative only.
 - Shop checkout submits the server-frozen order before refreshing history, requires TON mainnet, and rechecks pending orders on return and while visible; this prevents history failures blocking wallet launch and delayed confirmation leaving paid items pending.

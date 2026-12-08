@@ -33,7 +33,16 @@ export const adminOverview = createServerFn({ method: "POST" })
     ]);
     if ([players, tasks, games, payments, posts, pendingAccounts, ads, allPayments, dayPayments].some((result) => result.error))
       throw new Error("Could not load admin statistics.");
+    const { data: manualRequests, error: manualRequestsError } = await supabaseAdmin
+      .from("lumi_manual_requests")
+      .select("*, player:lumi_players(first_name)")
+      .in("status", ["paid", "requested"])
+      .in("kind", ["horse", "withdrawal"])
+      .order("created_at")
+      .limit(100);
+    if (manualRequestsError) throw new Error("Could not load manual requests.");
     return {
+      manualRequests: manualRequests ?? [],
       tasks: tasks.data ?? [],
       pendingAccounts:pendingAccounts.data ?? [],
       adsConfigured:Boolean(process.env["MONETAG_POSTBACK_SECRET"]),
@@ -78,6 +87,12 @@ export const publishDailyPost = createServerFn({ method: "POST" })
     const { sendDailyPosts } = await import("./lumi-bot.server");
     return sendDailyPosts(data.launch);
   });
+
+export const resolveManualRequest=createServerFn({method:"POST"}).inputValidator(identity.extend({requestId:z.string().uuid(),resolution:z.enum(["complete","reject"])})).handler(async({data})=>{
+  const {requireLumiAdmin}=await import("./lumi-admin.server");await requireLumiAdmin(data.initData);
+  const {finishManualRequest}=await import("./manual-requests.server");
+  return finishManualRequest(data.requestId,data.resolution);
+});
 
 export const verifyAdminAccount=createServerFn({method:"POST"}).inputValidator(identity.extend({playerId:z.number().int().positive().max(Number.MAX_SAFE_INTEGER)})).handler(async({data})=>{
   const {requireLumiAdmin}=await import("./lumi-admin.server");await requireLumiAdmin(data.initData);

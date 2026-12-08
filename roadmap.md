@@ -1,16 +1,15 @@
 ## Manual withdrawal and horse fulfillment (owner request)
-- [ ] Verify TON horse purchases and the 0.22 TON withdrawal verification fee before recording them as paid; fix the connected-wallet horse checkout button.
-- [ ] Store withdrawal and horse requests, notify Telegram admins, and show honest pending/delivered states; admin completion is manual and no payout or transfer is claimed automatically.
-- [ ] Add focused payment/permission tests and exercise the preview without sending real funds; publishing remains stopped.
+- [x] Verify TON horse purchases and the 0.22 TON withdrawal verification fee before recording them as paid; fixed the connected-wallet horse checkout button and repeat-payment guard.
+- [x] Store withdrawal and horse requests, notify the Telegram community owner/admins, and show pending/delivered states; /101 supports manual completion and withdrawal rejection with balance refund.
+- [x] 55 focused payment/permission tests pass; phone preview has no page errors and bot owner lookup succeeds. No real transfer was sent and authorized admin completion could not be exercised; publishing remains stopped.
 
 # Roadmap
 
 ## Payment repair — publishing stopped by owner
 - [x] Repair TON store checkout without publishing: wallet request no longer waits for history refresh, mainnet is required, pending orders recheck automatically without new charges. 49 focused tests pass; mobile/desktop wallet picker works with no runtime errors. Live order is pending with no matching TON event; a funded wallet approval is still needed to verify real delivery end-to-end.
-- [ ] Enable automatic real horse NFT delivery — owner requested everything active after the in-game alternative; blocked on the ready TON collection and authorized delivery service, not a disabled UI toggle.
-- [ ] Withdrawal fees: remain unavailable until a funded payout service exists; never charge for an unavailable withdrawal.
-- [ ] Enable real withdrawals — blocked on the owner's funded payout service; do not treat the existing merchant receiving address as payout authorization.
-- [ ] Owner requests all payments/fees automated to the receiving wallet: store payments retain that address and server confirmation; fee collection and NFT delivery remain blocked because a receiving address supplies neither payout funds/signing nor NFT inventory.
+- [x] Horse delivery and withdrawals now use the owner's later manual-admin workflow; automatic NFT/payout delivery is no longer the requested path.
+- [x] The 0.22 TON fee and horse payments require matching server-verified TON events; withdrawal balances are reserved and refunded on admin rejection.
+- [ ] Verify one real payment and manual fulfillment end-to-end — requires a funded player wallet and the authorized admin's real transfer/delivery.
 - Publishing is cancelled at the owner's request; do not deploy these changes.
 
 ## Current payment audit and home horse motion

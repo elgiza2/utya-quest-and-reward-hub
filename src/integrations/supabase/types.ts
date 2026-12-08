@@ -105,9 +105,11 @@ export type Database = {
           player_id: number
           server_id: string | null
           status: string
+          submitted_at: string | null
           ton_nano: number | null
           updated_at: string
           wallet_address: string | null
+          wallet_reference: string | null
         }
         ComputedFields: never
         Insert: {
@@ -122,9 +124,11 @@ export type Database = {
           player_id: number
           server_id?: string | null
           status?: string
+          submitted_at?: string | null
           ton_nano?: number | null
           updated_at?: string
           wallet_address?: string | null
+          wallet_reference?: string | null
         }
         Update: {
           admin_note?: string | null
@@ -138,9 +142,11 @@ export type Database = {
           player_id?: number
           server_id?: string | null
           status?: string
+          submitted_at?: string | null
           ton_nano?: number | null
           updated_at?: string
           wallet_address?: string | null
+          wallet_reference?: string | null
         }
         Relationships: [
           {
