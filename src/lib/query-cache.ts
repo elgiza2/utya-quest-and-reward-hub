@@ -14,7 +14,7 @@ export function persistQueries(client: QueryClient) {
   try {
     const saved = JSON.parse(localStorage.getItem(KEY) ?? "[]") as [unknown[], unknown][];
     for (const [key, data] of saved) {
-      if (key[0] === "lumi-tasks" && key[1] !== COMMUNITY_CHAT) continue;
+      if (key[0] === "lumi-tasks" && (key[1] !== COMMUNITY_CHAT || key[2] !== 2)) continue;
       if (!client.getQueryData(key)) client.setQueryData(key, data, { updatedAt: 0 });
     }
   } catch {

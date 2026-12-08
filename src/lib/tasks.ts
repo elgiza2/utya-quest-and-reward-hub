@@ -16,18 +16,4 @@ export const TASKS: GramTask[] = [
     url: COMMUNITY_URL,
     kind: "channel",
   },
-  {
-    id: "mikasa-app",
-    title: "Open Mikasa app",
-    handle: "@micaxabot",
-    url: "https://t.me/micaxabot?startapp",
-    kind: "app",
-  },
-  {
-    id: "nors-app",
-    title: "Open Nors app",
-    handle: "@sramaibot",
-    url: "https://t.me/sramaibot?startapp",
-    kind: "app",
-  },
 ];

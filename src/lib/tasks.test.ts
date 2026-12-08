@@ -3,14 +3,12 @@ import { TASKS } from "./tasks";
 import { COMMUNITY_CHAT, COMMUNITY_URL } from "./bot";
 
 describe("UTYA tasks", () => {
-  it("keeps the new community and the existing app tasks", () => {
+  it("keeps only the owner's new community task", () => {
     expect(
       TASKS.some((t) => t.id === "open-talon" || t.title.toLowerCase().includes("talon")),
     ).toBe(false);
     const urls = TASKS.map((t) => t.url);
-    expect(urls).toContain("https://t.me/NeonHorseClub");
-    expect(urls).toContain("https://t.me/micaxabot?startapp");
-    expect(urls).toContain("https://t.me/sramaibot?startapp");
+    expect(urls).toEqual(["https://t.me/NeonHorseClub"]);
   });
   it("routes the new community task and bot links to NeonHorseClub", () => {
     const task = TASKS.find((task) => task.id === "neon-horse-community");

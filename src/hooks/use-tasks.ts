@@ -4,7 +4,7 @@ import type { GramTask } from "@/lib/tasks";
 import { COMMUNITY_CHAT } from "@/lib/bot";
 export const useTasks = () => {
   const query = useQuery({
-    queryKey: ["lumi-tasks", COMMUNITY_CHAT],
+    queryKey: ["lumi-tasks", COMMUNITY_CHAT, 2],
     queryFn: async () => {
       const { data, error } = await supabase
         .from("lumi_tasks")
