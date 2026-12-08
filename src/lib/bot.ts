@@ -8,7 +8,7 @@ export const COMMUNITY_CHAT = "@lumaeio";
 export const APP_LINK = `https://t.me/${BOT_USERNAME}?startapp`;
 
 /** Public address of the Mini App; image URLs in bot messages resolve against it. */
-export const MINI_APP_URL = "https://project--ffd3eff6-598a-443a-a62a-9fa7ae95051a.lovable.app";
+export const MINI_APP_URL = "https://utya-quest-and-reward-hub.lovable.app";
 
 /** Opens the bot chat with the inviter's referral code for /start. */
 export const inviteLink = (userId: number | null) =>

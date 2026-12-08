@@ -59,3 +59,5 @@ use the editor.
 
 - Arcade cover pointers show captured gameplay, not collectible art, so players can inspect each game before opening it.
 - Game covers load same-origin first and fall back to the published asset URL (also checked after hydration), because the published address can lag behind newly uploaded media.
+- Bot links, bot images and the TON manifest fallback use the published origin in src/lib/bot.ts and src/lib/tonconnect.ts; Telegram and wallets cannot reach preview hosts.
+- Withdrawal verification fees stay uncollectable until a payout service exists, so players are never charged for an unavailable payout.

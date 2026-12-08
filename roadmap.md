@@ -64,8 +64,10 @@
 - [ ] Make the $20 X Empire welcome gift really withdrawable (owner's choice) — blocked: no payout service exists yet; needs a funded payout wallet and fulfillment service. Until then the app must not promise a cash withdrawal.
 
 ## Plane game replacement + live-service audit (owner request)
-- [ ] Replace Cloud Pilot with a no-wagering multiplier flight: tap to bank points before the seeded crash, with a clear explosion and fast subsequent rounds (owner chose multiplier/cash-out).
-- [ ] Refresh its catalog artwork and verify gameplay, pause, game over and replay on mobile.
-- [ ] Audit Telegram bot commands, welcome media, identity and webhook readiness; fix issues that can be verified locally.
-- [ ] Audit TON wallet connection, payment verification and withdrawal readiness; run safe checks only, with no real transfer or fee charge.
-- [ ] Run focused and full tests, inspect browser/runtime errors and report any live-service blockers honestly.
+- [x] Replace Cloud Pilot with Sky Boom: a no-wagering multiplier flight where players bank points before the seeded crash, with a clear explosion and quick next rounds.
+- [x] Refresh its catalog artwork and verify cash-out, pause, explosion and the next round on mobile.
+- [x] Align bot links with the real bot, add /games and /invite, set bot profile/commands/menu, and connect message delivery to the published app.
+- [x] Audit TON payments: shop orders are verified on-chain; the 0.22 TON verification charge is disabled while payouts are unavailable.
+- [ ] Real withdrawals — blocked: needs a funded payout wallet and payout service.
+- [ ] Live /start test and a real TON purchase — need the owner's Telegram account and wallet.
+- [x] Full tests (130) pass; preview gameplay showed no console or network errors.
