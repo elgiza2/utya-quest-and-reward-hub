@@ -424,9 +424,9 @@ html, body { height:100%; overflow:hidden; font-size:100%; }
 .editorial-menu { display:none; margin-left:auto; }
 .editorial-mobile-menu { position:fixed; inset:72px 0 0; background:var(--background); z-index:60; padding:32px; }
 .editorial-mobile-menu a { display:flex; align-items:center; justify-content:space-between; font-family:var(--font-display); font-size:42px; border-bottom:1px solid var(--border); padding:12px 0; }
-.stone-dock-wrap { top:auto; bottom:0; inset-inline:0; padding:0; width:100%; }
-.stone-dock { max-width:none; width:100%; border:0; border-top:1px solid var(--border); border-radius:0; background:var(--background); box-shadow:none; padding:8px 12px max(8px,env(safe-area-inset-bottom)); backdrop-filter:none; }
-.stone-dock li a { border-radius:0; flex-direction:column; min-height:44px; font-size:10px; gap:4px; }
+.stone-dock-wrap { top:0; bottom:0; inset-inline:0; display:flex; align-items:center; justify-content:center; padding:0 22px; width:100%; }
+.stone-dock { max-width:100%; width:fit-content; margin:0 auto; border:1px solid var(--border); border-radius:999px; background:var(--card); box-shadow:var(--stone-shadow); padding:6px; backdrop-filter:blur(22px) saturate(135%); }
+.stone-dock li a { border-radius:999px; flex-direction:column; min-height:56px; min-width:46px; font-size:8px; gap:2px; }
 .stone-dock li a[data-status=active] { color:var(--primary); }
 .stone-dock li a svg { width:18px; height:18px; }
 .editorial-kicker { font-size:10px; text-transform:uppercase; font-weight:700; line-height:1.5; }
@@ -608,15 +608,15 @@ h1, h2, h3, .font-display, .stone-main .font-display, .editorial-headline, .anim
 .stone-main button:active, .stone-main a:active { transform:scale(.975); }
 .editorial-mobile-menu { animation:menu-arrive .3s cubic-bezier(.22,1,.36,1) both; }
 .editorial-mobile-menu a { opacity:0; animation:menu-arrive .36s cubic-bezier(.22,1,.36,1) forwards; animation-delay:calc(var(--menu-index,0) * 35ms + 45ms); }
-.stone-dock-wrap { padding:0 12px max(10px,env(safe-area-inset-bottom)); }
+.stone-dock-wrap { padding:0 22px; }
 .stone-dock {
   isolation:isolate;
   overflow:hidden;
-  border:1px solid color-mix(in oklab,var(--primary) 24%,var(--border));
-  border-radius:22px;
-  background:color-mix(in oklab,var(--card) 84%,transparent);
+  border:1px solid color-mix(in oklab,var(--primary) 26%,var(--border));
+  border-radius:999px;
+  background:color-mix(in oklab,var(--card) 97%,transparent);
   box-shadow:0 12px 36px color-mix(in oklab,var(--background) 72%,transparent),inset 0 1px 0 color-mix(in oklab,var(--foreground) 8%,transparent);
-  backdrop-filter:blur(22px) saturate(135%);
+  backdrop-filter:blur(26px) saturate(150%);
   animation:dock-arrive .5s cubic-bezier(.22,1,.36,1) both;
 }
 .stone-dock ul { position:relative; z-index:2; }
@@ -624,11 +624,11 @@ h1, h2, h3, .font-display, .stone-main .font-display, .editorial-headline, .anim
 .dock-active {
   position:absolute;
   z-index:1;
-  top:5px;
-  bottom:5px;
-  left:5px;
-  width:calc((100% - 10px) / 6);
-  border-radius:16px;
+  top:6px;
+  bottom:6px;
+  left:6px;
+  width:calc((100% - 12px) / 6);
+  border-radius:999px;
   background:color-mix(in oklab,var(--primary) 15%,transparent);
   box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--primary) 20%,transparent);
   transform:translateX(calc(var(--dock-index,0) * 100%));
@@ -642,7 +642,7 @@ h1, h2, h3, .font-display, .stone-main .font-display, .editorial-headline, .anim
 @media(min-width:900px) { .stone-app::before { opacity:.75; } }
 @media(max-width:600px) {
   .stone-main { padding-bottom:112px; }
-  .stone-dock { padding:5px; }
+  .stone-dock { padding:6px; }
   .stone-dock li a { min-height:56px; }
 }
 
@@ -677,10 +677,94 @@ h1, h2, h3, .font-display, .stone-main .font-display, .editorial-headline, .anim
 .gh .gh-cta:hover { background:var(--primary); color:var(--primary-foreground); }
 .gh-cta-line { background:var(--primary); }
 .gh-count { -webkit-text-stroke-color:var(--primary); }
-.gh-horse { height:min(62svh,600px); min-height:440px; background:var(--poster-ink); }
+.gh-horse { height:min(62svh,600px); min-height:440px; background:var(--poster-ink); overflow:hidden; }
+/* The home horse breathes, sways and leans toward the finger. */
+.gh-horse-art {
+  position:absolute;
+  inset:0;
+  transform:translate3d(var(--horse-x,0px), var(--horse-y,0px), 0);
+  animation:horse-idle 5.5s ease-in-out infinite;
+  will-change:transform;
+}
+.gh-horse-copy { transition:transform .2s linear; }
+.gh-horse::after {
+  content:'';
+  position:absolute;
+  inset:14% 10% 8% 22%;
+  background:radial-gradient(circle at 60% 45%,color-mix(in oklab,var(--primary) 24%,transparent),transparent 62%);
+  filter:blur(28px);
+  pointer-events:none;
+  animation:horse-glow 5.5s ease-in-out infinite;
+}
+@keyframes horse-idle {
+  0%,100% { transform:translate3d(calc(var(--horse-x,0px) - 7px), calc(var(--horse-y,0px) + 15px), 0) scale(.982) rotate(1.1deg); }
+  30% { transform:translate3d(calc(var(--horse-x,0px) + 9px), calc(var(--horse-y,0px) - 19px), 0) scale(1.035) rotate(-1.2deg); }
+  55% { transform:translate3d(calc(var(--horse-x,0px) - 3px), calc(var(--horse-y,0px) + 5px), 0) scale(1) rotate(.35deg); }
+  80% { transform:translate3d(calc(var(--horse-x,0px) + 5px), calc(var(--horse-y,0px) - 9px), 0) scale(1.018) rotate(-.6deg); }
+}
+@keyframes horse-glow {
+  0%,100% { opacity:.3; transform:translateY(8px) scale(.95); }
+  50% { opacity:.85; transform:translateY(-12px) scale(1.07); }
+}
+@media(prefers-reduced-motion:reduce) {
+  .gh-horse-art { animation:none; transform:none; }
+  .gh-horse::after { animation:none; }
+  .gh-horse-copy { transition:none; transform:none; }
+}
 .horse-text-shade { background:linear-gradient(90deg,color-mix(in oklab,var(--poster-ink) 78%,transparent),transparent 72%); }
 .stone-app::before { animation:none; }
 @media(prefers-reduced-motion:reduce) {
   .stone-dock, .editorial-mobile-menu, .editorial-mobile-menu a { animation:none; }
   .dock-active, .dock-icon, .stone-main button, .stone-main a { transition:none; }
+}
+
+/* 3D stage: one WebGL glass scene shared by every page, plus physical depth on
+   the interface. Both read the same semantic tokens, so the look stays unified. */
+.scene3d {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: .5;
+}
+.stone-app { position: relative; }
+.stone-main { position: relative; z-index: 1; }
+
+/* Surfaces sit on a hard base edge and lift off the field. */
+.stone-main .bg-card,
+.stone-surface,
+.liquid-glass,
+.stone-home-console,
+.gh {
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, var(--foreground) 12%, transparent),
+    0 3px 0 color-mix(in oklab, var(--poster-ink) 70%, transparent),
+    0 22px 44px -20px color-mix(in oklab, var(--background) 92%, transparent);
+}
+
+/* Primary actions press down like a physical key. */
+.stone-main .bg-peach-gradient {
+  box-shadow:
+    0 3px 0 color-mix(in oklab, var(--primary-end) 75%, transparent),
+    var(--shadow-primary);
+  transition: transform .18s cubic-bezier(.2,.8,.2,1), box-shadow .18s;
+}
+.stone-main .bg-peach-gradient:active {
+  transform: translateY(2px) scale(.99);
+  box-shadow:
+    0 1px 0 color-mix(in oklab, var(--primary-end) 75%, transparent),
+    var(--shadow-primary);
+}
+
+/* The floating capsule reads as a solid object above the scene. */
+.stone-dock {
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, var(--foreground) 14%, transparent),
+    0 5px 0 color-mix(in oklab, var(--poster-ink) 72%, transparent),
+    0 26px 54px -20px color-mix(in oklab, var(--background) 92%, transparent);
+}
+@media(prefers-reduced-motion:reduce) {
+  .stone-main .bg-peach-gradient, .stone-main .bg-peach-gradient:active { transition:none; transform:none; }
 }

@@ -8,7 +8,7 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { lazy, Suspense, useEffect, useState, type ReactNode } from "react";
 import { persistQueries } from "@/lib/query-cache";
 import { Toaster } from "sonner";
 
@@ -19,6 +19,12 @@ import { tonManifestUrl } from "../lib/tonconnect";
 import { TonConnectUIProvider } from "@tonconnect/ui-react";
 import { APP_LINK } from "../lib/bot";
 import { BottomNav } from "../components/gram/BottomNav";
+
+// Three.js stays out of the server bundle: the scene is pulled in only after the
+// first client paint, so every page shares one 3D stage without SSR cost.
+const Scene3D = lazy(() =>
+  import("../components/gram/Scene3D").then((module) => ({ default: module.Scene3D })),
+);
 
 
 
@@ -135,8 +141,10 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const [clientReady, setClientReady] = useState(false);
   useEffect(() => initTelegramFullscreen(), []);
   useEffect(() => persistQueries(queryClient), [queryClient]);
+  useEffect(() => setClientReady(true), []);
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -146,6 +154,11 @@ function RootComponent() {
       >
         {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
         {/* Background lives here so it is not re-downloaded on every page change. */}
+        {clientReady && (
+          <Suspense fallback={null}>
+            <Scene3D />
+          </Suspense>
+        )}
 
         <svg className="absolute h-0 w-0" aria-hidden="true">
           <filter id="c3-noise">

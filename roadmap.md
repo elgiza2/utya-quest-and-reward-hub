@@ -84,8 +84,7 @@
 - [x] Re-ask the gift and coin questions with different coins (owner rejected the listed ones twice).
 - [ ] Make the $20 X Empire welcome gift really withdrawable (owner's choice) — blocked: no payout service exists yet; needs a funded payout wallet and fulfillment service. Until then the app must not promise a cash withdrawal.
 
-## Plane game replacement + live-service audit (owner request)
-- [x] Replace Cloud Pilot with Sky Boom: a no-wagering multiplier flight where players bank points before the seeded crash, with a clear explosion and quick next rounds.
+## Plane game replacement + live-service audit (owner request)- [x] Replace Cloud Pilot with Sky Boom: a no-wagering multiplier flight where players bank points before the seeded crash, with a clear explosion and quick next rounds.
 - [x] Refresh its catalog artwork and verify cash-out, pause, explosion and the next round on mobile.
 - [x] Align bot links with the real bot, add /games and /invite, set bot profile/commands/menu, and connect message delivery to the published app.
 - [x] Audit TON payments: shop orders are verified on-chain; the 0.22 TON verification charge is disabled while payouts are unavailable.
@@ -93,3 +92,11 @@
 - [x] Repair Telegram /start no-response: verified the real bot and webhook, confirmed the owner's update registered, and sent a signed /start test through the published route; Telegram accepted the welcome with no pending errors.
 - [ ] Live real TON purchase — needs the owner's wallet.
 - [x] Full tests (130) pass; preview gameplay showed no console or network errors.
+
+## Bottom bar + full 3D look (owner request)
+- [x] Make the bottom navigation a small capsule floating in the middle of the screen, clear of every edge.
+- [x] Mount one shared WebGL glass scene behind every page so the whole bot reads as 3D, with reduced-motion and hidden-tab guards.
+- [x] Give cards, primary buttons and the dock physical depth (base edge, press-down action).
+- [ ] Publish the centered capsule and the 3D stage — awaits the owner's go-ahead; the preview holds them for now.
+- [x] Float the bottom capsule in the middle of the screen (owner's repeated request) and verify it on phone.
+- [x] Make the home-page horse move: idle motion plus pointer parallax, with reduced-motion support.
