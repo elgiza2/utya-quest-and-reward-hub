@@ -1,8 +1,8 @@
 export const BOT_USERNAME = "OddsX_ArenaBot";
 export const BOT_URL = `https://t.me/${BOT_USERNAME}`;
-export const COMMUNITY_URL = "https://t.me/lumaeio";
+export const COMMUNITY_URL = "https://t.me/NeonHorseClub";
 /** Telegram chat that receives the daily post. */
-export const COMMUNITY_CHAT = "@lumaeio";
+export const COMMUNITY_CHAT = "@NeonHorseClub";
 
 /** Link every bot button uses to open the Mini App inside Telegram. */
 export const APP_LINK = `https://t.me/${BOT_USERNAME}?startapp`;

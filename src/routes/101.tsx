@@ -18,6 +18,7 @@ import {
   publishDailyPost,
 } from "@/lib/lumi-admin.functions";
 import type { GramTask } from "@/lib/tasks";
+import { COMMUNITY_CHAT } from "@/lib/bot";
 export const Route = createFileRoute("/101")({
   head: () => ({
     meta: [
@@ -88,7 +89,7 @@ function AdminPage() {
       {!signedIn && !initData && (
         <section className="space-y-4 py-8">
           <p className="text-muted-foreground">
-            Open from Telegram as the @lumaeio owner, or sign in with an authorized admin account.
+            Open from Telegram as the {COMMUNITY_CHAT} owner, or sign in with an authorized admin account.
           </p>
           <Button
             variant="outline"

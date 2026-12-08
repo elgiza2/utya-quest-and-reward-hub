@@ -1,5 +1,8 @@
 # Roadmap
 
+## Community replacement
+- [ ] Replace the former community with NeonHorseClub in bot links and the join task, update the live task, and verify membership checks.
+
 ## Redesign — ANIME poster, full games, FLINT (branch `redesign/anime-full-games`, not merged)
 - [x] Merchant TON address changed to the owner-provided address; payment tests updated and passing.
 - [x] Currency renamed STON/HPO → FLINT (FLNT); app name stays STONE. Price query key now includes "FLNT" plus both contract addresses so cached prices cannot cross currencies.

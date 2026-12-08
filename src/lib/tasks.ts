@@ -1,3 +1,5 @@
+import { COMMUNITY_CHAT, COMMUNITY_URL } from "./bot";
+
 export interface GramTask {
   id: string;
   title: string;
@@ -8,10 +10,10 @@ export interface GramTask {
 
 export const TASKS: GramTask[] = [
   {
-    id: "join-community",
-    title: "Join UTYA community",
-    handle: "@lumaeio",
-    url: "https://t.me/lumaeio",
+    id: "neon-horse-community",
+    title: "Join NEON HORSE community",
+    handle: COMMUNITY_CHAT,
+    url: COMMUNITY_URL,
     kind: "channel",
   },
   {
