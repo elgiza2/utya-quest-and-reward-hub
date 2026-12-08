@@ -1,3 +1,8 @@
+## Manual withdrawal and horse fulfillment (owner request)
+- [ ] Verify TON horse purchases and the 0.22 TON withdrawal verification fee before recording them as paid; fix the connected-wallet horse checkout button.
+- [ ] Store withdrawal and horse requests, notify Telegram admins, and show honest pending/delivered states; admin completion is manual and no payout or transfer is claimed automatically.
+- [ ] Add focused payment/permission tests and exercise the preview without sending real funds; publishing remains stopped.
+
 # Roadmap
 
 ## Payment repair — publishing stopped by owner
