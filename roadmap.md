@@ -1,7 +1,7 @@
 # Roadmap
 
 ## Requested bot task
-- [ ] Add @gata67osbot as an app-opening task alongside NEON HORSE and verify the saved task in the mobile list; do not publish the pending design changes.
+- [x] Add @gata67osbot as an app-opening task alongside NEON HORSE; saved task verified in the mobile list and four task tests pass. Pending design changes remain unpublished.
 
 ## Home mark and Telegram app opening
 - [x] Audit payment verification and withdrawal availability: TON events provider responds successfully, no stored shop orders exist, matching tests pass, payout service remains unavailable and its fee uncollectable.
