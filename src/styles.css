@@ -768,3 +768,74 @@ h1, h2, h3, .font-display, .stone-main .font-display, .editorial-headline, .anim
 @media(prefers-reduced-motion:reduce) {
   .stone-main .bg-peach-gradient, .stone-main .bg-peach-gradient:active { transition:none; transform:none; }
 }
+
+/* One side capsule replaces both the fixed dock and the mobile page menu. */
+:root {
+  --nav-surface: var(--accent);
+  --nav-ink: var(--accent-foreground);
+  --nav-hover: color-mix(in oklab, var(--nav-ink) 10%, transparent);
+  --nav-edge: color-mix(in oklab, var(--foreground) 32%, var(--accent));
+  --section-rule: color-mix(in oklab, var(--primary) 24%, var(--border));
+}
+.stone-dock-wrap {
+  top:auto;
+  bottom:calc(18px + max(env(safe-area-inset-bottom, 0px), var(--tg-safe-area-inset-bottom, 0px)));
+  inset-inline:auto 18px;
+  width:auto;
+  padding:0;
+  transform:none;
+  display:block;
+}
+.stone-capsule {
+  width:56px;
+  max-width:calc(100vw - 36px);
+  margin:0;
+  padding:4px;
+  border-color:var(--nav-edge);
+  border-radius:30px;
+  background:var(--nav-surface);
+  color:var(--nav-ink);
+  animation:none;
+  transition:width .24s cubic-bezier(.22,1,.36,1);
+}
+.stone-capsule[data-open=true] { width:164px; }
+.capsule-reveal { display:grid; grid-template-rows:0fr; opacity:0; transition:grid-template-rows .24s cubic-bezier(.22,1,.36,1), opacity .16s; }
+.stone-capsule[data-open=true] .capsule-reveal { grid-template-rows:1fr; opacity:1; }
+.capsule-reveal nav { overflow:hidden; min-height:0; }
+.stone-capsule ul { padding:5px 0; display:flex; flex-direction:column; gap:2px; }
+.stone-capsule li a {
+  display:flex;
+  flex-direction:row;
+  justify-content:flex-start;
+  gap:12px;
+  min-height:44px;
+  padding:0 15px;
+  border-radius:22px;
+  color:var(--nav-ink);
+  font-size:12px;
+  font-weight:500;
+  white-space:nowrap;
+}
+.stone-capsule li a svg { width:18px; height:18px; flex-shrink:0; }
+.stone-capsule li a[data-status=active], .stone-capsule li a:hover { background:var(--nav-hover); color:var(--nav-ink); }
+.stone-capsule li a[data-status=active] { font-weight:700; }
+.stone-capsule .capsule-toggle { display:flex; width:46px; height:46px; margin-left:auto; color:var(--nav-ink); border-radius:50%; background:transparent; }
+.stone-capsule .capsule-toggle:hover { background:var(--nav-hover); }
+.capsule-toggle svg { width:22px; height:22px; }
+
+/* Consistent caption rules and supporting text, without underlining sentences. */
+.editorial-kicker, .anime-kicker { letter-spacing:0; line-height:1.6; }
+.editorial-kicker::after, .anime-kicker::after {
+  width:40px;
+  height:2px;
+  margin-top:8px;
+  border-radius:999px;
+  background:var(--accent);
+}
+.stone-main h1, .stone-main h2, .stone-main h3, .stone-main .font-display { letter-spacing:0; }
+.stone-main p { line-height:1.65; }
+.editorial-ledger, .editorial-shortcuts a, .arcade-entry-meta, .shop-product, .nft-item,
+.stone-main .border-y, .stone-main .border-b { border-color:var(--section-rule); }
+@media(prefers-reduced-motion:reduce) {
+  .stone-capsule, .capsule-reveal { transition:none; }
+}

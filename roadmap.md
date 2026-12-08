@@ -1,5 +1,9 @@
 # Roadmap
 
+## Collapsible side navigation and text rules
+- [x] Replace the center dock with one contrasting capsule at the bottom side; all seven destinations, selection closing, outside press and Escape verified on phone and desktop without page errors.
+- [x] Align caption rules, supporting line spacing and section separators across the app without changing content or prices; visually checked on phone and desktop.
+
 ## Requested bot task
 - [x] Add @gata67osbot as an app-opening task alongside NEON HORSE; saved task verified in the mobile list and four task tests pass. Pending design changes remain unpublished.
 
