@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildGamesMessage, buildHintMessage, buildInviteMessage, buildStartMessage, parseStartParam } from "./bot-messages";
+import { buildAdminMessage, buildGamesMessage, buildHintMessage, buildInviteMessage, buildStartMessage, parseStartParam } from "./bot-messages";
 
 /** Pictographs, dingbats and variation selectors: none of these may reach the bot. */
 const EMOJI = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}]/u;
@@ -15,10 +15,21 @@ describe("start message", () => {
     expect(buildStartMessage("Omar", null).text).not.toContain("friend's invite");
   });
 
-  it("opens the specified bot Mini App link", () => {
+  it("opens the published app directly inside Telegram without depending on a configured main app", () => {
     expect(buildStartMessage("Omar", null).keyboard[0]?.[0]).toMatchObject({
-      url: "https://t.me/OddsX_ArenaBot?startapp",
+      web_app: { url: "https://utya-quest-and-reward-hub.lovable.app" },
     });
+  });
+
+  it("opens the admin at /101 inside Telegram", () => {
+    expect(buildAdminMessage().keyboard[0]?.[0]).toMatchObject({
+      web_app: { url: "https://utya-quest-and-reward-hub.lovable.app/101" },
+    });
+  });
+
+  it("uses direct Mini App buttons for private games and hint replies", () => {
+    expect(buildGamesMessage().keyboard[0]?.[0]).toMatchObject({ web_app: { url: "https://utya-quest-and-reward-hub.lovable.app/games" } });
+    expect(buildHintMessage().keyboard[0]?.[0]).toMatchObject({ web_app: { url: "https://utya-quest-and-reward-hub.lovable.app" } });
   });
 
   it("sends the current community URL in both welcome keyboards", () => {

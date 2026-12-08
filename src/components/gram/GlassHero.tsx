@@ -1,56 +1,33 @@
-import { ClientOnly } from "@tanstack/react-router";
-import { lazy, Suspense, useRef, useState } from "react";
-
-const GlassHeroScene = lazy(() => import("./GlassHeroScene"));
+import horseArt from "@/assets/nft/poster-horse-1.webp.asset.json";
+import { Button } from "@/components/ui/button";
+import { ArrowUpRight } from "lucide-react";
 
 export type GlassHeroApi = { spin: (quarterTurns: number) => void };
 
-const LINES = ["Ride.", "Play.", "Earn."] as const;
-
-/** Home hero: a draggable glass cube refracting the headline, with the page's main action on top. */
 export function GlassHero({ onStart }: { onStart: () => void }) {
-  const api = useRef<GlassHeroApi | null>(null);
-  const [dot, setDot] = useState(1);
-  const [ready, setReady] = useState(false);
-  const [failed, setFailed] = useState(false);
-  const go = (next: number) => {
-    const target = ((next % 3) + 3) % 3;
-    api.current?.spin(next - dot);
-    setDot(target);
-  };
   return (
-    <section className="gh">
-      {failed ? (
-        <div className="gh-fallback" aria-hidden="true">{LINES.join(" ")}</div>
-      ) : (
-        <ClientOnly fallback={null}>
-          <Suspense fallback={null}>
-            <GlassHeroScene lines={LINES} api={api} onReady={() => setReady(true)} onFail={() => setFailed(true)} />
-          </Suspense>
-        </ClientOnly>
-      )}
-      <div className="gh-ui">
-        <h1 className="sr-only">STONE Miner — Mine Your X</h1>
-        <div className="gh-arrows">
-          <button type="button" className="gh-arrow" aria-label="Rotate cube left" onClick={() => go(dot - 1)}>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
-          </button>
-          <button type="button" className="gh-arrow" aria-label="Rotate cube right" onClick={() => go(dot + 1)}>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-          </button>
+    <section className="gh gh-horse isolate" aria-label="70s horse">
+      <img
+        src={horseArt.url}
+        alt="Elegant onyx horse with golden details"
+        className="absolute inset-0 h-full w-full object-contain object-right"
+        fetchPriority="high"
+      />
+      <div className="horse-text-shade absolute inset-0" aria-hidden="true" />
+      <div className="relative z-10 flex h-full flex-col items-start justify-between p-6 sm:p-10">
+        <div className="flex w-full items-center justify-between border-b border-foreground/30 pb-4">
+          <span className="font-display text-3xl font-semibold text-primary">70s</span>
+          <span className="text-xs font-medium text-foreground">STONE / X EMPIRE</span>
         </div>
-        <nav className="gh-dots" aria-label="Cube sides">
-          {[0, 1, 2].map((i) => (
-            <button key={i} type="button" className="gh-dot" data-active={i === dot} aria-label={`Side ${i + 1}`} aria-current={i === dot} onClick={() => go(i)} />
-          ))}
-        </nav>
-        <p className="gh-tagline">Mine Your<br /><strong>X</strong></p>
-        <div className="gh-cta-row">
-          <button type="button" className="gh-cta" onClick={onStart}>Start mining</button>
-          <span className="gh-cta-line" />
-          <span className="gh-count outline-numeral" aria-hidden="true">09</span>
+        <div className="mb-5 mt-auto">
+          <h1 className="font-display text-5xl font-semibold leading-tight text-foreground sm:text-7xl">
+            Ride.<br />Play.<br /><span className="text-primary">Earn.</span>
+          </h1>
+          <p className="mt-4 text-lg text-foreground">Mine Your <strong className="text-primary">X</strong></p>
         </div>
-        {!failed && <div className="gh-loader" data-done={ready}>Loading model</div>}
+        <Button variant="outline" className="h-12 gap-6 border-primary bg-background/80 text-foreground" onClick={onStart}>
+          Start mining <ArrowUpRight className="size-4 text-primary" />
+        </Button>
       </div>
     </section>
   );

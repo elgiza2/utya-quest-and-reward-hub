@@ -107,7 +107,7 @@ export const buildStartMessage = (
   ];
   if (referrerId != null) lines.push("", "You joined through a friend's invite.");
   const keyboard: BotKeyboard = [
-    [{ text: "Open the app", style: "success", url: APP_LINK }],
+    [{ text: "Open the app", style: "success", web_app: { url: MINI_APP_URL } }],
     [{ text: "Join the community", style: "primary", url: COMMUNITY_URL }],
     [
       {
@@ -121,13 +121,13 @@ export const buildStartMessage = (
     text: lines.join("\n"),
     photo: new URL(welcomeAsset.url, MINI_APP_URL).href,
     keyboard,
-    fallbackKeyboard: keyboard,
+    fallbackKeyboard: keyboard.map((row) => row.map((button) => "web_app" in button ? { text: button.text, url: MINI_APP_URL } : button)),
   };
 };
 
 export const buildGamesMessage = (): { text: string; keyboard: BotKeyboard } => ({
   text: `<b>Ready for a quick run?</b>\n\nSky Boom: bank points before the plane explodes. No wagering, just your points.\n\nApple Harvest, Plinko Rush and 15 more games are waiting inside.`,
-  keyboard: [[{ text: "Play 18 games", style: "success", url: APP_LINK }]],
+  keyboard: [[{ text: "Play 18 games", style: "success", web_app: { url: `${MINI_APP_URL}/games` } }]],
 });
 
 export const buildInviteMessage = (userId: number | null): { text: string; keyboard: BotKeyboard } => {
@@ -141,7 +141,13 @@ export const buildInviteMessage = (userId: number | null): { text: string; keybo
 /** Shown when someone writes anything other than a supported command. */
 export const buildHintMessage = (): { text: string; keyboard: BotKeyboard } => ({
   text: `Use <b>/start</b> to open STONE, <b>/games</b> for the arcade, or <b>/invite</b> to bring friends.`,
-  keyboard: [[{ text: "Open the app", style: "success", url: APP_LINK }]],
+  keyboard: [[{ text: "Open the app", style: "success", web_app: { url: MINI_APP_URL } }]],
+});
+
+/** Only opens the screen; all admin reads and writes still enforce server authorization. */
+export const buildAdminMessage = (): { text: string; keyboard: BotKeyboard } => ({
+  text: "<b>STONE Admin</b>",
+  keyboard: [[{ text: "Open admin", web_app: { url: `${MINI_APP_URL}/101` } }]],
 });
 
 export const firstPost = () => ({

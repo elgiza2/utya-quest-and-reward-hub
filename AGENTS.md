@@ -53,7 +53,7 @@ use the editor.
 - Paid game attempts and timed boosts are delivered atomically from server-verified TON events with order-specific comments and unique event IDs, never from wallet submission alone.
 - New visual roles use global semantic tokens and bundled sans-serif typography so all screens share the refreshed mobile design.
 - The glass look (black field, white hairlines, bundled Poppins) lives in the tokens and the override block at the end of src/styles.css; restyle there, not per page, so screens stay consistent.
-- The home glass cube (three.js) is a lazy client-only scene behind ClientOnly, paused off-screen, with an HTML fallback, because WebGL cannot run during SSR and must not drain phones.
+- Home uses a full-background horse asset with overlaid lettering; the legacy cube scene is unmounted to keep the owner's new composition clear and save mobile rendering work.
 - Shared navigation and semantic design tokens define the editorial shell; legacy background media stays unmounted because the replacement visual direction uses flat poster fields.
 
 - The announced withdrawal date is shared configuration, not an entitlement; keep fee collection disabled when payout fulfillment is unavailable so the UI never sells a guaranteed unlock.
@@ -61,5 +61,6 @@ use the editor.
 - Arcade cover pointers show captured gameplay, not collectible art, so players can inspect each game before opening it.
 - Game covers load same-origin first and fall back to the published asset URL (also checked after hydration), because the published address can lag behind newly uploaded media.
 - Bot links, bot images and the TON manifest fallback use the published origin in src/lib/bot.ts and src/lib/tonconnect.ts; Telegram and wallets cannot reach preview hosts.
+- Private Telegram replies open screens through web_app buttons at the published origin; /101 only opens the protected admin screen, never grants access.
 - Withdrawal verification fees stay uncollectable until a payout service exists, so players are never charged for an unavailable payout.
 - Community task defaults and admin labels reuse the shared bot community constants to keep join links, ownership checks and bot buttons aligned; a replacement destination gets a new task ID so previous completion cannot satisfy the new join.

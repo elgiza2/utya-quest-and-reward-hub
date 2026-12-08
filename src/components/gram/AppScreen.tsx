@@ -12,8 +12,8 @@ export function AppScreen({ children, home = false }: { children: ReactNode; hom
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const pageAnim = content.current?.animate(
       [
-        { opacity: 0, transform: "translateY(10px) scale(0.992)" },
-        { opacity: 1, transform: "translateY(0) scale(1)" },
+        { opacity: 0, transform: "translateY(6px)" },
+        { opacity: 1, transform: "translateY(0)" },
       ],
       { duration: 180, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "backwards" },
     );
@@ -23,7 +23,7 @@ export function AppScreen({ children, home = false }: { children: ReactNode; hom
           { opacity: 0, transform: "translateY(12px)" },
           { opacity: 1, transform: "translateY(0)" },
         ],
-        { duration: 220, delay: Math.min(index, 4) * 20, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "backwards" },
+        { duration: 180, delay: Math.min(index, 4) * 15, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "backwards" },
       ),
     );
     return () => {

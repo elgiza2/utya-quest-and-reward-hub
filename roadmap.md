@@ -1,5 +1,13 @@
 # Roadmap
 
+## Home mark and Telegram app opening
+- [ ] Audit payment verification and withdrawal availability; check TON provider and stored orders without transferring funds.
+- [ ] Refine navigation and page motion for a restrained, fast experience with reduced-motion support.
+- [ ] Recompose the home hero with the horse behind the lettering instead of a small side badge; publishing awaits approval.
+- [ ] Add the owner's 70s horse emblem beside the home scene and verify phone/desktop placement.
+- [ ] Make /101 in the bot open the existing protected admin screen without changing authorization.
+- [ ] Replace private-chat startapp links with direct Mini App buttons and verify delivery and app access.
+
 ## Community replacement
 - [x] Remove the remaining legacy app tasks as requested; retain only NEON HORSE and preserve player balances.
 - [x] Remove stale community links from fallback tasks and persisted lists; published task destination reads back as NeonHorseClub.
