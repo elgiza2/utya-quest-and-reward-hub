@@ -771,10 +771,11 @@ h1, h2, h3, .font-display, .stone-main .font-display, .editorial-headline, .anim
 
 /* One side capsule replaces both the fixed dock and the mobile page menu. */
 :root {
-  --nav-surface: var(--accent);
-  --nav-ink: var(--accent-foreground);
+  --nav-surface: var(--foreground);
+  --nav-ink: oklch(0.49 0.095 78);
+  --nav-gold: oklch(0.76 0.13 85);
   --nav-hover: color-mix(in oklab, var(--nav-ink) 10%, transparent);
-  --nav-edge: color-mix(in oklab, var(--foreground) 32%, var(--accent));
+  --nav-edge: var(--nav-gold);
   --section-rule: color-mix(in oklab, var(--primary) 24%, var(--border));
 }
 .stone-dock-wrap {
@@ -794,6 +795,7 @@ h1, h2, h3, .font-display, .stone-main .font-display, .editorial-headline, .anim
   border-color:var(--nav-edge);
   border-radius:30px;
   background:var(--nav-surface);
+  box-shadow:inset 0 0 0 1px var(--nav-gold), 0 4px 0 color-mix(in oklab, var(--nav-ink) 65%, var(--poster-ink)), var(--stone-shadow);
   color:var(--nav-ink);
   animation:none;
   transition:width .24s cubic-bezier(.22,1,.36,1);
