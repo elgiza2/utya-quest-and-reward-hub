@@ -92,6 +92,66 @@ export type Database = {
           },
         ]
       }
+      lumi_manual_requests: {
+        Row: {
+          admin_note: string | null
+          amount: number | null
+          asset: string | null
+          charge_id: string | null
+          created_at: string
+          fulfilled_at: string | null
+          id: string
+          kind: string
+          player_id: number
+          server_id: string | null
+          status: string
+          ton_nano: number | null
+          updated_at: string
+          wallet_address: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          admin_note?: string | null
+          amount?: number | null
+          asset?: string | null
+          charge_id?: string | null
+          created_at?: string
+          fulfilled_at?: string | null
+          id?: string
+          kind: string
+          player_id: number
+          server_id?: string | null
+          status?: string
+          ton_nano?: number | null
+          updated_at?: string
+          wallet_address?: string | null
+        }
+        Update: {
+          admin_note?: string | null
+          amount?: number | null
+          asset?: string | null
+          charge_id?: string | null
+          created_at?: string
+          fulfilled_at?: string | null
+          id?: string
+          kind?: string
+          player_id?: number
+          server_id?: string | null
+          status?: string
+          ton_nano?: number | null
+          updated_at?: string
+          wallet_address?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "lumi_manual_requests_player_id_fkey"
+            columns: ["player_id"]
+            isOneToOne: false
+            referencedRelation: "lumi_players"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       lumi_payments: {
         Row: {
           created_at: string
@@ -366,6 +426,10 @@ export type Database = {
         Returns: string
       }
       lumi_confirm_ad: { Args: { p_view: string }; Returns: boolean }
+      lumi_confirm_manual_payment: {
+        Args: { p_charge: string; p_player: number; p_request: string }
+        Returns: boolean
+      }
       lumi_credit_referrals: {
         Args: { p_coin_price: number; p_referrer: number }
         Returns: number
@@ -389,7 +453,15 @@ export type Database = {
         }
         Returns: boolean
       }
+      lumi_finish_manual_request: {
+        Args: { p_request: string; p_resolution: string }
+        Returns: boolean
+      }
       lumi_is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
+      lumi_request_withdrawal: {
+        Args: { p_asset: string; p_player: number; p_wallet: string }
+        Returns: string
+      }
       lumi_save_state: {
         Args: { p_id: number; p_state: Json; p_version: number }
         Returns: boolean
