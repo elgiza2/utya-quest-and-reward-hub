@@ -677,13 +677,14 @@ h1, h2, h3, .font-display, .stone-main .font-display, .editorial-headline, .anim
 .gh .gh-cta:hover { background:var(--primary); color:var(--primary-foreground); }
 .gh-cta-line { background:var(--primary); }
 .gh-count { -webkit-text-stroke-color:var(--primary); }
-.gh-horse { height:min(62svh,600px); min-height:440px; background:var(--poster-ink); overflow:hidden; }
+.gh-horse { height:min(62svh,600px); min-height:440px; background:var(--poster-ink); overflow:hidden; perspective:1100px; }
 /* The home horse breathes, sways and leans toward the finger. */
 .gh-horse-art {
   position:absolute;
   inset:0;
   transform:translate3d(var(--horse-x,0px), var(--horse-y,0px), 0);
-  animation:horse-idle 5.5s ease-in-out infinite;
+  animation:horse-idle 6s ease-in-out infinite;
+  transform-origin:72% 60%;
   will-change:transform;
 }
 .gh-horse-copy { transition:transform .2s linear; }
@@ -697,10 +698,8 @@ h1, h2, h3, .font-display, .stone-main .font-display, .editorial-headline, .anim
   animation:horse-glow 5.5s ease-in-out infinite;
 }
 @keyframes horse-idle {
-  0%,100% { transform:translate3d(calc(var(--horse-x,0px) - 7px), calc(var(--horse-y,0px) + 15px), 0) scale(.982) rotate(1.1deg); }
-  30% { transform:translate3d(calc(var(--horse-x,0px) + 9px), calc(var(--horse-y,0px) - 19px), 0) scale(1.035) rotate(-1.2deg); }
-  55% { transform:translate3d(calc(var(--horse-x,0px) - 3px), calc(var(--horse-y,0px) + 5px), 0) scale(1) rotate(.35deg); }
-  80% { transform:translate3d(calc(var(--horse-x,0px) + 5px), calc(var(--horse-y,0px) - 9px), 0) scale(1.018) rotate(-.6deg); }
+  0%,100% { transform:translate3d(calc(var(--horse-x,0px) - 10px), calc(var(--horse-y,0px) + 12px), 0) scale(1.015) rotateY(-7deg) rotateZ(1deg); }
+  50% { transform:translate3d(calc(var(--horse-x,0px) + 12px), calc(var(--horse-y,0px) - 16px), 20px) scale(1.055) rotateY(7deg) rotateZ(-1deg); }
 }
 @keyframes horse-glow {
   0%,100% { opacity:.3; transform:translateY(8px) scale(.95); }

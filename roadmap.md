@@ -1,5 +1,9 @@
 # Roadmap
 
+## Current payment audit and home horse motion
+- [x] Recheck live TON provider and recorded orders without sending money: TON events and published wallet manifest return HTTP 200, 42 focused tests pass, no shop orders exist. Wallet picker and withdrawal-unavailable notice verified; actual purchase still requires a funded wallet and approval, and payouts require a funded fulfillment service.
+- [x] Make the home horse motion clearly visible and smooth: perspective sway verified running on phone and desktop, reduced-motion disables animation, images load and no page errors occur. Changes remain unpublished.
+
 ## Collapsible side navigation and text rules
 - [x] Replace the center dock with one contrasting capsule at the bottom side; all seven destinations, selection closing, outside press and Escape verified on phone and desktop without page errors.
 - [x] Align caption rules, supporting line spacing and section separators across the app without changing content or prices; visually checked on phone and desktop.
