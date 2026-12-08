@@ -112,5 +112,9 @@
 - [x] Make the bottom navigation capsule transparent to the same degree as the top bar (16% surface fill plus the same frosted blur) while keeping its gold icons and labels clearly readable; verified on phone.
 - [ ] Give every screen its own looping 3D video-style visual so the whole bot reads as 3D motion, starting with the shop the owner is viewing; keep reduced-motion posters and the existing reward logic untouched.
 - [ ] Bring the always-visible bottom bar back with all destinations shown instead of the single icon toggle; the owner's placement answer (bottom center vs. side) is still open, so the bar is built in the bottom center until they choose.
-- [ ] Give the restored bar smooth signature motion and a distinctive color of the agent's choosing that suits the bot palette; verify the slide, the icon feedback and legibility on phone.
-- [ ] Change the shop's items (artwork and presentation) on the agent's own taste, keeping prices, purchase flow and reward logic untouched; verify on phone.
+- [x] Give the restored bar smooth signature motion and a distinctive color of the agent's choosing that suits the bot palette; verify the slide, the icon feedback and legibility on phone.
+- [x] Change the shop's items (artwork and presentation) on the agent's own taste, keeping prices, purchase flow and reward logic untouched; verify on phone.
+
+## Shop item artwork refresh
+- [x] Replace all three shop item clips and posters with new dark-glass renders (crate, tickets, horse energy) served as CDN asset pointers; prices, product ids, checkout and reward logic untouched.
+- [x] Verify the shop on phone: three cards show the new clips at 16:9, tags CRATE / 01, TICKETS / 02, ENERGY / 03, odds and prices readable, buy buttons clickable, no page errors; 13 shop tests pass.
