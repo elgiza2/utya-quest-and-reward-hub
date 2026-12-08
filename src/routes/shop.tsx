@@ -15,17 +15,17 @@ import { getWebApp } from '@/lib/telegram';
 import { createShopOrder, verifyShopOrder, readShopOrders } from '@/lib/shop.functions';
 import { SHOP_PRODUCTS, type ProductId } from '@/lib/shop';
 import { useTiltGroup } from '@/lib/tilt';
-import packVideo from '@/assets/shop/mystery-pack.mp4.asset.json';
-import packPoster from '@/assets/shop/mystery-pack.webp.asset.json';
-import playsVideo from '@/assets/shop/extra-plays.mp4.asset.json';
-import playsPoster from '@/assets/shop/extra-plays.webp.asset.json';
-import boostVideo from '@/assets/shop/mining-boost.mp4.asset.json';
-import boostPoster from '@/assets/shop/mining-boost.webp.asset.json';
+import packVideo from '@/assets/shop/mystery-pack-w.mp4.asset.json';
+import packPoster from '@/assets/shop/mystery-pack-w.webp.asset.json';
+import playsVideo from '@/assets/shop/extra-plays-w.mp4.asset.json';
+import playsPoster from '@/assets/shop/extra-plays-w.webp.asset.json';
+import boostVideo from '@/assets/shop/mining-boost-w.mp4.asset.json';
+import boostPoster from '@/assets/shop/mining-boost-w.webp.asset.json';
 
 const media = {
-  box: { video: packVideo.url, poster: packPoster.url, tag: 'SURPRISE / 01', benefit: '5–20 extra plays', Icon: Gift },
-  attempts: { video: playsVideo.url, poster: playsPoster.url, tag: 'PLAY / 02', benefit: '5 extra plays', Icon: Ticket },
-  boost: { video: boostVideo.url, poster: boostPoster.url, tag: 'MINING / 03', benefit: '2× mining · 24 hours', Icon: Zap },
+  box: { video: packVideo.url, poster: packPoster.url, tag: 'CRATE / 01', benefit: '5–20 extra plays', Icon: Gift },
+  attempts: { video: playsVideo.url, poster: playsPoster.url, tag: 'TICKETS / 02', benefit: '5 extra plays', Icon: Ticket },
+  boost: { video: boostVideo.url, poster: boostPoster.url, tag: 'ENERGY / 03', benefit: '2× mining · 24 hours', Icon: Zap },
 };
 export const Route = createFileRoute('/shop')({
   head: () => ({ meta: [

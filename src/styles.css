@@ -477,7 +477,7 @@ html, body { height:100%; overflow:hidden; font-size:100%; }
 .stone-main .shop-heading h1 { font-size:32px; line-height:1.2; text-transform:none; letter-spacing:0; }
 .stone-main .shop-heading h2, .stone-main .shop-product h2 { text-transform:none; line-height:1.35; letter-spacing:0; overflow-wrap:anywhere; }
 .shop-product-content p { overflow-wrap:anywhere; }
-.shop-media { aspect-ratio:4/3; max-height:none; }
+.shop-media { aspect-ratio:16/9; max-height:none; }
 .balance-overview { background:transparent; }
 @media(min-width:900px) { .stone-dock-wrap { display:none; } .stone-main { padding-bottom:48px; } }
 @media(max-width:899px) { .editorial-top-links { display:none; } .editorial-menu { display:flex; } .editorial-home-layout { grid-template-columns:1fr; gap:24px; } .arcade-catalog { grid-template-columns:repeat(3,minmax(0,1fr)); } }
