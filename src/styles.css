@@ -403,7 +403,7 @@ html, body { background-color: var(--background); }
 
 /* Editorial UTYA: crisp rules, monumental condensed type and flat poster fields. */
 html, body { height:100%; overflow:hidden; font-size:100%; }
-.stone-app { height:100dvh; background:var(--background); }
+.stone-app { height:100dvh; background:transparent; }
 .stone-main { height:100dvh; width:100%; max-width:1160px; overflow-y:auto; padding:calc(92px + var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px)) 32px 100px; scrollbar-width:thin; }
 .stone-main h1, .stone-main h2, .stone-main h3 { text-transform:uppercase; font-weight:400; }
 .stone-main h1 { font-size:48px; line-height:1.04; }
@@ -727,7 +727,7 @@ h1, h2, h3, .font-display, .stone-main .font-display, .editorial-headline, .anim
   width: 100%;
   height: 100%;
   pointer-events: none;
-  opacity: .5;
+  opacity: .8;
 }
 .stone-app { position: relative; }
 .stone-main { position: relative; z-index: 1; }
@@ -769,62 +769,109 @@ h1, h2, h3, .font-display, .stone-main .font-display, .editorial-headline, .anim
   .stone-main .bg-peach-gradient, .stone-main .bg-peach-gradient:active { transition:none; transform:none; }
 }
 
-/* One side capsule replaces both the fixed dock and the mobile page menu. */
+/* One always-visible bottom bar: every destination in reach on frosted glass.
+   Petrol fill at the top bar's transparency, lime ink, and a lime-to-coral
+   marker that glides between destinations. */
 :root {
-  --nav-surface: var(--foreground);
-  --nav-ink: oklch(0.49 0.095 78);
-  --nav-gold: oklch(0.76 0.13 85);
-  --nav-hover: color-mix(in oklab, var(--nav-ink) 10%, transparent);
-  --nav-edge: var(--nav-gold);
+  --nav-surface: color-mix(in oklab, var(--background) 16%, transparent);
+  --nav-ink: var(--primary);
+  --nav-ring: color-mix(in oklab, var(--primary) 42%, transparent);
+  --nav-hover: color-mix(in oklab, var(--primary) 12%, transparent);
+  --nav-edge: color-mix(in oklab, var(--primary) 34%, transparent);
   --section-rule: color-mix(in oklab, var(--primary) 24%, var(--border));
 }
 .stone-dock-wrap {
   top:auto;
-  bottom:calc(18px + max(env(safe-area-inset-bottom, 0px), var(--tg-safe-area-inset-bottom, 0px)));
-  inset-inline:auto 18px;
+  bottom:calc(14px + max(env(safe-area-inset-bottom, 0px), var(--tg-safe-area-inset-bottom, 0px)));
+  inset-inline:14px;
   width:auto;
   padding:0;
   transform:none;
-  display:block;
-}
-.stone-capsule {
-  width:56px;
-  max-width:calc(100vw - 36px);
-  margin:0;
-  padding:4px;
-  border-color:var(--nav-edge);
-  border-radius:30px;
-  background:var(--nav-surface);
-  box-shadow:inset 0 0 0 1px var(--nav-gold), 0 4px 0 color-mix(in oklab, var(--nav-ink) 65%, var(--poster-ink)), var(--stone-shadow);
-  color:var(--nav-ink);
-  animation:none;
-  transition:width .24s cubic-bezier(.22,1,.36,1);
-}
-.stone-capsule[data-open=true] { width:164px; }
-.capsule-reveal { display:grid; grid-template-rows:0fr; opacity:0; transition:grid-template-rows .24s cubic-bezier(.22,1,.36,1), opacity .16s; }
-.stone-capsule[data-open=true] .capsule-reveal { grid-template-rows:1fr; opacity:1; }
-.capsule-reveal nav { overflow:hidden; min-height:0; }
-.stone-capsule ul { padding:5px 0; display:flex; flex-direction:column; gap:2px; }
-.stone-capsule li a {
   display:flex;
-  flex-direction:row;
-  justify-content:flex-start;
-  gap:12px;
-  min-height:44px;
-  padding:0 15px;
-  border-radius:22px;
-  color:var(--nav-ink);
-  font-size:12px;
-  font-weight:500;
-  white-space:nowrap;
+  justify-content:center;
 }
-.stone-capsule li a svg { width:18px; height:18px; flex-shrink:0; }
-.stone-capsule li a[data-status=active], .stone-capsule li a:hover { background:var(--nav-hover); color:var(--nav-ink); }
-.stone-capsule li a[data-status=active] { font-weight:700; }
-.stone-capsule li a[data-status=active] > span:last-child { color:var(--nav-ink); }
-.stone-capsule .capsule-toggle { display:flex; width:46px; height:46px; margin-left:auto; color:var(--nav-ink); border-radius:50%; background:transparent; }
-.stone-capsule .capsule-toggle:hover { background:var(--nav-hover); }
-.capsule-toggle svg { width:22px; height:22px; }
+/* Content fades out before it reaches the bar, so the glass stays see-through
+   while the labels keep their contrast while scrolling. */
+.stone-dock-wrap::before {
+  content:'';
+  position:absolute;
+  inset-inline:-16px;
+  bottom:-16px;
+  height:150px;
+  border-radius:32px;
+  background:linear-gradient(to top, color-mix(in oklab, var(--poster-ink) 92%, transparent), transparent);
+  pointer-events:none;
+  z-index:-1;
+}
+.stone-bar {
+  position:relative;
+  width:min(100%, 430px);
+  margin:0;
+  padding:5px;
+  border-color:var(--nav-edge);
+  border-radius:26px;
+  background:var(--nav-surface);
+  backdrop-filter:blur(60px) saturate(160%);
+  box-shadow:inset 0 0 0 1px var(--nav-ring), 0 3px 0 color-mix(in oklab, var(--poster-ink) 70%, transparent), var(--stone-shadow);
+  color:var(--nav-ink);
+  animation:dock-arrive .5s cubic-bezier(.22,1,.36,1) both;
+}
+.stone-bar ul { position:relative; z-index:2; display:flex; align-items:stretch; gap:2px; }
+.stone-bar li { flex:1 1 0; min-width:0; }
+.stone-bar li a {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:3px;
+  min-height:46px;
+  padding:0 3px;
+  border-radius:20px;
+  color:var(--nav-ink);
+  font-size:10px;
+  font-weight:600;
+  text-shadow:0 1px 8px color-mix(in oklab, var(--poster-ink) 96%, transparent), 0 0 3px color-mix(in oklab, var(--poster-ink) 80%, transparent);
+  white-space:nowrap;
+  transition:transform .28s cubic-bezier(.34,1.4,.5,1), color .25s, background-color .25s;
+}
+.stone-bar li a svg {
+  width:18px;
+  height:18px;
+  transition:transform .3s cubic-bezier(.34,1.4,.5,1);
+  filter:drop-shadow(0 1px 5px color-mix(in oklab, var(--poster-ink) 90%, transparent));
+}
+.stone-bar li a[data-status=active] { font-weight:700; }
+.stone-bar li a[data-status=active] svg { transform:translateY(-2px) scale(1.08); }
+.stone-bar li a:hover { background:var(--nav-hover); }
+.stone-bar li a:active { transform:scale(.94); }
+.stone-bar .bar-active {
+  position:absolute;
+  z-index:1;
+  top:6px;
+  bottom:6px;
+  left:6px;
+  width:calc((100% - 12px) / 7);
+  border-radius:20px;
+  background:linear-gradient(120deg, color-mix(in oklab, var(--primary) 34%, transparent), color-mix(in oklab, var(--accent) 30%, transparent));
+  box-shadow:inset 0 0 0 1px color-mix(in oklab, var(--primary) 45%, transparent), 0 0 18px color-mix(in oklab, var(--primary) 22%, transparent);
+  transform:translateX(calc(var(--dock-index, 0) * 100%));
+  transition:transform .42s cubic-bezier(.34,1.32,.5,1), opacity .25s;
+  overflow:hidden;
+}
+.stone-bar .bar-active::after {
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(100deg, transparent 30%, color-mix(in oklab, var(--foreground) 26%, transparent) 50%, transparent 70%);
+  transform:translateX(-100%);
+  animation:bar-shimmer 3.4s ease-in-out infinite;
+}
+@keyframes bar-shimmer {
+  0% { transform:translateX(-100%); }
+  55%,100% { transform:translateX(100%); }
+}
+.stone-bar[data-has-active=false] .bar-active { opacity:0; }
+@media(max-width:400px) { .stone-bar li a { font-size:9px; } }
 
 /* Consistent caption rules and supporting text, without underlining sentences. */
 .editorial-kicker, .anime-kicker { letter-spacing:0; line-height:1.6; }
@@ -840,5 +887,33 @@ h1, h2, h3, .font-display, .stone-main .font-display, .editorial-headline, .anim
 .editorial-ledger, .editorial-shortcuts a, .arcade-entry-meta, .shop-product, .nft-item,
 .stone-main .border-y, .stone-main .border-b { border-color:var(--section-rule); }
 @media(prefers-reduced-motion:reduce) {
-  .stone-capsule, .capsule-reveal { transition:none; }
+  .stone-bar, .stone-bar .bar-active, .stone-bar li a, .stone-bar li a svg { transition:none; animation:none; }
+  .stone-bar .bar-active::after { animation:none; }
+}
+
+/* Every screen plays a 3D clip: the shared glass scene behind the page plus
+   media that leans toward the finger like a physical object. */
+.shop-products, .arcade-catalog, .nft-grid {
+  perspective:1100px;
+  --tilt-x:0deg;
+  --tilt-y:0deg;
+}
+.shop-product > .relative,
+.arcade-cover,
+.poster-nft {
+  transform:rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translateZ(0);
+  transform-style:preserve-3d;
+  transition:transform .45s cubic-bezier(.22,1,.36,1), box-shadow .45s;
+  box-shadow:0 18px 34px -22px color-mix(in oklab, var(--background) 92%, transparent);
+}
+.shop-product:hover > .relative,
+.arcade-entry:hover .arcade-cover,
+.nft-item:hover .poster-nft {
+  transform:rotateX(calc(var(--tilt-x) * 1.5)) rotateY(calc(var(--tilt-y) * 1.5)) translateZ(18px);
+  box-shadow:0 28px 52px -24px color-mix(in oklab, var(--background) 92%, transparent);
+}
+@media(prefers-reduced-motion:reduce) {
+  .shop-product > .relative, .arcade-cover, .poster-nft {
+    transform:none; transition:none;
+  }
 }

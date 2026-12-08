@@ -14,6 +14,7 @@ import { useMining } from '@/hooks/use-mining';
 import { getWebApp } from '@/lib/telegram';
 import { createShopOrder, verifyShopOrder, readShopOrders } from '@/lib/shop.functions';
 import { SHOP_PRODUCTS, type ProductId } from '@/lib/shop';
+import { useTiltGroup } from '@/lib/tilt';
 import packVideo from '@/assets/shop/mystery-pack.mp4.asset.json';
 import packPoster from '@/assets/shop/mystery-pack.webp.asset.json';
 import playsVideo from '@/assets/shop/extra-plays.mp4.asset.json';
@@ -45,6 +46,7 @@ function ShopPage() {
   const boosted = now > 0 && (state.boostUntil ?? 0) > now;
   const boostHours = Math.ceil(Math.max(0, (state.boostUntil ?? 0) - now) / 3600000);
   const orders = useQuery({ queryKey: ['utya-shop-orders'], queryFn: () => read({ data: { initData } }), enabled: !!initData, retry: false });
+  const tiltRef = useTiltGroup<HTMLDivElement>();
   const check = async (id: string) => {
     setBusy(id);
     try {
@@ -75,7 +77,7 @@ function ShopPage() {
       <div className="flex items-center gap-3"><Zap className="size-5 text-accent"/><div><p className="text-xs text-muted-foreground">Mining boost</p><p className="text-sm font-semibold">{boosted ? `2× active · ${boostHours}h left` : 'Not active'}</p></div></div>
       {address && <span className="flex items-center gap-2 text-xs text-muted-foreground"><Wallet className="size-4"/>{address.slice(0, 5)}…{address.slice(-5)}</span>}
     </div>
-    <div id="products" className="shop-products" data-enter>{SHOP_PRODUCTS.map(product => {
+    <div id="products" ref={tiltRef} className="shop-products" data-enter>{SHOP_PRODUCTS.map(product => {
       const item = media[product.id], Icon = item.Icon;
       const active = product.id === 'boost' && boosted;
       return <article key={product.id} className="shop-product stone-surface">

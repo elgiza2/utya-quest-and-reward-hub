@@ -107,3 +107,10 @@
 
 ## Top bar finish (owner request)
 - [x] Keep the top logo as STONE. and make the top bar very transparent so the scene shows through; verified on home and games on phone.
+
+## Bottom bar transparency + 3D video everywhere (owner request)
+- [x] Make the bottom navigation capsule transparent to the same degree as the top bar (16% surface fill plus the same frosted blur) while keeping its gold icons and labels clearly readable; verified on phone.
+- [ ] Give every screen its own looping 3D video-style visual so the whole bot reads as 3D motion, starting with the shop the owner is viewing; keep reduced-motion posters and the existing reward logic untouched.
+- [ ] Bring the always-visible bottom bar back with all destinations shown instead of the single icon toggle; the owner's placement answer (bottom center vs. side) is still open, so the bar is built in the bottom center until they choose.
+- [ ] Give the restored bar smooth signature motion and a distinctive color of the agent's choosing that suits the bot palette; verify the slide, the icon feedback and legibility on phone.
+- [ ] Change the shop's items (artwork and presentation) on the agent's own taste, keeping prices, purchase flow and reward logic untouched; verify on phone.

@@ -64,4 +64,4 @@ use the editor.
 - Private Telegram replies open screens through web_app buttons at the published origin; /101 only opens the protected admin screen, never grants access.
 - Withdrawal verification fees stay uncollectable until a payout service exists, so players are never charged for an unavailable payout.
 - Community task defaults and admin labels reuse the shared bot community constants to keep join links, ownership checks and bot buttons aligned; a replacement destination gets a new task ID so previous completion cannot satisfy the new join.
-- Keep all page navigation in BottomNav's shared collapsible capsule; close on selection, outside press and Escape, and make collapsed links inert so hidden destinations cannot receive focus.
+- Keep all page navigation in BottomNav's always-visible bottom bar; every destination stays visible and focusable, and the active marker is decorative only.

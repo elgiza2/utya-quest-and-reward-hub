@@ -16,6 +16,7 @@ import { GAME_DAILY_CAP, dayKey } from '@/lib/mining';
 import { videoCovers } from '@/lib/video-covers';
 import { serverImages } from '@/lib/server-images';
 import { GameCoverImage } from '@/components/games/GameCoverImage';
+import { useTiltGroup } from '@/lib/tilt';
 
 export const Route = createFileRoute('/games')({
   head: () => ({ meta: [
@@ -28,6 +29,7 @@ function GamesPage() {
   const { state, now } = useMining(), client = useQueryClient();
   const [open, setOpen] = useState<VideoGameId | null>(null);
   const begin = useServerFn(beginVideoGame), finish = useServerFn(finishVideoGame), ads = useAds('games');
+  const tiltRef = useTiltGroup<HTMLDivElement>();
   const signed = now > 0 && !!getWebApp()?.initData;
   const rewardAvailable = signed && ads.available;
   const earned = state.gamesDay === dayKey(now) ? state.gamesEarnedToday : 0;
@@ -47,7 +49,7 @@ function GamesPage() {
       <section className="arcade-feature"><div className="arcade-feature-copy"><p className="editorial-kicker">STONE / ISSUE 18</p><h1>PLAY<br />IT HARD.</h1><Button variant="secondary" onClick={() => setOpen('plane')}><Play />Sky Boom<ArrowUpRight /></Button></div>{serverImages[2] && <GameCoverImage src={serverImages[2].url} alt="Chrome Charger horse sculpture" eager />}</section>
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-y border-border py-3 text-xs"><span className="flex items-center gap-2"><Ticket className="size-4 text-primary"/>18 games · {rewardAvailable ? 'Ad before every rewarded play' : 'Practice available'}</span><span className="text-muted-foreground">{earned.toFixed(2)} / {GAME_DAILY_CAP} X today</span></div>
       {!ads.checking && !ads.available && <p className="mb-5 text-xs text-muted-foreground">Rewarded ads unavailable. Practice scores are not withdrawable.</p>}
-      <div className="arcade-catalog">{VIDEO_GAMES.map((game, index) => <Button key={game.id} variant="ghost" className="arcade-entry" onClick={() => setOpen(game.id)} aria-label={`Open ${game.name}`}><div className="arcade-cover"><GameCoverImage src={videoCovers[game.id].url} alt={`${game.name} gameplay`} eager={index < 4}/><span className="arcade-cover-number">STONE / {String(index + 1).padStart(2, '0')}</span><span className="arcade-cover-name">{game.name}</span></div><div className="arcade-entry-meta"><span>{game.tag}</span><ArrowUpRight className="size-3"/></div></Button>)}</div>
+      <div ref={tiltRef} className="arcade-catalog">{VIDEO_GAMES.map((game, index) => <Button key={game.id} variant="ghost" className="arcade-entry" onClick={() => setOpen(game.id)} aria-label={`Open ${game.name}`}><div className="arcade-cover"><GameCoverImage src={videoCovers[game.id].url} alt={`${game.name} gameplay`} eager={index < 4}/><span className="arcade-cover-number">STONE / {String(index + 1).padStart(2, '0')}</span><span className="arcade-cover-name">{game.name}</span></div><div className="arcade-entry-meta"><span>{game.tag}</span><ArrowUpRight className="size-3"/></div></Button>)}</div>
     </>}
   </AppScreen>;
 }

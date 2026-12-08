@@ -10,6 +10,7 @@ import { useMining } from "@/hooks/use-mining";
 import { COIN_SYMBOL, SERVERS } from "@/lib/mining";
 import { serverImages } from "@/lib/server-images";
 import { serverPurchaseTx, shortAddress } from "@/lib/payments";
+import { useTiltGroup } from "@/lib/tilt";
 
 export const Route = createFileRoute("/servers")({
   head: () => ({ meta: [
@@ -32,6 +33,7 @@ function ServersPage() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
+  const tiltRef = useTiltGroup<HTMLDivElement>();
   useEffect(() => tonConnectUI.onModalStateChange((modal) => setModalOpen(modal.status === "opened")), [tonConnectUI]);
   const selected = SERVERS.find((s) => s.id === selectedId);
   const owned = (id: string) => state.serverPurchases.some((p) => p.serverId === id);
@@ -63,7 +65,7 @@ function ServersPage() {
     </header>
 
     <p className="mb-5 border-y border-border py-3 text-xs text-muted-foreground">Collectible previews. On-chain NFT delivery is not active yet. A payment submission does not prove NFT ownership or unlock a payout.</p>
-    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3" data-enter>
+    <div ref={tiltRef} className="nft-grid grid grid-cols-2 gap-3 sm:grid-cols-3" data-enter>
       {SERVERS.map((nft) => {
         const isOwned = owned(nft.id);
         return <Button

@@ -1,12 +1,14 @@
 import { useEffect, useRef } from "react";
+import { useLocation } from "@tanstack/react-router";
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { cssColorToRgb } from "@/lib/css-color";
 
 /**
  * Shared 3D stage for the whole bot: one real WebGL glass object refracting a
- * painted backdrop, mounted once behind every page. It reads the same semantic
- * tokens as the rest of the interface, so a palette change moves the scene too.
+ * painted backdrop, mounted once behind every page. Every screen gets its own
+ * looping glass figure, so each page plays its own 3D clip while the renderer,
+ * the backdrop and the material stay shared.
  */
 
 const BG_VERT = `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`;
@@ -116,8 +118,155 @@ function paintBackdrop(canvas: HTMLCanvasElement, width: number, height: number,
   }
 }
 
+/** Each screen plays its own looping glass figure. */
+type VariantName = "home" | "games" | "tasks" | "shop" | "wallet" | "nfts" | "refer" | "admin";
+
+function variantFor(pathname: string): VariantName {
+  if (pathname.startsWith("/games")) return "games";
+  if (pathname.startsWith("/tasks")) return "tasks";
+  if (pathname.startsWith("/shop")) return "shop";
+  if (pathname.startsWith("/wallet")) return "wallet";
+  if (pathname.startsWith("/servers")) return "nfts";
+  if (pathname.startsWith("/refer")) return "refer";
+  if (pathname.startsWith("/101")) return "admin";
+  return "home";
+}
+
+type PartSpec = {
+  geometry: THREE.BufferGeometry;
+  scale?: number;
+  offset?: [number, number, number];
+  rot?: [number, number, number];
+  orbit?: { radius: number; speed: number; phase: number; tilt: number };
+  spin?: [number, number, number];
+  bob?: { amp: number; speed: number; phase: number };
+};
+
+type Variant = {
+  name: VariantName;
+  group: THREE.Group;
+  geometries: THREE.BufferGeometry[];
+  update: (elapsed: number, dt: number) => void;
+};
+
+function buildVariant(name: VariantName, material: THREE.Material): Variant {
+  const group = new THREE.Group();
+  const geometries: THREE.BufferGeometry[] = [];
+  const parts: { mesh: THREE.Mesh; spec: PartSpec }[] = [];
+
+  const add = (spec: PartSpec) => {
+    geometries.push(spec.geometry);
+    const mesh = new THREE.Mesh(spec.geometry, material);
+    if (spec.scale) mesh.scale.setScalar(spec.scale);
+    if (spec.offset) mesh.position.set(spec.offset[0], spec.offset[1], spec.offset[2]);
+    if (spec.rot) mesh.rotation.set(spec.rot[0], spec.rot[1], spec.rot[2]);
+    group.add(mesh);
+    parts.push({ mesh, spec });
+  };
+
+  switch (name) {
+    case "games":
+      add({ geometry: new RoundedBoxGeometry(1.05, 1.05, 1.05, 5, 0.16), spin: [0.1, 0.22, 0.04] });
+      for (let i = 0; i < 6; i += 1) {
+        add({
+          geometry: new RoundedBoxGeometry(0.46, 0.1, 0.46, 3, 0.04),
+          orbit: { radius: 1.8, speed: 0.34, phase: (i / 6) * Math.PI * 2, tilt: 0.3 },
+          spin: [0, 0.6, 0],
+        });
+      }
+      break;
+    case "tasks":
+      for (let i = 0; i < 3; i += 1) {
+        add({
+          geometry: new RoundedBoxGeometry(1.55, 0.14, 1.05, 4, 0.06),
+          offset: [0, (i - 1) * 0.46, 0],
+          bob: { amp: 0.09, speed: 0.9 + i * 0.22, phase: i * 1.1 },
+          spin: [0, 0.16, 0],
+        });
+      }
+      break;
+    case "shop":
+      add({ geometry: new RoundedBoxGeometry(1.05, 1.05, 1.05, 5, 0.14), spin: [0, 0.24, 0.03] });
+      for (let i = 0; i < 4; i += 1) {
+        add({
+          geometry: new THREE.CylinderGeometry(0.3, 0.3, 0.07, 24),
+          rot: [Math.PI / 2, 0, 0],
+          orbit: { radius: 1.62, speed: 0.5, phase: (i / 4) * Math.PI * 2, tilt: 0.5 },
+          spin: [0, 0, 0.9],
+        });
+      }
+      break;
+    case "wallet":
+      add({ geometry: new THREE.CylinderGeometry(0.85, 0.85, 0.14, 40), rot: [Math.PI / 2, 0, 0], spin: [0, 0.5, 0] });
+      for (let i = 0; i < 2; i += 1) {
+        add({
+          geometry: new THREE.CylinderGeometry(0.32, 0.32, 0.08, 28),
+          rot: [Math.PI / 2, 0, 0],
+          orbit: { radius: 1.7, speed: 0.42 + i * 0.12, phase: i * Math.PI, tilt: 0.42 },
+          spin: [0, 0, 0.7],
+        });
+      }
+      break;
+    case "nfts":
+      add({ geometry: new THREE.OctahedronGeometry(0.92, 0), spin: [0.1, 0.3, 0.05] });
+      for (let i = 0; i < 3; i += 1) {
+        add({
+          geometry: new THREE.OctahedronGeometry(0.22, 0),
+          orbit: { radius: 1.55 + i * 0.28, speed: 0.36 + i * 0.08, phase: (i / 3) * Math.PI * 2, tilt: 0.4 },
+          spin: [0.5, 0.4, 0],
+        });
+      }
+      break;
+    case "refer":
+      add({ geometry: new THREE.SphereGeometry(0.6, 28, 18), spin: [0, 0.18, 0] });
+      for (let i = 0; i < 3; i += 1) {
+        add({
+          geometry: new THREE.SphereGeometry(0.26, 22, 14),
+          orbit: { radius: 1.72, speed: 0.4, phase: (i / 3) * Math.PI * 2, tilt: 0.55 },
+          spin: [0.3, 0.3, 0],
+        });
+      }
+      break;
+    case "admin":
+      add({ geometry: new THREE.TorusKnotGeometry(0.62, 0.19, 96, 12), spin: [0.2, 0.28, 0] });
+      break;
+    default:
+      add({ geometry: new RoundedBoxGeometry(1, 1, 1, 6, 0.18), spin: [0.05, 0.1, 0] });
+      for (let i = 0; i < 3; i += 1) {
+        add({
+          geometry: new THREE.IcosahedronGeometry(0.16, 0),
+          orbit: { radius: 1.55 + i * 0.35, speed: 0.32 + i * 0.1, phase: (i / 3) * Math.PI * 2, tilt: 0.35 + i * 0.22 },
+          spin: [0.4, 0.3, 0],
+        });
+      }
+  }
+
+  const update = (elapsed: number, dt: number) => {
+    for (const { mesh, spec } of parts) {
+      if (spec.spin) {
+        mesh.rotation.x += spec.spin[0] * dt;
+        mesh.rotation.y += spec.spin[1] * dt;
+        mesh.rotation.z += spec.spin[2] * dt;
+      }
+      if (spec.orbit) {
+        const { radius, speed, phase, tilt } = spec.orbit;
+        const angle = phase + elapsed * speed;
+        mesh.position.set(Math.cos(angle) * radius, Math.sin(angle * 0.8) * tilt, Math.sin(angle) * radius);
+      } else if (spec.bob) {
+        mesh.position.y = (spec.offset?.[1] ?? 0) + Math.sin(elapsed * spec.bob.speed + spec.bob.phase) * spec.bob.amp;
+      }
+    }
+  };
+
+  return { name, group, geometries, update };
+}
+
 export function Scene3D() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const { pathname } = useLocation();
+  const pathnameRef = useRef(pathname);
+  pathnameRef.current = pathname;
+  const apiRef = useRef<{ setVariant: (name: VariantName) => void } | null>(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -174,20 +323,9 @@ export function Scene3D() {
     pivot.add(spinner);
     scene.add(pivot);
 
-    const core = new THREE.Mesh(new RoundedBoxGeometry(1, 1, 1, 6, 0.18), glassMaterial);
-    spinner.add(core);
-
-    const shardGeometry = new THREE.IcosahedronGeometry(0.16, 0);
-    const shardPaths = [0, 1, 2].map((index) => ({
-      orbit: (index / 3) * Math.PI * 2,
-      radius: 1.55 + index * 0.35,
-      tilt: 0.35 + index * 0.22,
-    }));
-    const shards = shardPaths.map(() => {
-      const shard = new THREE.Mesh(shardGeometry, glassMaterial);
-      spinner.add(shard);
-      return shard;
-    });
+    let variant = buildVariant(variantFor(pathnameRef.current), glassMaterial);
+    variant.update(0.6, 0);
+    spinner.add(variant.group);
 
     const renderTarget = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType });
     glassMaterial.uniforms["uTexture"]!.value = renderTarget.texture;
@@ -252,6 +390,18 @@ export function Scene3D() {
       renderer.autoClear = true;
     };
 
+    apiRef.current = {
+      setVariant(next: VariantName) {
+        if (disposed || next === variant.name) return;
+        spinner.remove(variant.group);
+        variant.geometries.forEach((geometry) => geometry.dispose());
+        variant = buildVariant(next, glassMaterial);
+        variant.update(0.6, 0);
+        spinner.add(variant.group);
+        if (calm) draw();
+      },
+    };
+
     const loop = (now: number) => {
       frame = requestAnimationFrame(loop);
       const dt = Math.min(0.05, (now - last) / 1000);
@@ -265,16 +415,7 @@ export function Scene3D() {
       camera.lookAt(0, 0, 0);
       spinner.quaternion.premultiply(q.setFromAxisAngle(Y, dt * 0.22));
       spinner.quaternion.premultiply(q.setFromAxisAngle(X, dt * 0.07));
-      shards.forEach((shard, index) => {
-        const path = shardPaths[index] ?? shardPaths[0]!;
-        const angle = path.orbit + elapsed * (0.32 + index * 0.1);
-        shard.position.set(
-          Math.cos(angle) * path.radius,
-          Math.sin(angle * 0.8) * path.tilt,
-          Math.sin(angle) * path.radius,
-        );
-        shard.rotation.set(angle * 0.7, angle, 0);
-      });
+      variant.update(elapsed, dt);
       draw();
     };
 
@@ -289,12 +430,12 @@ export function Scene3D() {
 
     return () => {
       disposed = true;
+      apiRef.current = null;
       cancelAnimationFrame(frame);
       window.removeEventListener("resize", resize);
       window.removeEventListener("pointermove", onPointer);
       document.removeEventListener("visibilitychange", onVisibility);
-      core.geometry.dispose();
-      shardGeometry.dispose();
+      variant.geometries.forEach((geometry) => geometry.dispose());
       bgQuad.geometry.dispose();
       (bgQuad.material as THREE.Material).dispose();
       glassMaterial.dispose();
@@ -303,6 +444,10 @@ export function Scene3D() {
       renderer.dispose();
     };
   }, []);
+
+  useEffect(() => {
+    apiRef.current?.setVariant(variantFor(pathname));
+  }, [pathname]);
 
   return <canvas ref={canvasRef} className="scene3d" aria-hidden="true" />;
 }
