@@ -1,5 +1,13 @@
 # Roadmap
 
+## Payment repair — publishing stopped by owner
+- [x] Repair TON store checkout without publishing: wallet request no longer waits for history refresh, mainnet is required, pending orders recheck automatically without new charges. 49 focused tests pass; mobile/desktop wallet picker works with no runtime errors. Live order is pending with no matching TON event; a funded wallet approval is still needed to verify real delivery end-to-end.
+- [ ] Enable automatic real horse NFT delivery — owner requested everything active after the in-game alternative; blocked on the ready TON collection and authorized delivery service, not a disabled UI toggle.
+- [ ] Withdrawal fees: remain unavailable until a funded payout service exists; never charge for an unavailable withdrawal.
+- [ ] Enable real withdrawals — blocked on the owner's funded payout service; do not treat the existing merchant receiving address as payout authorization.
+- [ ] Owner requests all payments/fees automated to the receiving wallet: store payments retain that address and server confirmation; fee collection and NFT delivery remain blocked because a receiving address supplies neither payout funds/signing nor NFT inventory.
+- Publishing is cancelled at the owner's request; do not deploy these changes.
+
 ## Current payment audit and home horse motion
 - [x] Recheck live TON provider and recorded orders without sending money: TON events and published wallet manifest return HTTP 200, 42 focused tests pass, no shop orders exist. Wallet picker and withdrawal-unavailable notice verified; actual purchase still requires a funded wallet and approval, and payouts require a funded fulfillment service.
 - [x] Make the home horse motion clearly visible and smooth: perspective sway verified running on phone and desktop, reduced-motion disables animation, images load and no page errors occur. Changes remain unpublished.
@@ -17,7 +25,7 @@
 - [x] Recompose the home hero with the horse behind the lettering and 70s at the side instead of a small badge; verify phone/desktop placement.
 - [x] Make /101 in the bot open the existing protected admin screen without changing authorization; Telegram accepts the command in its menu.
 - [x] Replace private-chat startapp links with direct Mini App buttons; button destinations and permission tests pass.
-- [ ] Publish the current home and bot opening changes — awaits explicit approval; the last publish question was answered with a design correction, not permission.
+- [ ] Publish the current home and bot opening changes — cancelled by the owner; keep changes in preview until new approval.
 - [ ] Verify real Telegram button launch and authorized admin session after publishing — needs the owner to open a fresh /start and /101.
 - [ ] Verify a real TON purchase end-to-end — needs a player's funded wallet and transaction approval; no money was transferred.
 

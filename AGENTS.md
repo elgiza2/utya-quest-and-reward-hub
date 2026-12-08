@@ -65,3 +65,4 @@ use the editor.
 - Withdrawal verification fees stay uncollectable until a payout service exists, so players are never charged for an unavailable payout.
 - Community task defaults and admin labels reuse the shared bot community constants to keep join links, ownership checks and bot buttons aligned; a replacement destination gets a new task ID so previous completion cannot satisfy the new join.
 - Keep all page navigation in BottomNav's always-visible bottom bar; every destination stays visible and focusable, and the active marker is decorative only.
+- Shop checkout submits the server-frozen order before refreshing history, requires TON mainnet, and rechecks pending orders on return and while visible; this prevents history failures blocking wallet launch and delayed confirmation leaving paid items pending.

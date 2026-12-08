@@ -1,8 +1,8 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useServerFn } from '@tanstack/react-start';
-import { useTonConnectUI, useTonAddress } from '@tonconnect/ui-react';
-import { useState } from 'react';
+import { useTonConnectUI, useTonAddress, useTonWallet } from '@tonconnect/ui-react';
+import { useRef, useState } from 'react';
 import { Gift, Ticket, Zap, RefreshCw, Wallet, ShoppingBag, Check, Clock, Loader2, ArrowUpRight } from 'lucide-react';
 import { toast } from 'sonner';
 import { AppScreen } from '@/components/gram/AppScreen';
@@ -14,6 +14,7 @@ import { useMining } from '@/hooks/use-mining';
 import { getWebApp } from '@/lib/telegram';
 import { createShopOrder, verifyShopOrder, readShopOrders } from '@/lib/shop.functions';
 import { SHOP_PRODUCTS, type ProductId } from '@/lib/shop';
+import { SHOP_CHAIN, submitShopCheckout } from '@/lib/shop-checkout';
 import { useTiltGroup } from '@/lib/tilt';
 import packVideo from '@/assets/shop/mystery-pack-w.mp4.asset.json';
 import packPoster from '@/assets/shop/mystery-pack-w.webp.asset.json';
@@ -38,14 +39,38 @@ export const Route = createFileRoute('/shop')({
   ] }), component: ShopPage,
 });
 
-function ShopPage() {
+export function ShopPage() {
   const { state, now } = useMining(), client = useQueryClient();
   const create = useServerFn(createShopOrder), verify = useServerFn(verifyShopOrder), read = useServerFn(readShopOrders);
   const [ton] = useTonConnectUI(), address = useTonAddress(), [busy, setBusy] = useState<string | null>(null);
+  const wallet = useTonWallet();
+  const pendingCursor = useRef(0);
   const initData = now > 0 ? getWebApp()?.initData ?? '' : '';
   const boosted = now > 0 && (state.boostUntil ?? 0) > now;
   const boostHours = Math.ceil(Math.max(0, (state.boostUntil ?? 0) - now) / 3600000);
-  const orders = useQuery({ queryKey: ['utya-shop-orders'], queryFn: () => read({ data: { initData } }), enabled: !!initData, retry: false });
+  const orders = useQuery({
+    queryKey: ['utya-shop-orders', getWebApp()?.initDataUnsafe?.user?.id ?? 'signed-out'],
+    queryFn: async () => {
+      const history = await read({ data: { initData } });
+      const pending = history.filter(order => order.status === 'pending');
+      const order = pending[pendingCursor.current % Math.max(1, pending.length)];
+      pendingCursor.current += 1;
+      if (order && busy === null) {
+        try {
+          const result = await verify({ data: { initData, orderId: order.id } });
+          if (result.paid) {
+            await client.invalidateQueries({ queryKey: ['lumi-mining'] });
+            return read({ data: { initData } });
+          }
+        } catch { /* Keep the order visible and retry after the provider recovers. */ }
+      }
+      return history;
+    },
+    enabled: !!initData,
+    retry: false,
+    refetchInterval: query => query.state.data?.some(order => order.status === 'pending') ? 15000 : false,
+    refetchOnWindowFocus: 'always',
+  });
   const tiltRef = useTiltGroup<HTMLDivElement>();
   const check = async (id: string) => {
     setBusy(id);
@@ -60,14 +85,16 @@ function ShopPage() {
     setBusy(product);
     try {
       if (!address) { await ton.openModal(); return; }
-      if (!initData) { toast.info('Open STONE from Telegram to associate your purchase with your account.'); return; }
-      const order = await create({ data: { initData, product } });
-      await orders.refetch();
-      await ton.sendTransaction(order.transaction);
+      const orderId = await submitShopCheckout({
+        initData,
+        chain: wallet?.account.chain ?? '',
+        create: () => create({ data: { initData, product } }),
+        send: transaction => ton.sendTransaction({ ...transaction, network: SHOP_CHAIN }),
+      });
       toast.info('Transfer submitted. Your upgrade unlocks after blockchain confirmation.');
-      await check(order.id);
+      await check(orderId);
     } catch (e) { toast.error(e instanceof Error ? e.message : 'Purchase not completed'); }
-    finally { setBusy(null); }
+    finally { setBusy(null); void orders.refetch(); }
   };
   return <AppScreen>
     <UserHeader balance={state.coins}/>
