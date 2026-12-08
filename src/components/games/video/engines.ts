@@ -294,48 +294,101 @@ const timing: Engine = {
   draw(g, s) { bg(g); const cx = W / 2, cy = H / 2; const level = s.level ?? 1; const tol = Math.max(0.18, 0.32 - (level - 1) * 0.03); g.lineWidth = 18; g.strokeStyle = C.line; g.beginPath(); g.arc(cx, cy, 120, 0, 7); g.stroke(); g.strokeStyle = C.gold; g.beginPath(); g.arc(cx, cy, 120, s['zone'] - tol, s['zone'] + tol); g.stroke(); g.fillStyle = C.red; g.beginPath(); g.arc(cx + Math.cos(s['a']) * 120, cy + Math.sin(s['a']) * 120, 14, 0, 7); g.fill(); g.fillStyle = C.cream; g.font = '400 64px Anton'; g.textAlign = 'center'; g.fillText(String(s.score), cx, cy + 22); g.textAlign = 'left'; if (s['flash'] !== 0) { g.font = '700 16px sans-serif'; g.textAlign = 'center'; g.fillStyle = s['flash'] === 1 ? C.gold : s['flash'] === 2 ? C.cream : C.red; g.fillText(s['flash'] === 1 ? 'PERFECT' : s['flash'] === 2 ? 'HIT' : 'MISS', cx, cy + 90); g.textAlign = 'left'; } hud(g, s); },
 };
 
+const planePosition = (time: number) => ({
+  x: Math.min(W - 62, 54 + time * 13),
+  y: Math.max(142, H - 174 - time * 13 + Math.sin(time * 2.2) * 7),
+});
+const resetPlaneRound = (s: S) => {
+  s['round'] += 1;
+  s['roundT'] = 0;
+  s['multiplier'] = 1;
+  s['crashAt'] = 1.25 + Math.pow(s['random'](), 1.45) * 5.75;
+  s['phase'] = 'flying';
+  s['phaseT'] = 0;
+  s['lastPayout'] = 0;
+  s['explosion'] = [];
+  s.level = 1 + Math.floor((s['round'] - 1) / 3);
+};
+const drawJet = (g: CanvasRenderingContext2D, x: number, y: number, angle = 0, alpha = 1) => {
+  g.save(); g.translate(x, y); g.rotate(angle); g.globalAlpha = alpha;
+  g.fillStyle = C.gold; g.beginPath(); g.moveTo(-35, 1); g.lineTo(-48, 3); g.lineTo(-48, 10); g.lineTo(-20, 8); g.closePath(); g.fill();
+  g.fillStyle = C.red; g.beginPath(); g.moveTo(-42, 5); g.lineTo(-57, 7); g.lineTo(-42, 10); g.closePath(); g.fill();
+  g.fillStyle = C.cream; g.beginPath(); g.moveTo(37, 0); g.quadraticCurveTo(25, -10, 4, -9); g.lineTo(-23, -8); g.lineTo(-34, -2); g.lineTo(-31, 7); g.lineTo(12, 9); g.quadraticCurveTo(29, 7, 37, 0); g.fill();
+  g.beginPath(); g.moveTo(3, -5); g.lineTo(-15, -28); g.lineTo(-5, -29); g.lineTo(19, -6); g.closePath(); g.fill();
+  g.beginPath(); g.moveTo(0, 5); g.lineTo(-18, 25); g.lineTo(-7, 25); g.lineTo(19, 6); g.closePath(); g.fill();
+  g.fillStyle = C.blue; g.beginPath(); g.ellipse(19, -4, 8, 4, -0.1, 0, 7); g.fill();
+  g.fillStyle = C.red; g.fillRect(-30, -7, 8, 13);
+  g.restore();
+};
 const plane: Engine = {
-  hint: 'Drag to steer · dodge storm clouds',
-  init: (seed) => ({ ...base(seed), x: W / 2, clouds: [], rings: [], spawn: 0.4, ringSpawn: 1.2 }),
+  hint: 'Tap CASH OUT before the plane explodes',
+  init: (seed) => {
+    const state = { ...base(seed), round: 0, roundT: 0, multiplier: 1, crashAt: 2, phase: 'flying', phaseT: 0, lastPayout: 0, explosion: [] };
+    resetPlaneRound(state); return state;
+  },
   step(s, dt, i) {
-    tickInvuln(s, dt);
-    const level = 1 + Math.floor(s.t / 15); levelUp(s, level);
-    s['x'] = follow(s['x'], i.px, 540, dt); s['spawn'] -= dt; s['ringSpawn'] -= dt;
-    if (s['spawn'] <= 0) {
-      s['spawn'] = Math.max(0.34, 0.85 - (level - 1) * 0.06);
-      s['clouds'].push({ x: 28 + s['random']() * (W - 56), y: -30, r: 18 + s['random']() * 13, v: 150 + s.t * 2.5 + level * 12 });
+    if (s['phase'] === 'explosion') {
+      s['phaseT'] -= dt;
+      for (const p of s['explosion']) { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 170 * dt; p.vx *= Math.exp(-1.2 * dt); }
+      if (s['phaseT'] <= 0) { if (s.lives <= 0) s.over = true; else resetPlaneRound(s); }
+      return;
     }
-    if (s['ringSpawn'] <= 0) {
-      s['ringSpawn'] = 2.4;
-      s['rings'].push({ x: 28 + s['random']() * (W - 56), y: -20, v: 150 + level * 10 });
+    if (s['phase'] === 'cashout') {
+      s['phaseT'] -= dt;
+      if (s['phaseT'] <= 0) resetPlaneRound(s);
+      return;
     }
-    for (const cloud of s['clouds']) cloud.y += cloud.v * dt;
-    for (const ring of s['rings']) ring.y += ring.v * dt;
-    if (s['clouds'].some((cloud: any) => Math.hypot(cloud.x - s['x'], cloud.y - (H - 86)) < cloud.r + 18)) {
-      damage(s, () => { s['clouds'] = s['clouds'].filter((cloud: any) => Math.abs(cloud.y - (H - 86)) > 90); });
+    s['roundT'] += dt;
+    s['multiplier'] = Math.exp(s['roundT'] * 0.17);
+    if (i.taps.length) {
+      const payout = Math.floor((s['multiplier'] - 1) * 25);
+      s.score += payout; s['lastPayout'] = payout; s['phase'] = 'cashout'; s['phaseT'] = 1.05;
+      s.combo = payout >= 10 ? s.combo + 1 : 0;
+      return;
     }
-    s['rings'] = s['rings'].filter((ring: any) => {
-      if (Math.hypot(ring.x - s['x'], ring.y - (H - 86)) < 29) { s.score += 5; s.combo += 1; return false; }
-      return ring.y < H + 30;
-    });
-    s['clouds'] = s['clouds'].filter((cloud: any) => cloud.y < H + 45);
-    s.score += dt * 4;
+    if (s['multiplier'] >= s['crashAt']) {
+      const pos = planePosition(s['roundT']);
+      s.lives -= 1; s.combo = 0; s['phase'] = 'explosion'; s['phaseT'] = 1.15; s['crashPos'] = pos;
+      s['explosion'] = Array.from({ length: 34 }, (_, k) => {
+        const angle = s['random']() * Math.PI * 2, speed = 55 + s['random']() * 190;
+        return { x: pos.x, y: pos.y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed - 35, r: 3 + s['random']() * 8, hot: k % 3 !== 0 };
+      });
+    }
   },
   draw(g, s) {
-    bg(g, C.blue);
-    g.fillStyle = C.pale; g.globalAlpha = 0.16;
-    for (let k = 0; k < 6; k++) { g.beginPath(); g.arc(30 + k * 68, 90 + ((k * 91 + s.t * 24) % 390), 24 + k % 3 * 8, 0, 7); g.fill(); }
+    bg(g, C.ink);
+    const sky = g.createLinearGradient(0, 30, 0, H); sky.addColorStop(0, C.blue); sky.addColorStop(1, C.ink); g.fillStyle = sky; g.globalAlpha = 0.72; g.fillRect(0, 30, W, H - 30); g.globalAlpha = 1;
+    g.fillStyle = C.cream; g.globalAlpha = 0.12;
+    for (let k = 0; k < 7; k++) { const x = (k * 79 - s.t * 12) % (W + 100); g.beginPath(); g.ellipse(x, 120 + (k % 3) * 100, 48, 13, 0, 0, 7); g.fill(); }
     g.globalAlpha = 1;
-    for (const cloud of s['clouds']) {
-      g.fillStyle = C.muted; g.beginPath(); g.arc(cloud.x - cloud.r * 0.6, cloud.y, cloud.r * 0.7, 0, 7); g.arc(cloud.x + cloud.r * 0.45, cloud.y, cloud.r * 0.85, 0, 7); g.arc(cloud.x, cloud.y - cloud.r * 0.5, cloud.r, 0, 7); g.fill();
-      g.strokeStyle = C.red; g.lineWidth = 3; g.beginPath(); g.moveTo(cloud.x - 5, cloud.y + 8); g.lineTo(cloud.x + 3, cloud.y + 23); g.lineTo(cloud.x - 3, cloud.y + 23); g.lineTo(cloud.x + 8, cloud.y + 38); g.stroke();
+    g.fillStyle = C.line; g.beginPath(); g.moveTo(0, H); g.lineTo(0, H - 88); g.lineTo(58, H - 142); g.lineTo(110, H - 80); g.lineTo(176, H - 154); g.lineTo(244, H - 72); g.lineTo(310, H - 127); g.lineTo(W, H - 72); g.lineTo(W, H); g.fill();
+    const pos = planePosition(s['roundT']);
+    if (s['phase'] !== 'explosion') {
+      g.strokeStyle = C.gold; g.lineWidth = 3; g.globalAlpha = 0.5; g.beginPath();
+      for (let k = 0; k <= 28; k++) { const p = planePosition(s['roundT'] * k / 28); if (k === 0) g.moveTo(p.x, p.y); else g.lineTo(p.x, p.y); }
+      g.stroke(); g.globalAlpha = 1;
     }
-    for (const ring of s['rings']) { g.strokeStyle = C.gold; g.lineWidth = 7; g.beginPath(); g.arc(ring.x, ring.y, 18, 0, 7); g.stroke(); g.strokeStyle = C.cream; g.lineWidth = 2; g.beginPath(); g.arc(ring.x, ring.y, 18, 0, 7); g.stroke(); }
-    if (!(s.invuln > 0 && Math.floor(s.t * 8) % 2 === 0)) {
-      g.save(); g.translate(s['x'], H - 86); g.fillStyle = C.cream;
-      g.beginPath(); g.moveTo(0, -29); g.lineTo(8, -5); g.lineTo(31, 10); g.lineTo(31, 17); g.lineTo(7, 10); g.lineTo(5, 25); g.lineTo(13, 31); g.lineTo(13, 36); g.lineTo(0, 32); g.lineTo(-13, 36); g.lineTo(-13, 31); g.lineTo(-5, 25); g.lineTo(-7, 10); g.lineTo(-31, 17); g.lineTo(-31, 10); g.lineTo(-8, -5); g.closePath(); g.fill();
-      g.fillStyle = C.red; g.beginPath(); g.moveTo(0, -24); g.lineTo(5, -5); g.lineTo(-5, -5); g.closePath(); g.fill(); g.restore();
+    g.textAlign = 'center'; g.fillStyle = C.cream; g.font = '800 54px Poppins, sans-serif';
+    g.fillText(`${s['multiplier'].toFixed(2)}×`, W / 2, 103);
+    g.fillStyle = C.pale; g.font = '600 11px Poppins, sans-serif'; g.fillText(`FLIGHT ${s['round']}  ·  POINTS ONLY`, W / 2, 126);
+    if (s['phase'] === 'flying') drawJet(g, pos.x, pos.y, -0.13 + Math.sin(s['roundT'] * 2) * 0.025);
+    if (s['phase'] === 'cashout') {
+      const progress = 1 - s['phaseT'] / 1.05;
+      drawJet(g, pos.x + progress * 150, pos.y - progress * 95, -0.35, Math.max(0, 1 - progress));
+      g.fillStyle = C.gold; g.font = '800 24px Poppins, sans-serif'; g.fillText(`BANKED +${s['lastPayout']}`, W / 2, 190);
+      g.fillStyle = C.cream; g.font = '600 12px Poppins, sans-serif'; g.fillText('Next flight incoming', W / 2, 214);
     }
+    if (s['phase'] === 'explosion') {
+      const crash = s['crashPos'], progress = 1 - s['phaseT'] / 1.15;
+      g.fillStyle = C.red; g.globalAlpha = Math.max(0, 0.35 - progress * 0.35); g.fillRect(0, 30, W, H - 30);
+      g.globalAlpha = Math.max(0, 1 - progress); g.strokeStyle = C.gold; g.lineWidth = 9; g.beginPath(); g.arc(crash.x, crash.y, 18 + progress * 100, 0, 7); g.stroke();
+      for (const p of s['explosion']) { g.globalAlpha = Math.max(0, 1 - progress * 0.8); g.fillStyle = p.hot ? C.gold : C.red; g.beginPath(); g.arc(p.x, p.y, p.r * (1 - progress * 0.45), 0, 7); g.fill(); }
+      g.globalAlpha = 1; g.fillStyle = C.cream; g.font = '900 42px Poppins, sans-serif'; g.fillText('BOOM!', W / 2, 198);
+      g.fillStyle = C.red; g.font = '700 13px Poppins, sans-serif'; g.fillText(s.lives > 0 ? 'ONE LIFE LOST' : 'FINAL FLIGHT DOWN', W / 2, 224);
+    }
+    g.globalAlpha = s['phase'] === 'flying' ? 1 : 0.45; g.fillStyle = C.gold; g.beginPath(); g.roundRect(35, H - 88, W - 70, 52, 18); g.fill();
+    g.fillStyle = C.ink; g.font = '800 15px Poppins, sans-serif'; g.fillText('TAP TO CASH OUT', W / 2, H - 65);
+    g.font = '600 10px Poppins, sans-serif'; g.fillText(`BANK ${Math.floor((s['multiplier'] - 1) * 25)} PTS · NO WAGER`, W / 2, H - 47); g.globalAlpha = 1;
     hud(g, s);
   },
 };

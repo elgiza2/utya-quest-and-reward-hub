@@ -56,7 +56,7 @@ export const dailyPosts = [
   {
     image: serverImages[2]?.url ?? welcomeAsset.url,
     title: "Game time",
-    body: `Play STONE Flight and 2048 and earn ${COIN_SYMBOL} from every score.`,
+    body: `Try Sky Boom: bank points before the plane explodes, then explore all 18 arcade games.`,
   },
   {
     image: serverImages[3]?.url ?? welcomeAsset.url,
@@ -101,7 +101,7 @@ export const buildStartMessage = (
   const lines = [
     `<b>Hey${name}, welcome to STONE Miner.</b>`,
     "",
-    `Mine ${COIN_SYMBOL} every 2 hours, play quick games and collect horse NFTs that boost your rewards.`,
+    `Mine ${COIN_SYMBOL} every 2 hours, bank points before the Sky Boom crash and explore 18 arcade games.`,
     "",
     "Tap <b>Open the app</b> to start your first session.",
   ];
@@ -125,14 +125,27 @@ export const buildStartMessage = (
   };
 };
 
-/** Shown when someone writes anything other than /start. */
+export const buildGamesMessage = (): { text: string; keyboard: BotKeyboard } => ({
+  text: `<b>Ready for a quick run?</b>\n\nSky Boom: bank points before the plane explodes. No wagering, just your points.\n\nApple Harvest, Plinko Rush and 15 more games are waiting inside.`,
+  keyboard: [[{ text: "Play 18 games", style: "success", url: APP_LINK }]],
+});
+
+export const buildInviteMessage = (userId: number | null): { text: string; keyboard: BotKeyboard } => {
+  const link = inviteLink(userId);
+  return {
+    text: `<b>Bring your crew to STONE.</b>\n\nShare your personal invite. You earn from each verified friend who joins and gets active.`,
+    keyboard: [[{ text: "Share my invite", style: "primary", url: `https://t.me/share/url?url=${encodeURIComponent(link)}` }]],
+  };
+};
+
+/** Shown when someone writes anything other than a supported command. */
 export const buildHintMessage = (): { text: string; keyboard: BotKeyboard } => ({
-  text: `Send <b>/start</b> to open STONE, or tap the button below.`,
+  text: `Use <b>/start</b> to open STONE, <b>/games</b> for the arcade, or <b>/invite</b> to bring friends.`,
   keyboard: [[{ text: "Open the app", style: "success", url: APP_LINK }]],
 });
 
 export const firstPost = () => ({
   photo: new URL(welcomeAsset.url, MINI_APP_URL).href,
-  caption: `<b>STONE is here.</b>\n\nA stable of rare glass horses.\n\n<b>Mine ${COIN_SYMBOL}</b>\nStart a fresh mining session.\n\n<b>Play &amp; collect</b>\nSTONE Flight, 2048 and nine Horse NFTs.\n\n<b>Welcome to the community.</b>`,
+  caption: `<b>STONE is here.</b>\n\nA stable of rare glass horses.\n\n<b>Mine ${COIN_SYMBOL}</b>\nStart a fresh mining session.\n\n<b>Play &amp; collect</b>\nSky Boom, 17 more arcade games and nine Horse NFTs.\n\n<b>Welcome to the community.</b>`,
   keyboard: [[{ text: "Open STONE", url: APP_LINK }]] as BotKeyboard,
 });

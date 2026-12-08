@@ -87,6 +87,46 @@ describe('full arcade games', () => {
     expect(state['bricks'].every((b: { on: boolean }) => b.on)).toBe(true);
   });
 
+  it('banks plane multiplier points on cash-out without spending a life', () => {
+    const plane = ENGINES['plane'];
+    if (!plane) throw new Error('Missing plane engine');
+    const state = plane.init(123);
+    for (let tick = 0; tick < 90; tick++) plane.step(state, 1 / 60, { px: null, taps: [], swipe: 0 });
+    expect(state['multiplier']).toBeGreaterThan(1);
+    plane.step(state, 1 / 60, { px: null, taps: [{ x: 180, y: 470 }], swipe: 0 });
+    expect(state.score).toBeGreaterThan(0);
+    expect(state.lives).toBe(3);
+    expect(state['phase']).toBe('cashout');
+  });
+
+  it('explodes the plane, loses one life and starts the next flight', () => {
+    const plane = ENGINES['plane'];
+    if (!plane) throw new Error('Missing plane engine');
+    const state = plane.init(123);
+    let ticks = 0;
+    while (state['phase'] !== 'explosion' && ticks < 1200) { ticks++; plane.step(state, 1 / 60, { px: null, taps: [], swipe: 0 }); }
+    expect(state['phase']).toBe('explosion');
+    expect(state['explosion'].length).toBe(34);
+    expect(state.lives).toBe(2);
+    expect(state.over).toBe(false);
+    for (let tick = 0; tick < 75; tick++) plane.step(state, 1 / 60, { px: null, taps: [], swipe: 0 });
+    expect(state['phase']).toBe('flying');
+    expect(state['round']).toBe(2);
+    expect(state.lives).toBe(2);
+  });
+
+  it('shows the final explosion before ending after three plane crashes', () => {
+    const plane = ENGINES['plane'];
+    if (!plane) throw new Error('Missing plane engine');
+    const state = plane.init(99);
+    let ticks = 0;
+    while (!state.over && ticks < 3600) { ticks++; plane.step(state, 1 / 60, { px: null, taps: [], swipe: 0 }); }
+    expect(state.over).toBe(true);
+    expect(state.lives).toBe(0);
+    expect(state['round']).toBe(3);
+    expect(state['phase']).toBe('explosion');
+  });
+
   it('uses X Empire / X as the selected currency', () => {
     expect(COIN_SYMBOL).toBe('X');
     expect(COIN_NAME).toBe('X Empire');

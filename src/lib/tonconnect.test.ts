@@ -4,10 +4,10 @@ import { PUBLISHED_APP_ORIGIN, TON_MANIFEST_URL, tonManifestUrl } from "./toncon
 describe("wallet manifest", () => {
   it("uses the public API manifest for preview wallet connections", () => {
     expect(TON_MANIFEST_URL).toBe(
-      "https://utya-miner.lovable.app/api/public/tonconnect-manifest.json",
+      "https://project--ffd3eff6-598a-443a-a62a-9fa7ae95051a.lovable.app/api/public/tonconnect-manifest.json",
     );
     expect(PUBLISHED_APP_ORIGIN).toBe(
-      "https://utya-miner.lovable.app",
+      "https://project--ffd3eff6-598a-443a-a62a-9fa7ae95051a.lovable.app",
     );
     expect(tonManifestUrl()).toBe(TON_MANIFEST_URL);
   });
@@ -18,12 +18,12 @@ describe("wallet manifest", () => {
       configurable: true,
       value: {
         ...original,
-        host: "utya-miner.lovable.app",
-        origin: "https://utya-miner.lovable.app",
+        host: "project--ffd3eff6-598a-443a-a62a-9fa7ae95051a.lovable.app",
+        origin: "https://project--ffd3eff6-598a-443a-a62a-9fa7ae95051a.lovable.app",
       },
     });
     expect(tonManifestUrl()).toBe(
-      "https://utya-miner.lovable.app/api/public/tonconnect-manifest.json",
+      "https://project--ffd3eff6-598a-443a-a62a-9fa7ae95051a.lovable.app/api/public/tonconnect-manifest.json",
     );
     Object.defineProperty(window, "location", { configurable: true, value: original });
   });

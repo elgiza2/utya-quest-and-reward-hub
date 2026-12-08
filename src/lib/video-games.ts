@@ -11,7 +11,7 @@ import { GAME_DAILY_CAP, dayKey, type MiningState } from './mining';
  * inputs — a client score alone never authorises a reward.
  */
 export const VIDEO_GAMES = [
-  { id: 'plane', name: 'Cloud Pilot', tag: 'Fly & collect', rate: 0.003, maxPerSec: 15, how: 'Drag to steer the plane', goal: 'Dodge storm clouds, fly through golden rings and level up. 3 lives.' },
+  { id: 'plane', name: 'Sky Boom', tag: 'Cash out before the crash', rate: 0.003, maxPerSec: 15, how: 'Tap CASH OUT to bank points before the explosion', goal: 'Watch the multiplier rise and bank points before the seeded crash. No wagering or balance is staked. Three crashes end the run.' },
   { id: 'apple', name: 'Apple Harvest', tag: 'Catch the apples', rate: 0.004, maxPerSec: 50, how: 'Drag the basket · avoid rotten apples', goal: 'Catch red and golden apples. Miss a good apple or catch a rotten one and you lose a life.' },
   { id: 'plinko', name: 'Plinko Rush', tag: 'Drop & multiply', rate: 0.004, maxPerSec: 30, how: 'Tap a lane to drop a ball', goal: 'Aim for the ×8 centre slot. Edge slots cost a life; every five drops raises the level.' },
   { id: 'runner', name: 'Stallion Subway', tag: 'Endless runner', rate: 0.002, maxPerSec: 20, how: 'Swipe or tap left / right to switch lanes', goal: 'Survive, collect coins, reach higher levels. 3 lives.' },

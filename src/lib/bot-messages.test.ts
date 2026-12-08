@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildHintMessage, buildStartMessage, parseStartParam } from "./bot-messages";
+import { buildGamesMessage, buildHintMessage, buildInviteMessage, buildStartMessage, parseStartParam } from "./bot-messages";
 
 /** Pictographs, dingbats and variation selectors: none of these may reach the bot. */
 const EMOJI = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}]/u;
@@ -17,7 +17,7 @@ describe("start message", () => {
 
   it("opens the specified bot Mini App link", () => {
     expect(buildStartMessage("Omar", null).keyboard[0]?.[0]).toMatchObject({
-      url: "https://t.me/gata67osbot?startapp",
+      url: "https://t.me/OddsX_ArenaBot?startapp",
     });
   });
 
@@ -28,6 +28,18 @@ describe("start message", () => {
 
   it("keeps the fallback hint short", () => {
     expect(buildHintMessage().text).toContain("/start");
+  });
+
+  it("promotes the new plane game and all 18 arcade games", () => {
+    const message = buildGamesMessage();
+    expect(message.text).toContain("Sky Boom");
+    expect(message.text).toContain("15 more games");
+    expect(message.keyboard[0]?.[0]?.text).toBe("Play 18 games");
+  });
+
+  it("creates a personal invite for the requesting player", () => {
+    const message = buildInviteMessage(12345);
+    expect(message.keyboard[0]?.[0]).toMatchObject({ url: expect.stringContaining(encodeURIComponent("start=r12345")) });
   });
 
   it("carries no emoji in the start text, either keyboard, or the hint", () => {

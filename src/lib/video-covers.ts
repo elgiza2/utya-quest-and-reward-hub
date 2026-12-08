@@ -14,7 +14,7 @@ import pong from "@/assets/arcade/citrus-covers/pong-game.webp.asset.json";
 import asteroid from "@/assets/arcade/citrus-covers/asteroid-game.webp.asset.json";
 import timing from "@/assets/arcade/citrus-covers/timing-game.webp.asset.json";
 import lanes from "@/assets/arcade/citrus-covers/lanes-game.webp.asset.json";
-import plane from "@/assets/arcade/citrus-covers/plane-game.webp.asset.json";
+import plane from "@/assets/arcade/citrus-covers/sky-boom-game.webp.asset.json";
 import apple from "@/assets/arcade/citrus-covers/apple-game.webp.asset.json";
 import plinko from "@/assets/arcade/citrus-covers/plinko-game.webp.asset.json";
 

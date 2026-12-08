@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import welcomeAsset from "@/assets/nft/horse-welcome.jpg.asset.json";
 
 /** TON Connect manifest; mirrors the requesting origin so wallets accept it on any deploy URL. */
 export const Route = createFileRoute("/tonconnect-manifest.json")({
@@ -10,8 +11,8 @@ export const Route = createFileRoute("/tonconnect-manifest.json")({
           {
             "ton-connect-manifest-version": "2.0.0",
             url: origin,
-            name: "UTYA Miner",
-            iconUrl: `${origin}/stone-icon.png`,
+            name: "STONE",
+            iconUrl: new URL(welcomeAsset.url, origin).href,
           },
           { headers: { "Access-Control-Allow-Origin": "*", "Cache-Control": "public, max-age=60" } },
         );

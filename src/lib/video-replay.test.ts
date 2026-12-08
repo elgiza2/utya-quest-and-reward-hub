@@ -31,13 +31,19 @@ describe('seeded video arcade replay', () => {
 });
 
 describe('new arcade games', () => {
-  it('steers the plane with the shared pointer control', () => {
+  it('banks a plane multiplier through the shared tap control and replays it', () => {
     const engine = ENGINES['plane'];
     if (!engine) throw new Error('Missing plane engine');
     const state = engine.init(42);
-    for (let tick = 0; tick < 30; tick++) engine.step(state, 1 / 60, { px: 1, taps: [], swipe: 0 });
-    expect(state['x']).toBeGreaterThan(300);
-    expect(state.lives).toBe(3);
+    let ticks = 0;
+    const inputs = [90, 1, 180 + 470 * 361];
+    while (!state.over && ticks < VIDEO_TICKS) {
+      ticks++;
+      const controls = ticks === 90 ? { px: null, taps: [{ x: 180, y: 470 }], swipe: 0 as const } : { px: null, taps: [], swipe: 0 as const };
+      advanceVideo('plane', state, controls, ticks);
+    }
+    expect(state.score).toBeGreaterThan(0);
+    expect(replayVideo('plane', 42, inputs, ticks).score).toBe(Math.floor(state.score));
   });
 
   it('catches a red apple for five points', () => {

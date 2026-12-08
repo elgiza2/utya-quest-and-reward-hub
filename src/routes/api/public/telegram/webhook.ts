@@ -6,7 +6,7 @@
  */
 
 import { createFileRoute } from "@tanstack/react-router";
-import { buildHintMessage, buildStartMessage, parseStartParam } from "@/lib/bot-messages";
+import { buildGamesMessage, buildHintMessage, buildInviteMessage, buildStartMessage, parseStartParam } from "@/lib/bot-messages";
 import { z } from "zod";
 
 /** Same derivation the sandbox `setWebhook` call uses, so both sides agree. */
@@ -134,6 +134,24 @@ export const Route = createFileRoute("/api/public/telegram/webhook")({
               parseStartParam(text),
               message?.from?.id ?? null,
             );
+          } catch (error) {
+            console.error(String(error));
+            return Response.json({ ok: false, delivered: false }, { status: 503 });
+          }
+          return Response.json({ ok: true });
+        }
+
+        if (/^\/(games|invite)\b/i.test(text)) {
+          const reply = /^\/games\b/i.test(text)
+            ? buildGamesMessage()
+            : buildInviteMessage(message.from?.id ?? null);
+          try {
+            await callTelegram(token, "sendMessage", {
+              chat_id: chatId,
+              text: reply.text,
+              parse_mode: "HTML",
+              reply_markup: { inline_keyboard: reply.keyboard },
+            });
           } catch (error) {
             console.error(String(error));
             return Response.json({ ok: false, delivered: false }, { status: 503 });

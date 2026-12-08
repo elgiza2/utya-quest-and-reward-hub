@@ -30,7 +30,7 @@ import {
   WITHDRAWAL_FEE,
   MIN_WITHDRAWAL,
 } from "@/lib/mining";
-import { shortAddress, withdrawalFeeTx } from "@/lib/payments";
+import { shortAddress } from "@/lib/payments";
 import coinIcon from "@/assets/x-empire-icon.png.asset.json";
 import { haptic } from "@/lib/telegram";
 import { toast } from "sonner";
@@ -58,7 +58,7 @@ export const Route = createFileRoute("/wallet")({
 
 function WalletPage() {
   const prices = usePrices(Route.useLoaderData());
-  const { state, convert, markFeePaid } = useMining();
+  const { state, convert } = useMining();
   const referrals = useReferrals();
   const ads = useAds("wallet-verification");
   const [tonConnectUI] = useTonConnectUI();
@@ -221,10 +221,6 @@ function WalletPage() {
         purchasedServer={false}
         address={address}
         onConnect={connectForWithdrawal}
-        onPayFee={async () => {
-          const result = await tonConnectUI.sendTransaction(withdrawalFeeTx());
-          markFeePaid(result.boc);
-        }}
       />
     </AppScreen>
   );
@@ -408,7 +404,6 @@ function WithdrawSheet({
   purchasedServer,
   address,
   onConnect,
-  onPayFee,
 }: {
   open: boolean;
   onClose: () => void;
@@ -424,7 +419,6 @@ function WithdrawSheet({
   purchasedServer: boolean;
   address: string;
   onConnect: () => void;
-  onPayFee: () => Promise<void>;
 }) {
   const check = checkWithdrawal({
     balance: amount,
@@ -436,19 +430,6 @@ function WithdrawSheet({
   });
   const [paying, setPaying] = useState(false);
   const [error, setError] = useState<string | null>(null);
-
-  const payFee = async () => {
-    setError(null);
-    setPaying(true);
-    try {
-      await onPayFee();
-      haptic("heavy");
-    } catch {
-      setError("Payment was cancelled. Try again when you're ready.");
-    } finally {
-      setPaying(false);
-    }
-  };
 
   const steps = [
     { id: "fee", label: "Verify wallet", detail: `${WITHDRAWAL_FEE} TON one-time`, done: feePaid },
@@ -527,9 +508,10 @@ function WithdrawSheet({
           <p className="mt-3 text-center text-xs text-muted-foreground">
             Wallet: {address ? shortAddress(address) : "Not connected"}
           </p>
-          <PrimaryButton onClick={address ? payFee : onConnect} disabled={paying || !!address}>
-            {paying ? <Loader2 className="h-5 w-5 animate-spin" /> : address ? <><Wallet className="h-5 w-5" /> Pay {WITHDRAWAL_FEE} TON</> : <><Wallet className="h-5 w-5" /> Connect wallet</>}
+          <PrimaryButton onClick={onConnect} disabled={!!address}>
+            {address ? <><ShieldCheck className="h-5 w-5" /> Verification unavailable</> : <><Wallet className="h-5 w-5" /> Connect wallet</>}
           </PrimaryButton>
+          {address && <p className="mt-2 text-center text-xs text-muted-foreground">No {WITHDRAWAL_FEE} TON charge will be made while payouts are unavailable.</p>}
         </>
       )}
       {check.nextStep === "nft" && (
