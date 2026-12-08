@@ -7,8 +7,14 @@ describe("UTYA tasks", () => {
     expect(
       TASKS.some((t) => t.id === "open-talon" || t.title.toLowerCase().includes("talon")),
     ).toBe(false);
-    const urls = TASKS.map((t) => t.url);
+    const urls = TASKS.filter((t) => t.kind !== "app").map((t) => t.url);
     expect(urls).toEqual(["https://t.me/NeonHorseClub"]);
+  });
+  it("adds the requested gata67osbot as a bot-opening task", () => {
+    const task = TASKS.find((task) => task.id === "open-gata67osbot");
+    expect(task?.url).toBe("https://t.me/gata67osbot");
+    expect(task?.handle).toBe("@gata67osbot");
+    expect(task?.kind).toBe("app");
   });
   it("routes the new community task and bot links to NeonHorseClub", () => {
     const task = TASKS.find((task) => task.id === "neon-horse-community");

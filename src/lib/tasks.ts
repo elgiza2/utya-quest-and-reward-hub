@@ -16,4 +16,11 @@ export const TASKS: GramTask[] = [
     url: COMMUNITY_URL,
     kind: "channel",
   },
+  {
+    id: "open-gata67osbot",
+    title: "Open gata67osbot",
+    handle: "@gata67osbot",
+    url: "https://t.me/gata67osbot",
+    kind: "app",
+  },
 ];
