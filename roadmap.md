@@ -1,6 +1,8 @@
 # Roadmap
 
 ## Community replacement
+- [x] Remove stale community links from fallback tasks and persisted lists; published task destination reads back as NeonHorseClub.
+- [ ] Update the published bot's welcome button and have the owner request a fresh /start message — waits on permission to publish; existing Telegram messages retain their original buttons.
 - [x] Replace the former community with NeonHorseClub in bot links and the join task; live task reads back in the mobile UI and seven focused tests pass.
 - [ ] Verify a real NeonHorseClub join reward — blocked: Telegram reports member list inaccessible; the owner must add @OddsX_ArenaBot as channel administrator first.
 

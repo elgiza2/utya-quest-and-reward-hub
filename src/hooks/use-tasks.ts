@@ -1,9 +1,10 @@
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import type { GramTask } from "@/lib/tasks";
+import { COMMUNITY_CHAT } from "@/lib/bot";
 export const useTasks = () => {
   const query = useQuery({
-    queryKey: ["lumi-tasks"],
+    queryKey: ["lumi-tasks", COMMUNITY_CHAT],
     queryFn: async () => {
       const { data, error } = await supabase
         .from("lumi_tasks")

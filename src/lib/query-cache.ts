@@ -1,4 +1,5 @@
 import type { QueryClient } from "@tanstack/react-query";
+import { COMMUNITY_CHAT } from "./bot";
 import homeArt from "@/assets/nft/poster-horse-1.webp.asset.json";
 import referArt from "@/assets/horses/refer-horses.webp.asset.json";
 import tasksArt from "@/assets/horses/tasks-horse.webp.asset.json";
@@ -12,7 +13,10 @@ const CACHED = new Set(["lumi-mining", "lumi-tasks", "prices", "telegram-referra
 export function persistQueries(client: QueryClient) {
   try {
     const saved = JSON.parse(localStorage.getItem(KEY) ?? "[]") as [unknown[], unknown][];
-    for (const [key, data] of saved) if (!client.getQueryData(key)) client.setQueryData(key, data, { updatedAt: 0 });
+    for (const [key, data] of saved) {
+      if (key[0] === "lumi-tasks" && key[1] !== COMMUNITY_CHAT) continue;
+      if (!client.getQueryData(key)) client.setQueryData(key, data, { updatedAt: 0 });
+    }
   } catch {
     localStorage.removeItem(KEY);
   }

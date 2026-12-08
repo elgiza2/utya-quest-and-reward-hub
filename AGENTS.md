@@ -42,6 +42,7 @@ use the editor.
 - Telegram welcome photos upload JPEG bytes and fail retryably instead of substituting text, so gated image URLs cannot silently remove the requested photo.
 - TON wallet metadata uses a public API manifest and public asset pointer icon; previews use the published public API, never a temporary dev deployment, and TWA wallet actions return to the shared bot Mini App link to preserve navigation.
 - Query data for mining, tasks, prices and referrals is mirrored to localStorage (src/lib/query-cache.ts) so pages paint instantly; the server stays the source of truth and refreshes it.
+- Task query keys include the community identity; discard legacy task caches on restore so replaced destinations cannot reappear before refresh.
 - The background video and noise filter render once in __root, never per page, so navigation doesn't reload them.
 - Include both asset contract addresses in the price query key so persisted prices cannot cross currency changes.
 

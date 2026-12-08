@@ -21,6 +21,14 @@ describe("start message", () => {
     });
   });
 
+  it("sends the current community URL in both welcome keyboards", () => {
+    const { keyboard, fallbackKeyboard } = buildStartMessage("Omar", null);
+    for (const buttons of [keyboard, fallbackKeyboard]) {
+      expect(buttons[1]?.[0]).toMatchObject({ url: "https://t.me/NeonHorseClub" });
+      expect(JSON.stringify(buttons)).not.toContain("https://t.me/lumaeio");
+    }
+  });
+
   it("has a plain-link fallback if the Mini App button is refused", () => {
     const { fallbackKeyboard } = buildStartMessage("Omar", null);
     expect(fallbackKeyboard[0]?.[0]).toMatchObject({ url: expect.stringMatching(/^https:\/\//) });
