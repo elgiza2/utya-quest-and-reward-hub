@@ -473,7 +473,10 @@ html, body { height:100%; overflow:hidden; font-size:100%; }
 .video-game-overlay .text-muted-foreground { color:color-mix(in oklab, var(--poster-cream) 82%, transparent); }
 .video-game-overlay h2 { font-size:44px; }
 .shop-product { border-radius:0; background:transparent; border:0; border-bottom:1px solid var(--border); }
-.shop-product-content { padding:20px 0; }
+.shop-product-content { padding:20px; min-width:0; }
+.stone-main .shop-heading h1 { font-size:32px; line-height:1.2; text-transform:none; letter-spacing:0; }
+.stone-main .shop-heading h2, .stone-main .shop-product h2 { text-transform:none; line-height:1.35; letter-spacing:0; overflow-wrap:anywhere; }
+.shop-product-content p { overflow-wrap:anywhere; }
 .shop-media { aspect-ratio:4/3; max-height:none; }
 .balance-overview { background:transparent; }
 @media(min-width:900px) { .stone-dock-wrap { display:none; } .stone-main { padding-bottom:48px; } }

@@ -69,7 +69,7 @@ function ShopPage() {
   };
   return <AppScreen>
     <UserHeader balance={state.coins}/>
-    <header className="mb-6 flex items-center justify-between gap-4"><div><p className="mb-1 text-xs font-semibold text-primary">STONE / TON STORE</p><h1 className="text-3xl">Small price. More play.</h1></div><ShoppingBag className="size-8 shrink-0 text-primary"/></header>
+    <header className="shop-heading mb-6 flex items-center justify-between gap-4"><div className="min-w-0"><p className="mb-2 text-xs font-semibold text-primary">STONE / TON STORE</p><h1>Game shop</h1></div><ShoppingBag className="size-7 shrink-0 text-primary"/></header>
     <div className="mb-6 flex flex-wrap justify-between gap-4 border-y border-border py-4">
       <div className="flex items-center gap-3"><Ticket className="size-5 text-accent"/><div><p className="text-xs text-muted-foreground">Extra plays</p><p className="text-lg font-semibold">{state.extraAttempts ?? 0}</p></div></div>
       <div className="flex items-center gap-3"><Zap className="size-5 text-accent"/><div><p className="text-xs text-muted-foreground">Mining boost</p><p className="text-sm font-semibold">{boosted ? `2× active · ${boostHours}h left` : 'Not active'}</p></div></div>
@@ -84,9 +84,9 @@ function ShopPage() {
           <p className="mb-3 flex items-center justify-between text-[10px] font-semibold text-muted-foreground"><span>{item.tag}</span><Icon className="size-4 text-accent"/></p>
           <h2 className="text-xl font-semibold">{product.name}</h2>
           <p className="mt-1 text-sm text-accent">{item.benefit}</p>
-          <p className="mt-2 min-h-10 text-xs leading-relaxed text-muted-foreground">{product.detail}</p>
-          {product.id === 'box' && <p className="mt-2 text-[11px] leading-relaxed text-muted-foreground">5 plays: 70% · 10 plays: 25% · 20 plays: 5%. No cash prizes.</p>}
-          <div className="mb-4 mt-auto flex items-baseline justify-between gap-2 pt-5"><span className="text-2xl font-semibold">{product.ton}<span className="ml-1 text-xs text-muted-foreground">TON</span></span><span className="flex items-center gap-1 text-[10px] text-muted-foreground"><Check className="size-3"/>Verified delivery</span></div>
+          <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{product.id === 'box' ? 'Random pack of extra arcade attempts. No cash prizes.' : product.id === 'attempts' ? 'Added to your arcade balance after payment confirmation.' : 'Doubles base mining. The daily cap stays unchanged.'}</p>
+          {product.id === 'box' && <div className="mt-3 border-y border-border py-3 text-xs text-muted-foreground"><p className="mb-2 font-medium text-foreground">Pack odds</p><dl className="grid grid-cols-3 gap-3">{[[5, '70%'], [10, '25%'], [20, '5%']].map(([plays, chance]) => <div key={plays}><dt>{plays} plays</dt><dd className="mt-1 font-semibold text-foreground">{chance}</dd></div>)}</dl></div>}
+          <div className="mb-4 mt-auto flex flex-wrap items-baseline justify-between gap-x-3 gap-y-2 pt-5"><span className="inline-flex items-baseline gap-1.5 whitespace-nowrap text-2xl font-semibold tabular-nums">{product.ton}<span className="text-xs text-muted-foreground">TON</span></span><span className="flex items-center gap-1 text-xs text-muted-foreground"><Check className="size-3 shrink-0"/>After payment confirmation</span></div>
           <Button disabled={busy !== null || active} onClick={() => buy(product.id)} className="w-full" variant={product.id === 'attempts' ? 'default' : 'secondary'}>{busy === product.id ? <Loader2 className="animate-spin"/> : active ? <Check/> : <Wallet/>}{busy === product.id ? 'Waiting…' : active ? 'Boost active' : !address ? 'Connect wallet' : 'Buy now'}{!active && busy !== product.id && <ArrowUpRight className="ml-auto"/>}</Button>
         </div>
       </article>;
@@ -94,7 +94,7 @@ function ShopPage() {
     <p className="mb-6 mt-4 text-xs leading-relaxed text-muted-foreground">Digital game items · delivered after verified payment. Network fees may apply. Rewards and withdrawals are not guaranteed.</p>
     <PlayAccess shop/>
     <section className="mt-8">
-      <div className="mb-3 flex items-center justify-between"><h2 className="text-lg font-semibold">Your purchases</h2>{initData && <Button variant="ghost" size="icon" aria-label="Refresh purchases" disabled={orders.isFetching} onClick={() => orders.refetch()}><RefreshCw className={orders.isFetching ? 'animate-spin' : ''}/></Button>}</div>
+      <div className="shop-heading mb-3 flex items-center justify-between"><h2 className="text-lg font-semibold">Your purchases</h2>{initData && <Button variant="ghost" size="icon" aria-label="Refresh purchases" disabled={orders.isFetching} onClick={() => orders.refetch()}><RefreshCw className={orders.isFetching ? 'animate-spin' : ''}/></Button>}</div>
       {!initData ? <p className="text-sm text-muted-foreground">Telegram account not connected.</p> : orders.isPending ? <p role="status" className="text-sm text-muted-foreground">Loading purchases…</p> : orders.isError ? <p role="alert" className="text-sm text-destructive">Could not load purchases.</p> : !orders.data?.length ? <p className="text-sm text-muted-foreground">No purchases yet.</p> : orders.data.map(order => <div key={order.id} className="flex items-center justify-between gap-3 border-b border-border py-4"><div><p className="text-sm font-semibold">{SHOP_PRODUCTS.find(p => p.id === order.product)?.name ?? 'Purchase'}</p><p className="mt-1 text-xs text-muted-foreground">{order.ton_nano / 1e9} TON</p><p className={`mt-1 flex items-center gap-1 text-xs ${order.status === 'paid' ? 'text-success' : 'text-muted-foreground'}`}>{order.status === 'paid' ? <Check className="size-3"/> : <Clock className="size-3"/>}{order.status === 'paid' ? 'Delivered' : order.status === 'pending' ? 'Awaiting payment confirmation' : order.status}</p></div>{order.status === 'pending' && <Button variant="outline" size="sm" disabled={busy !== null} onClick={() => check(order.id)}><RefreshCw className={busy === order.id ? 'animate-spin' : ''}/>Check</Button>}</div>)}
     </section>
   </AppScreen>;
