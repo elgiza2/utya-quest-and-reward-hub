@@ -69,5 +69,6 @@
 - [x] Align bot links with the real bot, add /games and /invite, set bot profile/commands/menu, and connect message delivery to the published app.
 - [x] Audit TON payments: shop orders are verified on-chain; the 0.22 TON verification charge is disabled while payouts are unavailable.
 - [ ] Real withdrawals — blocked: needs a funded payout wallet and payout service.
-- [ ] Live /start test and a real TON purchase — need the owner's Telegram account and wallet.
+- [x] Repair Telegram /start no-response: verified the real bot and webhook, confirmed the owner's update registered, and sent a signed /start test through the published route; Telegram accepted the welcome with no pending errors.
+- [ ] Live real TON purchase — needs the owner's wallet.
 - [x] Full tests (130) pass; preview gameplay showed no console or network errors.
