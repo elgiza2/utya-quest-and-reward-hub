@@ -104,3 +104,6 @@
 - [ ] Publish the centered capsule and the 3D stage — awaits the owner's go-ahead; the preview holds them for now.
 - [x] Float the bottom capsule in the middle of the screen (owner's repeated request) and verify it on phone.
 - [x] Make the home-page horse move: idle motion plus pointer parallax, with reduced-motion support.
+
+## Top bar finish (owner request)
+- [x] Keep the top logo as STONE. and make the top bar very transparent so the scene shows through; verified on home and games on phone.

@@ -648,9 +648,9 @@ h1, h2, h3, .font-display, .stone-main .font-display, .editorial-headline, .anim
 
 /* Citrus glass refinements: rounded panels and bright, restrained highlights. */
 .editorial-topbar {
-  background:color-mix(in oklab,var(--background) 82%,transparent);
-  border-bottom-color:color-mix(in oklab,var(--primary) 14%,var(--border));
-  backdrop-filter:blur(22px) saturate(135%);
+  background:color-mix(in oklab,var(--background) 16%,transparent);
+  border-bottom-color:color-mix(in oklab,var(--primary) 12%,transparent);
+  backdrop-filter:blur(26px) saturate(140%);
 }
 .editorial-brand::before { background:var(--primary); box-shadow:8px 0 24px color-mix(in oklab,var(--primary) 24%,transparent); transition:transform .35s cubic-bezier(.34,1.56,.64,1); }
 .editorial-brand:hover::before { transform:rotate(12deg) scale(1.06); }
