@@ -821,6 +821,7 @@ h1, h2, h3, .font-display, .stone-main .font-display, .editorial-headline, .anim
 .stone-capsule li a svg { width:18px; height:18px; flex-shrink:0; }
 .stone-capsule li a[data-status=active], .stone-capsule li a:hover { background:var(--nav-hover); color:var(--nav-ink); }
 .stone-capsule li a[data-status=active] { font-weight:700; }
+.stone-capsule li a[data-status=active] > span:last-child { color:var(--nav-ink); }
 .stone-capsule .capsule-toggle { display:flex; width:46px; height:46px; margin-left:auto; color:var(--nav-ink); border-radius:50%; background:transparent; }
 .stone-capsule .capsule-toggle:hover { background:var(--nav-hover); }
 .capsule-toggle svg { width:22px; height:22px; }
