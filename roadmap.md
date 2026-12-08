@@ -1,12 +1,14 @@
 # Roadmap
 
 ## Home mark and Telegram app opening
-- [ ] Audit payment verification and withdrawal availability; check TON provider and stored orders without transferring funds.
-- [ ] Refine navigation and page motion for a restrained, fast experience with reduced-motion support.
-- [ ] Recompose the home hero with the horse behind the lettering instead of a small side badge; publishing awaits approval.
-- [ ] Add the owner's 70s horse emblem beside the home scene and verify phone/desktop placement.
-- [ ] Make /101 in the bot open the existing protected admin screen without changing authorization.
-- [ ] Replace private-chat startapp links with direct Mini App buttons and verify delivery and app access.
+- [x] Audit payment verification and withdrawal availability: TON events provider responds successfully, no stored shop orders exist, matching tests pass, payout service remains unavailable and its fee uncollectable.
+- [x] Refine navigation and page motion for a restrained, fast experience with reduced-motion support.
+- [x] Recompose the home hero with the horse behind the lettering and 70s at the side instead of a small badge; verify phone/desktop placement.
+- [x] Make /101 in the bot open the existing protected admin screen without changing authorization; Telegram accepts the command in its menu.
+- [x] Replace private-chat startapp links with direct Mini App buttons; button destinations and permission tests pass.
+- [ ] Publish the current home and bot opening changes — awaits explicit approval; the last publish question was answered with a design correction, not permission.
+- [ ] Verify real Telegram button launch and authorized admin session after publishing — needs the owner to open a fresh /start and /101.
+- [ ] Verify a real TON purchase end-to-end — needs a player's funded wallet and transaction approval; no money was transferred.
 
 ## Community replacement
 - [x] Remove the remaining legacy app tasks as requested; retain only NEON HORSE and preserve player balances.
