@@ -1,7 +1,8 @@
 # Roadmap
 
 ## Community replacement
-- [ ] Replace the former community with NeonHorseClub in bot links and the join task, update the live task, and verify membership checks.
+- [x] Replace the former community with NeonHorseClub in bot links and the join task; live task reads back in the mobile UI and seven focused tests pass.
+- [ ] Verify a real NeonHorseClub join reward — blocked: Telegram reports member list inaccessible; the owner must add @OddsX_ArenaBot as channel administrator first.
 
 ## Redesign — ANIME poster, full games, FLINT (branch `redesign/anime-full-games`, not merged)
 - [x] Merchant TON address changed to the owner-provided address; payment tests updated and passing.

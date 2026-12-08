@@ -61,3 +61,4 @@ use the editor.
 - Game covers load same-origin first and fall back to the published asset URL (also checked after hydration), because the published address can lag behind newly uploaded media.
 - Bot links, bot images and the TON manifest fallback use the published origin in src/lib/bot.ts and src/lib/tonconnect.ts; Telegram and wallets cannot reach preview hosts.
 - Withdrawal verification fees stay uncollectable until a payout service exists, so players are never charged for an unavailable payout.
+- Community task defaults and admin labels reuse the shared bot community constants to keep join links, ownership checks and bot buttons aligned; a replacement destination gets a new task ID so previous completion cannot satisfy the new join.
